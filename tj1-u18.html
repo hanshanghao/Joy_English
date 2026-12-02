@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tales of Joy 1 — Unit 18: The Blue Apple (Book Photo Edition)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --glass-section: rgba(255, 255, 255, 0.20);
+      --glass-card: rgba(255, 255, 255, 0.25);
+      --glass-border: rgba(255, 255, 255, 0.68);
+      --ink-main: #1e1b4b;
+      --ink-soft: #2e2459;
+      --text-halo: 0 1px 8px rgba(255, 255, 255, 0.92), 0 0 16px rgba(255, 255, 255, 0.78);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    /* Very Slow Rainbow Background */
+    body {
+      font-family: 'Nunito', 'Segoe UI', sans-serif;
+      color: var(--ink-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(
+        130deg,
+        #ffd4e5,
+        #ffe3c6,
+        #fff4bd,
+        #d1f7d8,
+        #c7ecff,
+        #ded3ff,
+        #ffd4f5
+      );
+      background-size: 650% 650%;
+      animation: slowRainbow 42s ease-in-out infinite;
+      position: relative;
+    }
+
+    @keyframes slowRainbow {
+      0%   { background-position: 0% 50%; }
+      25%  { background-position: 50% 100%; }
+      50%  { background-position: 100% 50%; }
+      75%  { background-position: 50% 0%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Flying Objects Layer */
+    .flying-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .fly-item {
+      position: absolute;
+      bottom: -90px;
+      opacity: 0.82;
+      user-select: none;
+      filter: drop-shadow(0 6px 12px rgba(30, 27, 75, 0.14));
+      animation: floatUp linear infinite;
+    }
+
+    .fly-item.diagonal {
+      animation: floatDiagonal linear infinite;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(0) translateX(0) rotate(0deg) scale(0.9); opacity: 0; }
+      12%  { opacity: 0.85; }
+      50%  { transform: translateY(-55vh) translateX(40px) rotate(14deg) scale(1.08); }
+      88%  { opacity: 0.85; }
+      100% { transform: translateY(-118vh) translateX(-30px) rotate(-14deg) scale(0.95); opacity: 0; }
+    }
+
+    @keyframes floatDiagonal {
+      0%   { transform: translate(-10vw, 10vh) rotate(-10deg) scale(0.85); opacity: 0; }
+      15%  { opacity: 0.85; }
+      50%  { transform: translate(45vw, -48vh) rotate(12deg) scale(1.1); }
+      85%  { opacity: 0.85; }
+      100% { transform: translate(105vw, -108vh) rotate(24deg) scale(0.92); opacity: 0; }
+    }
+
+    /* Colored + Bold + Underlined Grammar Highlights */
+    .g-art { color: #be123c; font-weight: 900; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+    .g-s   { color: #6d28d9; font-weight: 900; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+    .g-ed  { color: #b45309; font-weight: 900; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+    .g-ing { color: #0369a1; font-weight: 900; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+    .g-be  { color: #047857; font-weight: 900; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+
+    .page-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 60px;
+    }
+
+    /* Transparent Hero */
+    .hero {
+      background: var(--glass-section);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 2.5px solid var(--glass-border);
+      border-radius: 30px;
+      padding: 26px 24px;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(45, 25, 80, 0.10);
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.8rem, 3.6vw, 2.65rem);
+      font-weight: 700;
+      background: linear-gradient(90deg, #be123c, #b45309, #047857, #0369a1, #6d28d9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(255, 255, 255, 0.88));
+      margin-bottom: 8px;
+    }
+
+    .hero-sub {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--ink-soft);
+      text-shadow: var(--text-halo);
+      margin-bottom: 14px;
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .nav-pill {
+      font-family: 'Fredoka', sans-serif;
+      text-decoration: none;
+      color: #31105e;
+      background: rgba(255, 255, 255, 0.42);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-shadow: 0 1px 4px rgba(255, 255, 255, 0.8);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-pill:hover {
+      transform: translateY(-2px) scale(1.04);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    /* Photo Manager Setup Bar */
+    .photo-manager {
+      background: var(--glass-section);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 2.5px dashed rgba(109, 40, 217, 0.45);
+      border-radius: 24px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      text-shadow: var(--text-halo);
+    }
+
+    .photo-manager.hidden {
+      display: none;
+    }
+
+    .pm-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+    }
+
+    .pm-slot {
+      background: rgba(255, 255, 255, 0.34);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      border-radius: 16px;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pm-slot:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.56);
+    }
+
+    .pm-slot.loaded {
+      border-color: #059669;
+      background: rgba(209, 250, 229, 0.42);
+    }
+
+    .pm-thumb {
+      width: 100%;
+      height: 54px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 1.4rem;
+    }
+
+    .pm-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pm-label {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+      color: #31105e;
+      line-height: 1.25;
+    }
+
+    /* Grammar Legend */
+    .legend-bar {
+      background: var(--glass-section);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 2px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 11px 18px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      text-shadow: var(--text-halo);
+    }
+
+    .legend-chip {
+      background: rgba(255, 255, 255, 0.42);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* Transparent Section Containers */
+    .lesson-section {
+      background: var(--glass-section);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 2.5px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 26px;
+      margin-bottom: 26px;
+      box-shadow: 0 12px 32px rgba(45, 25, 80, 0.08);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 2.5px dashed rgba(109, 40, 217, 0.35);
+    }
+
+    .section-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #4c1d95;
+      text-shadow: var(--text-halo);
+    }
+
+    .time-tag {
+      font-family: 'Fredoka', sans-serif;
+      background: rgba(255, 255, 255, 0.45);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      color: #1e3a8a;
+      padding: 5px 15px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .helper-note {
+      font-weight: 800;
+      color: var(--ink-soft);
+      text-shadow: var(--text-halo);
+      margin-bottom: 14px;
+      font-size: 1.02rem;
+    }
+
+    /* Transparent Inner Cards */
+    .glass-card {
+      background: var(--glass-card);
+      border: 2px solid rgba(255, 255, 255, 0.74);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 8px 20px rgba(45, 25, 80, 0.06);
+      text-shadow: var(--text-halo);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-3px);
+      border-color: #ffffff;
+    }
+
+    .name-banner {
+      text-align: center;
+      border-left: 6px solid #be123c;
+      border-right: 6px solid #6d28d9;
+      margin-bottom: 20px;
+    }
+
+    .big-sentence {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+      color: #1e1b4b;
+      margin-top: 6px;
+    }
+
+    /* Cropped Book Photo Frame */
+    .crop-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 2.5px solid rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.24);
+      margin-bottom: 12px;
+      box-shadow: 0 6px 16px rgba(45, 25, 80, 0.12);
+      cursor: pointer;
+    }
+
+    .crop-frame img.cropped-img {
+      position: absolute;
+      max-width: none;
+      display: none;
+      pointer-events: none;
+    }
+
+    .crop-frame.has-img img.cropped-img {
+      display: block;
+    }
+
+    .crop-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.92rem;
+      color: #4c1d95;
+      border: 2px dashed rgba(109, 40, 217, 0.4);
+      border-radius: 14px;
+      margin: 4px;
+    }
+
+    .crop-frame.has-img .crop-placeholder {
+      display: none;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .preq-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .preq-q {
+      font-weight: 800;
+      color: #31105e;
+      font-size: 1.04rem;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .btn-reveal {
+      font-family: 'Fredoka', sans-serif;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.85), rgba(5, 150, 105, 0.92));
+      color: #ffffff;
+      text-shadow: none;
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      align-self: flex-start;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-reveal:hover { transform: scale(1.05); }
+
+    .answer-box {
+      display: none;
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.52);
+      border: 2px dashed #059669;
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: #1e1b4b;
+    }
+
+    .answer-box.visible {
+      display: block;
+      animation: popIn 0.28s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.94); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    /* Storytelling Grid */
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .story-panel { border-top: 6px solid; }
+    .sp-1 { border-top-color: #e11d48; }
+    .sp-2 { border-top-color: #d97706; }
+    .sp-3 { border-top-color: #059669; }
+    .sp-4 { border-top-color: #0284c7; }
+
+    .panel-badge {
+      display: inline-block;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.86rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      color: #fff;
+      text-shadow: none;
+      margin-bottom: 10px;
+    }
+
+    .story-text {
+      font-size: 1.01rem;
+      line-height: 1.6;
+      font-weight: 700;
+      color: #1e1b4b;
+      margin-bottom: 10px;
+    }
+
+    .speech-quote {
+      background: rgba(255, 255, 255, 0.45);
+      border-left: 5px solid #6d28d9;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.06rem;
+      color: #1e1b4b;
+      line-height: 1.5;
+    }
+
+    /* Dialogue Cards with Cropped Scene */
+    .dialogue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .bubble-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 6px solid;
+    }
+
+    .b-abby  { border-top-color: #db2777; }
+    .b-witch { border-top-color: #7c3aed; }
+    .b-smart { border-top-color: #0284c7; }
+
+    .bubble-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .speaker-pill {
+      display: inline-block;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: #fff;
+      text-shadow: none;
+      margin-bottom: 4px;
+    }
+
+    .b-abby .speaker-pill  { background: #db2777; }
+    .b-witch .speaker-pill { background: #7c3aed; }
+    .b-smart .speaker-pill { background: #0284c7; }
+
+    .line-text {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      color: #1e1b4b;
+    }
+
+    .gesture-note {
+      font-size: 0.87rem;
+      font-weight: 800;
+      color: #3b2d66;
+      margin-top: 3px;
+    }
+
+    .btn-speak {
+      background: rgba(255, 255, 255, 0.58);
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      font-size: 1.15rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-speak:hover {
+      transform: scale(1.12);
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    /* Closure */
+    .act-card {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .act-card .btn-reveal { align-self: center; }
+
+    .act-prompt {
+      font-weight: 800;
+      color: #31105e;
+      font-size: 1.02rem;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .card-emoji { font-size: 2.2rem; margin-bottom: 6px; }
+
+    /* Grammar Spotlight */
+    .g-card h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.24rem;
+      margin-bottom: 10px;
+      color: #1e1b4b;
+    }
+
+    .g-card ul {
+      padding-left: 18px;
+      line-height: 1.85;
+      font-size: 1.01rem;
+      font-weight: 700;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.06rem;
+      color: #31105e;
+      text-shadow: var(--text-halo);
+      margin-top: 10px;
+    }
+
+    /* Floating quick actions (home + back to top) */
+    .floating-actions {
+      position: fixed;
+      right: max(18px, env(safe-area-inset-right));
+      bottom: max(18px, env(safe-area-inset-bottom));
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(18px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .floating-actions.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .floating-actions.is-visible.is-idle {
+      opacity: 0.22;
+    }
+
+    .floating-actions.is-visible.is-idle:hover,
+    .floating-actions.is-visible.is-idle:focus-within {
+      opacity: 1;
+    }
+
+    .fab {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border: 2.5px solid rgba(255, 255, 255, 0.82);
+      border-radius: 50%;
+      color: #fff;
+      cursor: pointer;
+      text-decoration: none;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 26px rgba(45, 25, 80, 0.22);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.3s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .fab:hover {
+      transform: translateY(-3px) scale(1.06);
+      box-shadow: 0 16px 34px rgba(45, 25, 80, 0.3);
+    }
+
+    .fab:active {
+      transform: scale(0.96);
+    }
+
+    .fab:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+
+    .fab svg {
+      width: 26px;
+      height: 26px;
+      pointer-events: none;
+    }
+
+    .fab-home {
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+    }
+
+    .fab-top {
+      background: linear-gradient(135deg, #06b6d4, #3b82f6);
+    }
+
+    @media (max-width: 480px) {
+      .fab {
+        width: 48px;
+        height: 48px;
+      }
+
+      .fab svg {
+        width: 23px;
+        height: 23px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .floating-actions,
+      .fab {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Flying Objects Layer -->
+  <div class="flying-layer" aria-hidden="true">
+    <span class="fly-item" style="left: 5%; font-size: 2.3rem; animation-duration: 16s; animation-delay: 0s;">🍏</span>
+    <span class="fly-item" style="left: 14%; font-size: 1.9rem; animation-duration: 20s; animation-delay: 2s;">✨</span>
+    <span class="fly-item diagonal" style="left: 8%; font-size: 2.2rem; animation-duration: 24s; animation-delay: 1s;">🦋</span>
+    <span class="fly-item" style="left: 26%; font-size: 2.5rem; animation-duration: 18s; animation-delay: 4s; filter: hue-rotate(155deg) drop-shadow(0 6px 10px rgba(0,0,0,0.12));">🍏</span>
+    <span class="fly-item" style="left: 38%; font-size: 1.9rem; animation-duration: 15s; animation-delay: 1s;">💖</span>
+    <span class="fly-item" style="left: 50%; font-size: 2.3rem; animation-duration: 21s; animation-delay: 3s;">🧙‍♀️</span>
+    <span class="fly-item diagonal" style="left: 32%; font-size: 2rem; animation-duration: 25s; animation-delay: 5s;">🌟</span>
+    <span class="fly-item" style="left: 64%; font-size: 2.3rem; animation-duration: 17s; animation-delay: 0.5s; filter: hue-rotate(155deg) drop-shadow(0 6px 10px rgba(0,0,0,0.12));">🍏</span>
+    <span class="fly-item" style="left: 75%; font-size: 2rem; animation-duration: 19s; animation-delay: 6s;">🎈</span>
+    <span class="fly-item" style="left: 86%; font-size: 2.1rem; animation-duration: 16s; animation-delay: 2.5s;">🌸</span>
+    <span class="fly-item" style="left: 93%; font-size: 2rem; animation-duration: 22s; animation-delay: 4.5s;">⭐</span>
+  </div>
+
+  <main class="page-wrap">
+
+    <!-- Hero -->
+    <header class="hero">
+      <h1 class="hero-title">🌈 Tales of Joy 1 — Unit 18: The Blue Apple 🍏</h1>
+      <p class="hero-sub">Copy-of-Book Interactive HTML Lesson • Dialogue (pp. 120–122) • 10–15 Mins</p>
+      <nav class="quick-nav">
+        <a class="nav-pill" href="#warmup">🌟 Warm-up (3m)</a>
+        <a class="nav-pill" href="#presentation">📖 Presentation (4m)</a>
+        <a class="nav-pill" href="#practice">🎧 Practice (4m)</a>
+        <a class="nav-pill" href="#closure">🎭 Closure (3m)</a>
+        <a class="nav-pill" href="#grammar">✨ Grammar Magic</a>
+        <button class="nav-pill" id="toggleSetupBtn" onclick="togglePhotoBar()">📸 Show/Hide Photo Setup</button>
+      </nav>
+    </header>
+
+    <!-- Book Photo Loader -->
+    <section class="photo-manager" id="photoManager">
+      <div class="pm-head">
+        <div>
+          <strong style="font-family:'Fredoka',sans-serif; font-size:1.15rem; color:#4c1d95;">
+            📸 Load Your Book Screenshots Once (Auto-Crops &amp; Saves in Browser!)
+          </strong>
+          <div style="font-size:0.88rem; font-weight:800; color:#3b2d66;">
+            Click any box below (or any photo frame on the page) to attach your uploaded images.
+          </div>
+        </div>
+        <button class="nav-pill" onclick="clearSavedPhotos()" style="font-size:0.82rem;">🗑️ Reset Photos</button>
+      </div>
+
+      <div class="pm-grid">
+        <div class="pm-slot" id="slot-photoA" onclick="pickPhoto('photoA')">
+          <div class="pm-thumb" id="thumb-photoA">🏠</div>
+          <div class="pm-label"><b>Photo A</b><br>pp. 120–121 (House &amp; D1–2)</div>
+        </div>
+        <div class="pm-slot" id="slot-photoB" onclick="pickPhoto('photoB')">
+          <div class="pm-thumb" id="thumb-photoB">🍏</div>
+          <div class="pm-label"><b>Photo B</b><br>pp. 121–122 (Circles &amp; D3–8)</div>
+        </div>
+        <div class="pm-slot" id="slot-photoC" onclick="pickPhoto('photoC')">
+          <div class="pm-thumb" id="thumb-photoC">🧽</div>
+          <div class="pm-label"><b>Pre-Q 1</b><br>Yellow Eraser &amp; ?</div>
+        </div>
+        <div class="pm-slot" id="slot-photoD" onclick="pickPhoto('photoD')">
+          <div class="pm-thumb" id="thumb-photoD">📏</div>
+          <div class="pm-label"><b>Pre-Q 2</b><br>Red Circle Ruler</div>
+        </div>
+        <div class="pm-slot" id="slot-photoE" onclick="pickPhoto('photoE')">
+          <div class="pm-thumb" id="thumb-photoE">🖍️</div>
+          <div class="pm-label"><b>Pre-Q 3</b><br>Red Circle Crayons</div>
+        </div>
+        <div class="pm-slot" id="slot-photoF" onclick="pickPhoto('photoF')">
+          <div class="pm-thumb" id="thumb-photoF">🐈‍⬛</div>
+          <div class="pm-label"><b>Pre-Q 4</b><br>Witch &amp; Black Cat</div>
+        </div>
+        <div class="pm-slot" id="slot-photoG" onclick="pickPhoto('photoG')">
+          <div class="pm-thumb" id="thumb-photoG">💙</div>
+          <div class="pm-label"><b>Pre-Q 5</b><br>Glowing Blue Apple</div>
+        </div>
+      </div>
+      <input type="file" id="hiddenFileInput" accept="image/*" style="display:none;" />
+    </section>
+
+    <!-- Grammar Legend -->
+    <div class="legend-bar">
+      <span>🎨 Grammar Guide:</span>
+      <span class="legend-chip"><span class="g-art">a / an</span> Articles</span>
+      <span class="legend-chip"><span class="g-s">-s / -es / 's</span> Plural &amp; 's</span>
+      <span class="legend-chip"><span class="g-ed">-ed</span> Past</span>
+      <span class="legend-chip"><span class="g-ing">-ing</span> Action</span>
+      <span class="legend-chip"><span class="g-be">is / are / 'm</span> Be-Verbs</span>
+    </div>
+
+    <!-- 1. WARM-UP -->
+    <section class="lesson-section" id="warmup">
+      <div class="section-head">
+        <h2 class="section-title">🌟 1. Warm-up &amp; E-Teaching Pre-Reading</h2>
+        <span class="time-tag">⏱️ 3 Minutes</span>
+      </div>
+
+      <div class="glass-card name-banner">
+        <div style="font-weight:900; color:#be123c; font-size:1rem;">👋 Quick Greeting Chain (1 Min)</div>
+        <div class="big-sentence">
+          "What<span class="g-s">'s</span> your name?" &nbsp;➡&nbsp; "I<span class="g-be">'m</span> _______." / "My name <span class="g-be">is</span> _______."
+        </div>
+      </div>
+
+      <p class="helper-note">💻 E-Teaching Pre-Reading Questions (2 Mins) — Look at each book photo &amp; click to reveal!</p>
+
+      <div class="grid-cards">
+        <article class="glass-card preq-card">
+          <div>
+            <div class="crop-frame" data-photo="photoC" data-crop="0.01,0.01,0.99,0.99" onclick="pickPhoto('photoC')">
+              <img class="cropped-img" alt="Pre-Q 1 Yellow Eraser" />
+              <div class="crop-placeholder">📷 Click to attach <b>Pre-Q 1</b><br>(Table &amp; Yellow Eraser)</div>
+            </div>
+            <div class="preq-q">Q1: Look at the table! What color <span class="g-be">is</span> the eraser?</div>
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer(this)">Show Answer</button>
+          <div class="answer-box">
+            "Look! That<span class="g-s">'s</span> my eraser. It<span class="g-s">'s</span> yellow."
+          </div>
+        </article>
+
+        <article class="glass-card preq-card">
+          <div>
+            <div class="crop-frame" data-photo="photoD" data-crop="0.01,0.01,0.99,0.99" onclick="pickPhoto('photoD')">
+              <img class="cropped-img" alt="Pre-Q 2 White Ruler" />
+              <div class="crop-placeholder">📷 Click to attach <b>Pre-Q 2</b><br>(Red Circle on White Ruler)</div>
+            </div>
+            <div class="preq-q">Q2: <span class="g-be">Is</span> that your ruler? What color <span class="g-be">is</span> it?</div>
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer(this)">Show Answer</button>
+          <div class="answer-box">
+            "No. That<span class="g-s">'s</span> Shy<span class="g-s">'s</span> ruler. It<span class="g-s">'s</span> white."
+          </div>
+        </article>
+
+        <article class="glass-card preq-card">
+          <div>
+            <div class="crop-frame" data-photo="photoE" data-crop="0.01,0.01,0.99,0.99" onclick="pickPhoto('photoE')">
+              <img class="cropped-img" alt="Pre-Q 3 Orange Crayon" />
+              <div class="crop-placeholder">📷 Click to attach <b>Pre-Q 3</b><br>(Red Circle on Stationery)</div>
+            </div>
+            <div class="preq-q">Q3: <span class="g-be">Is</span> the crayon green? What color <span class="g-be">is</span> it?</div>
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer(this)">Show Answer</button>
+          <div class="answer-box">
+            "No. It<span class="g-s">'s</span> orange."
+          </div>
+        </article>
+
+        <article class="glass-card preq-card">
+          <div>
+            <div class="crop-frame" data-photo="photoF" data-crop="0.01,0.01,0.99,0.99" onclick="pickPhoto('photoF')">
+              <img class="cropped-img" alt="Pre-Q 4 Witch and Black Cat" />
+              <div class="crop-placeholder">📷 Click to attach <b>Pre-Q 4</b><br>(Witch &amp; Black Cat at Door)</div>
+            </div>
+            <div class="preq-q">Q4: What color <span class="g-be">is</span> the cat? <span class="g-be">Are</span> the dwarf<span class="g-s">s</span> mad?</div>
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer(this)">Show Answer</button>
+          <div class="answer-box">
+            "It<span class="g-s">'s</span> black." / "No. They<span class="g-be">'re</span> not mad."
+          </div>
+        </article>
+
+        <article class="glass-card preq-card">
+          <div>
+            <div class="crop-frame" data-photo="photoG" data-crop="0.01,0.01,0.99,0.99" onclick="pickPhoto('photoG')">
+              <img class="cropped-img" alt="Pre-Q 5 Glowing Blue Apple" />
+              <div class="crop-placeholder">📷 Click to attach <b>Pre-Q 5</b><br>(Red Circle on Blue Apple)</div>
+            </div>
+            <div class="preq-q">Q5: What <span class="g-be">is</span> the witch hold<span class="g-ing">ing</span>? What color <span class="g-be">is</span> it?</div>
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer(this)">Show Answer</button>
+          <div class="answer-box">
+            "It<span class="g-s">'s</span> <span class="g-art">an</span> apple." / "It<span class="g-s">'s</span> blue!"
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. PRESENTATION -->
+    <section class="lesson-section" id="presentation">
+      <div class="section-head">
+        <h2 class="section-title">📖 2. Presentation: Storytelling (Book Scenes)</h2>
+        <span class="time-tag">⏱️ 4 Minutes</span>
+      </div>
+
+      <div class="story-grid">
+        <article class="glass-card story-panel sp-1">
+          <span class="panel-badge" style="background:#be123c;">1. Greeting 👋</span>
+          <div class="crop-frame" data-photo="photoA" data-crop="0.16,0.26,0.63,0.91" onclick="pickPhoto('photoA')">
+            <img class="cropped-img" alt="Scene 1 Greeting" />
+            <div class="crop-placeholder">📷 Click to attach <b>Photo A</b><br>(Auto-crops Greeting Scene)</div>
+          </div>
+          <p class="story-text">
+            <span class="g-art">An</span> old witch visit<span class="g-s">s</span> the dwarf<span class="g-s">s</span>' house with <span class="g-art">a</span> black cat.
+            Abby <span class="g-be">is</span> polite and open<span class="g-s">s</span> the door!
+          </p>
+          <div class="speech-quote">
+            Abby: "How <span class="g-be">are</span> you?"<br>
+            Witch: "So-so."
+          </div>
+        </article>
+
+        <article class="glass-card story-panel sp-2">
+          <span class="panel-badge" style="background:#b45309;">2. Introduction 🎀</span>
+          <div class="crop-frame" data-photo="photoB" data-crop="0.12,0.03,0.51,0.49" onclick="pickPhoto('photoB')">
+            <img class="cropped-img" alt="Scene 2 Introduction" />
+            <div class="crop-placeholder">📷 Click to attach <b>Photo B</b><br>(Auto-crops Intro Circle)</div>
+          </div>
+          <p class="story-text">
+            Everyone <span class="g-be">is</span> watch<span class="g-ing">ing</span> curiously. The witch smile<span class="g-s">s</span> and talk<span class="g-s">s</span> to Abby.
+          </p>
+          <div class="speech-quote">
+            Witch: "What<span class="g-s">'s</span> your name?"<br>
+            Abby: "My name <span class="g-be">is</span> Abby."
+          </div>
+        </article>
+
+        <article class="glass-card story-panel sp-3">
+          <span class="panel-badge" style="background:#047857;">3. Appreciation 💖</span>
+          <div class="crop-frame" data-photo="photoB" data-crop="0.13,0.46,0.54,0.95" onclick="pickPhoto('photoB')">
+            <img class="cropped-img" alt="Scene 3 Appreciation" />
+            <div class="crop-placeholder">📷 Click to attach <b>Photo B</b><br>(Auto-crops Blue Apple Gift)</div>
+          </div>
+          <p class="story-text">
+            The witch <span class="g-be">is</span> giv<span class="g-ing">ing</span> Abby <span class="g-art">a</span> shiny blue apple. Abby love<span class="g-s">s</span> fruit and feel<span class="g-s">s</span> so excit<span class="g-ed">ed</span>!
+          </p>
+          <div class="speech-quote">
+            Witch: "This <span class="g-be">is</span> for you, Abby."<br>
+            Abby: "Thank you."
+          </div>
+        </article>
+
+        <article class="glass-card story-panel sp-4">
+          <span class="panel-badge" style="background:#0369a1;">4. Mystery Check 🔍</span>
+          <div class="crop-frame" data-photo="photoB" data-crop="0.53,0.22,0.98,0.86" onclick="pickPhoto('photoB')">
+            <img class="cropped-img" alt="Scene 4 Mystery Check" />
+            <div class="crop-placeholder">📷 Click to attach <b>Photo B</b><br>(Auto-crops Smart &amp; Witch)</div>
+          </div>
+          <p class="story-text">
+            Wait! Smart <span class="g-be">is</span> very cautious. He look<span class="g-s">s</span> closely at the glow<span class="g-ing">ing</span> fruit and ask<span class="g-s">s</span> slowly...
+          </p>
+          <div class="speech-quote">
+            Smart: "What <span class="g-be">is</span> it?"<br>
+            Witch: "It<span class="g-s">'s</span> <span class="g-art">an</span> apple."
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. PRACTICE -->
+    <section class="lesson-section" id="practice">
+      <div class="section-head">
+        <h2 class="section-title">🎧 3. Practice: Look, Listen &amp; Say (Cropped Book Bubbles 1–8)</h2>
+        <span class="time-tag">⏱️ 4 Minutes</span>
+      </div>
+
+      <p class="helper-note">
+        👉 Look at each cropped book picture, tap 🔊 to listen, copy the gesture, then split into <b>Side A (Abby &amp; Smart)</b> vs. <b>Side B (Witch)</b>!
+      </p>
+
+      <div class="dialogue-grid">
+        <!-- Bubble 1 -->
+        <article class="glass-card bubble-card b-abby">
+          <div class="crop-frame" data-photo="photoA" data-crop="0.19,0.37,0.44,0.79" onclick="pickPhoto('photoA')">
+            <img class="cropped-img" alt="Dialogue 1 Abby" />
+            <div class="crop-placeholder">📷 Attach <b>Photo A</b> for Bubble 1</div>
+          </div>
+          <div class="bubble-row">
+            <div>
+              <span class="speaker-pill">1 • Abby</span>
+              <div class="line-text">How <span class="g-be">are</span> you?</div>
+              <div class="gesture-note">👋 Wave hello warmly</div>
+            </div>
+            <button class="btn-speak" onclick="speakLine('How are you?')" title="Listen">🔊</button>
+          </div>
+        </article>
+
+        <!-- Bubble 2 -->
+        <article class="glass-card bubble-card b-witch">
+          <div class="crop-frame" data-photo="photoA" data-crop="0.37,0.26,0.63,0.81" onclick="pickPhoto('photoA')">
+            <img class="cropped-img" alt="Dialogue 2 Witch" />
+            <div class="crop-placeholder">📷 Attach <b>Photo A</b> for Bubble 2</div>
+          </div>
+          <div class="bubble-row">
+            <div>
+              <span class="speaker-pill">2 • Witch</span>
+              <div class="line-text">So-so.</div>
+              <div class="gesture-note">🤚 Wobble hand side to side</div>
+            </div>
+            <button class="btn-speak" onclick="speakLine('So-so.')" title="Listen">🔊</button>
+          </div>
+        </article>
+
+        <!-- Bubble 3 -->
+        <article class="glass-card bubble-card b-witch">
+          <div class="crop-frame" data-photo="photoB" data-crop="0.24,0.05,0.51,0.44" onclick="pickPhoto('photoB')">
+            <img class="cropped-img" alt="Dialogue 3 Witch" />
+            <div class="crop-placeholder">📷 Attach <b>Photo B</b> for Bubble 3</div>
+          </div>
+          <div class="bubble-row">
+            <div>
+              <span class="speaker-pill">3 • Witch</span>
+              <div class="line-text">What<span class="g-s">'s</span> your name?</div>
+              <div class="gesture-note">❓ Point kindly &amp; tilt head</div>
+            </div>
+            <button class="btn-speak" onclick="speakLine('What is your name?')" title="Listen">🔊</button>
+          </div>
+        </article>
+
+        <!-- Bubble 4 -->
+        <article class="glass-card bubble-card b-abby">
+          <div class="crop-frame" data-photo="photoB" data-crop="0.15,0.18,0.39,0.50" onclick="pickPhoto('photoB')">
+            <img class="cropped-img" alt="Dialogue 4 Abby" />
+            <div class="crop-placeholder">📷 Attach <b>Photo B</b> for Bubble 4</div>
+          </div>
+          <div class="bubble-row">
+            <div>
+              <span class="speaker-pill">4 • Abby</span>
+              <div class="line-text">My name <span class="g-be">is</span> Abby.</div>
+              <div class="gesture-note">😊 Hand on chest</div>
+            </div>
+            <button class="btn-speak" onclick="speakLine('My name is Abby.')" title="Listen">🔊</button>
+          </div>
+        </article>
+
+        <!-- Bubble 5 -->
+        <article class="glass-card bubble-card b-witch">
+          <div class="crop-frame" data-photo="photoB" data-crop="0.24,0.45,0.54,0.92" onclick="pickPhoto('photoB')">
+            <img class="cropped-img" alt="Dialogue 5 Witch" />
+            <div class="crop-placeholder">📷 Attach <b>Photo B</b> for Bubble 5</div>
+          </div>
+          <div class="bubble-row">
+            <div>
+              <span class="speaker-pill">5 • Witch</span>
+              <div class="line-text">This <span class="g-be">is</span> for you, Abby.</div>
+              <div class="gesture-note">💙 Hold out the blue apple</div>
+            </div>
+            <button class="btn-speak" onclick="speakLine('This is for you, Abby.')" title="Listen">🔊</button>
+          </div>
+        </article>
+
+        <!-- Bubble 6 -->
+        <article class="glass-card bubble-card b-abby">
+          <div class="crop-frame" data-photo="photoB" data-crop="0.13,0.55,0.37,0.92" onclick="pickPhoto('photoB')">
+            <img class="cropped-img" alt="Dialogue 6 Abby" />
+            <div class="crop-placeholder">📷 Attach <b>Photo B</b> for Bubble 6</div>
+          </div>
+          <div class="bubble-row">
+            <div>
+              <span class="speaker-pill">6 • Abby</span>
+              <div class="line-text">Thank you.</div>
+              <div class="gesture-note">💖 Bow &amp; clasp hands</div>
+            </div>
+            <button class="btn-speak" onclick="speakLine('Thank you.')" title="Listen">🔊</button>
+          </div>
+        </article>
+
+        <!-- Bubble 7 -->
+        <article class="glass-card bubble-card b-smart">
+          <div class="crop-frame" data-photo="photoB" data-crop="0.59,0.40,0.84,0.79" onclick="pickPhoto('photoB')">
+            <img class="cropped-img" alt="Dialogue 7 Smart" />
+            <div class="crop-placeholder">📷 Attach <b>Photo B</b> for Bubble 7</div>
+          </div>
+          <div class="bubble-row">
+            <div>
+              <span class="speaker-pill">7 • Smart</span>
+              <div class="line-text">What <span class="g-be">is</span> it?</div>
+              <div class="gesture-note">🧐 Squint &amp; point closely</div>
+            </div>
+            <button class="btn-speak" onclick="speakLine('What is it?')" title="Listen">🔊</button>
+          </div>
+        </article>
+
+        <!-- Bubble 8 -->
+        <article class="glass-card bubble-card b-witch">
+          <div class="crop-frame" data-photo="photoB" data-crop="0.71,0.23,0.98,0.76" onclick="pickPhoto('photoB')">
+            <img class="cropped-img" alt="Dialogue 8 Witch" />
+            <div class="crop-placeholder">📷 Attach <b>Photo B</b> for Bubble 8</div>
+          </div>
+          <div class="bubble-row">
+            <div>
+              <span class="speaker-pill">8 • Witch</span>
+              <div class="line-text">It<span class="g-s">'s</span> <span class="g-art">an</span> apple.</div>
+              <div class="gesture-note">🍏 Smile mysteriously</div>
+            </div>
+            <button class="btn-speak" onclick="speakLine('It is an apple.')" title="Listen">🔊</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. CLOSURE -->
+    <section class="lesson-section" id="closure">
+      <div class="section-head">
+        <h2 class="section-title">🎭 4. Closure: Act &amp; Guess the Dialogue</h2>
+        <span class="time-tag">⏱️ 3 Minutes</span>
+      </div>
+
+      <p class="helper-note">
+        🎬 Silently act out each prompt! Students shout the matching English lines, then click <b>Show Answer + Book Photo</b>.
+      </p>
+
+      <div class="grid-cards">
+        <article class="glass-card act-card">
+          <div>
+            <div class="card-emoji">🚪👋😒</div>
+            <div class="act-prompt">Round 1: Open the door, wave warmly, then wobble your hand looking tired.</div>
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer(this)">Show Answer + Photo</button>
+          <div class="answer-box" style="width:100%;">
+            <div class="crop-frame" style="margin-bottom:8px;" data-photo="photoA" data-crop="0.16,0.26,0.63,0.91" onclick="pickPhoto('photoA')">
+              <img class="cropped-img" alt="Round 1 Photo" />
+              <div class="crop-placeholder">📷 Photo A</div>
+            </div>
+            "How <span class="g-be">are</span> you?" / "So-so."
+          </div>
+        </article>
+
+        <article class="glass-card act-card">
+          <div>
+            <div class="card-emoji">🎁🍏🙇‍♀️</div>
+            <div class="act-prompt">Round 2: Give <span class="g-art">a</span> glowing blue apple. Receiver smiles brightly and bows!</div>
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer(this)">Show Answer + Photo</button>
+          <div class="answer-box" style="width:100%;">
+            <div class="crop-frame" style="margin-bottom:8px;" data-photo="photoB" data-crop="0.13,0.46,0.54,0.95" onclick="pickPhoto('photoB')">
+              <img class="cropped-img" alt="Round 2 Photo" />
+              <div class="crop-placeholder">📷 Photo B</div>
+            </div>
+            "This <span class="g-be">is</span> for you, Abby." / "Thank you."
+          </div>
+        </article>
+
+        <article class="glass-card act-card">
+          <div>
+            <div class="card-emoji">🤨🔍🍏</div>
+            <div class="act-prompt">Round 3: Grab the blue apple, squint suspiciously, and stare at it!</div>
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer(this)">Show Answer + Photo</button>
+          <div class="answer-box" style="width:100%;">
+            <div class="crop-frame" style="margin-bottom:8px;" data-photo="photoB" data-crop="0.53,0.22,0.98,0.86" onclick="pickPhoto('photoB')">
+              <img class="cropped-img" alt="Round 3 Photo" />
+              <div class="crop-placeholder">📷 Photo B</div>
+            </div>
+            "What <span class="g-be">is</span> it?" / "It<span class="g-s">'s</span> <span class="g-art">an</span> apple."
+          </div>
+        </article>
+
+        <article class="glass-card act-card">
+          <div>
+            <div class="card-emoji">❓👉👧</div>
+            <div class="act-prompt">Bonus Round: Point to <span class="g-art">a</span> friend questioningly, then pat your chest proudly.</div>
+          </div>
+          <button class="btn-reveal" onclick="toggleAnswer(this)">Show Answer + Photo</button>
+          <div class="answer-box" style="width:100%;">
+            <div class="crop-frame" style="margin-bottom:8px;" data-photo="photoB" data-crop="0.12,0.03,0.51,0.49" onclick="pickPhoto('photoB')">
+              <img class="cropped-img" alt="Round 4 Photo" />
+              <div class="crop-placeholder">📷 Photo B</div>
+            </div>
+            "What<span class="g-s">'s</span> your name?" / "My name <span class="g-be">is</span> ___."
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. GRAMMAR MAGIC -->
+    <section class="lesson-section" id="grammar">
+      <div class="section-head">
+        <h2 class="section-title">✨ 5. Grammar Magic Spotlight</h2>
+        <span class="time-tag">📚 Colored • Bold • Underlined</span>
+      </div>
+
+      <div class="grid-cards">
+        <div class="glass-card g-card" style="border-top: 6px solid #be123c;">
+          <h3><span class="g-art">a</span> vs. <span class="g-art">an</span></h3>
+          <ul>
+            <li>Before consonant sounds:<br>
+              <span class="g-art">a</span> witch, <span class="g-art">a</span> ruler, <span class="g-art">a</span> blue apple</li>
+            <li>Before vowel sounds (a, e, i, o, u):<br>
+              <span class="g-art">an</span> apple, <span class="g-art">an</span> eraser, <span class="g-art">an</span> orange crayon</li>
+          </ul>
+        </div>
+
+        <div class="glass-card g-card" style="border-top: 6px solid #6d28d9;">
+          <h3><span class="g-s">-s / -es / 's</span></h3>
+          <ul>
+            <li>Plurals: dwarf<span class="g-s">s</span>, apple<span class="g-s">s</span>, box<span class="g-s">es</span></li>
+            <li>He/She/It verbs: visit<span class="g-s">s</span>, love<span class="g-s">s</span>, wash<span class="g-s">es</span></li>
+            <li>Contractions &amp; Owner: What<span class="g-s">'s</span>, It<span class="g-s">'s</span>, Shy<span class="g-s">'s</span> ruler</li>
+          </ul>
+        </div>
+
+        <div class="glass-card g-card" style="border-top: 6px solid #0369a1;">
+          <h3><span class="g-ing">-ing</span> &amp; <span class="g-ed">-ed</span></h3>
+          <ul>
+            <li><span class="g-ing">-ing</span> (happening now): talk<span class="g-ing">ing</span>, giv<span class="g-ing">ing</span>, hold<span class="g-ing">ing</span>, glow<span class="g-ing">ing</span></li>
+            <li><span class="g-ed">-ed</span> (past / feelings): learn<span class="g-ed">ed</span>, ask<span class="g-ed">ed</span>, excit<span class="g-ed">ed</span></li>
+          </ul>
+        </div>
+
+        <div class="glass-card g-card" style="border-top: 6px solid #047857;">
+          <h3><span class="g-be">is / are / 'm</span></h3>
+          <ul>
+            <li>I <span class="g-be">'m</span> Abby. (I am)</li>
+            <li>My name <span class="g-be">is</span> Abby. / This <span class="g-be">is</span> for you.</li>
+            <li>How <span class="g-be">are</span> you? / <span class="g-be">Are</span> they mad?</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">💖 Remember to say <b>"Thank you!"</b> whenever someone gives you something today! 🌟</p>
+
+  </main>
+
+  <!-- Floating quick actions -->
+  <div class="floating-actions" id="floatingActions" aria-label="Quick navigation">
+    <a class="fab fab-home" href="https://hanshanghao.github.io/Joy_English/" title="Back to Joy English home" aria-label="Back to Joy English home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5 12 3l9 7.5"/>
+        <path d="M5 9.5V21h14V9.5"/>
+        <path d="M9.5 21v-6h5v6"/>
+      </svg>
+    </a>
+    <button class="fab fab-top" id="scrollTopBtn" type="button" title="Scroll to top" aria-label="Scroll to top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5"/>
+        <path d="m5 12 7-7 7 7"/>
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    const DB_NAME = 'TalesOfJoyUnit18DB';
+    const STORE_NAME = 'bookPhotos';
+    const PHOTO_KEYS = ['photoA', 'photoB', 'photoC', 'photoD', 'photoE', 'photoF', 'photoG'];
+    const photoCache = {};
+    let activeKeyToPick = null;
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => req.result.createObjectStore(STORE_NAME);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function savePhotoToDB(key, dataUrl) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(dataUrl, key);
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function loadAllPhotosFromDB() {
+      const db = await openDB();
+      return new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const store = tx.objectStore(STORE_NAME);
+        let pending = PHOTO_KEYS.length;
+        PHOTO_KEYS.forEach((key) => {
+          const req = store.get(key);
+          req.onsuccess = () => {
+            if (req.result) photoCache[key] = req.result;
+            if (--pending === 0) resolve();
+          };
+          req.onerror = () => { if (--pending === 0) resolve(); };
+        });
+      });
+    }
+
+    async function clearSavedPhotos() {
+      const db = await openDB();
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).clear();
+      tx.oncomplete = () => {
+        PHOTO_KEYS.forEach((k) => delete photoCache[k]);
+        location.reload();
+      };
+    }
+
+    function applyCropToFrame(frame, dataUrl) {
+      const img = frame.querySelector('img.cropped-img');
+      const [x1, y1, x2, y2] = frame.dataset.crop.split(',').map(Number);
+      const cropW = x2 - x1;
+      const cropH = y2 - y1;
+
+      img.onload = () => {
+        const naturalRatio = img.naturalWidth / img.naturalHeight;
+        const boxAspect = (cropW * naturalRatio) / cropH;
+        frame.style.aspectRatio = boxAspect.toFixed(4);
+        img.style.width = (100 / cropW) + '%';
+        img.style.height = (100 / cropH) + '%';
+        img.style.left = (-x1 / cropW * 100) + '%';
+        img.style.top = (-y1 / cropH * 100) + '%';
+        frame.classList.add('has-img');
+      };
+      img.src = dataUrl;
+    }
+
+    function renderPhotoKey(key) {
+      const dataUrl = photoCache[key];
+      if (!dataUrl) return;
+
+      const slot = document.getElementById('slot-' + key);
+      const thumb = document.getElementById('thumb-' + key);
+      if (slot && thumb) {
+        slot.classList.add('loaded');
+        thumb.innerHTML = `<img src="${dataUrl}" alt="${key}" />`;
+      }
+
+      document.querySelectorAll(`.crop-frame[data-photo="${key}"]`).forEach((frame) => {
+        applyCropToFrame(frame, dataUrl);
+      });
+    }
+
+    function pickPhoto(key) {
+      activeKeyToPick = key;
+      const input = document.getElementById('hiddenFileInput');
+      input.value = '';
+      input.click();
+    }
+
+    document.getElementById('hiddenFileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file || !activeKeyToPick) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        const dataUrl = ev.target.result;
+        photoCache[activeKeyToPick] = dataUrl;
+        renderPhotoKey(activeKeyToPick);
+        try { await savePhotoToDB(activeKeyToPick, dataUrl); } catch (_) {}
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function togglePhotoBar() {
+      document.getElementById('photoManager').classList.toggle('hidden');
+    }
+
+    function toggleAnswer(btn) {
+      const box = btn.nextElementSibling;
+      const shown = box.classList.toggle('visible');
+      const isClosure = btn.textContent.includes('Photo');
+      btn.textContent = shown ? 'Hide Answer' : (isClosure ? 'Show Answer + Photo' : 'Show Answer');
+    }
+
+    function speakLine(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.88;
+        utter.pitch = 1.08;
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      try {
+        await loadAllPhotosFromDB();
+        PHOTO_KEYS.forEach(renderPhotoKey);
+      } catch (_) {}
+    });
+  </script>
+
+  <script>
+    (function () {
+      const actions = document.getElementById('floatingActions');
+      const scrollTopBtn = document.getElementById('scrollTopBtn');
+      if (!actions || !scrollTopBtn) return;
+
+      const SHOW_AFTER = 120;
+      const IDLE_AFTER = 3000;
+      let idleTimer = null;
+
+      function isVisible() {
+        return actions.classList.contains('is-visible');
+      }
+
+      function hide() {
+        clearTimeout(idleTimer);
+        actions.classList.remove('is-visible', 'is-idle');
+      }
+
+      function wake() {
+        if (!isVisible()) return;
+        clearTimeout(idleTimer);
+        actions.classList.remove('is-idle');
+        idleTimer = setTimeout(function () {
+          if (isVisible()) actions.classList.add('is-idle');
+        }, IDLE_AFTER);
+      }
+
+      function onScroll() {
+        if (window.scrollY > SHOW_AFTER) {
+          if (!isVisible()) actions.classList.add('is-visible');
+          wake();
+        } else {
+          hide();
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+
+      ['pointerdown', 'touchstart', 'mouseenter', 'mousemove', 'focusin'].forEach(function (type) {
+        actions.addEventListener(type, wake, { passive: true });
+      });
+      actions.addEventListener('mouseleave', wake);
+
+      scrollTopBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        wake();
+      });
+
+      onScroll();
+    })();
+  </script>
+</body>
+</html>
