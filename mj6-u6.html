@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magic Joy 6 · Unit 6: Seasons &amp; Australia Adventure</title>
+  <script id="bakedPhotosScript">window.__BAKED_PHOTOS__ = window.__BAKED_PHOTOS__ || {};</script>
+  <style>
+    :root {
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --blue: #0284c7;
+      --sky: #38bdf8;
+      --pink: #ec4899;
+      --green: #10b981;
+      --gold: #f59e0b;
+      --red: #e11d48;
+      --purple: #8b5cf6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Nunito", "Comic Sans MS", "Segoe UI", "Trebuchet MS", system-ui, sans-serif;
+      background: linear-gradient(135deg, #bae6fd 0%, #fef9c3 34%, #fce7f3 68%, #ddd6fe 100%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    #skyDecor { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .bg-cloud {
+      position: absolute; background: rgba(255,255,255,0.68); border-radius: 999px; filter: blur(1px);
+      animation: driftCloud var(--cdur, 32s) linear infinite;
+    }
+    .bg-cloud::before, .bg-cloud::after { content: ""; position: absolute; background: inherit; border-radius: 50%; }
+    .bg-cloud::before { width: 55%; height: 140%; top: -55%; left: 15%; }
+    .bg-cloud::after  { width: 45%; height: 120%; top: -40%; right: 15%; }
+    @keyframes driftCloud { 0% { transform: translateX(-18vw); } 100% { transform: translateX(115vw); } }
+    .sparkle-dot { position: absolute; border-radius: 50%; animation: floatTwinkle var(--d, 4s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
+    @keyframes floatTwinkle { 0%, 100% { opacity: 0.35; transform: translateY(0) scale(0.85); } 50% { opacity: 0.95; transform: translateY(-10px) scale(1.25); } }
+    header.topbar {
+      position: sticky; top: 0; z-index: 60; background: rgba(255, 255, 255, 0.93); backdrop-filter: blur(14px);
+      border-bottom: 3px solid #7dd3fc; box-shadow: 0 4px 20px rgba(14, 165, 233, 0.14); padding: 0.65rem 1.2rem;
+    }
+    .topbar-inner { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.7rem; }
+    .brand { display: flex; align-items: center; gap: 0.6rem; }
+    .brand-badge { background: linear-gradient(135deg, #0ea5e9, #10b981); color: #fff; font-weight: 900; font-size: 0.82rem; padding: 0.3rem 0.78rem; border-radius: 999px; box-shadow: 0 3px 10px rgba(14, 165, 233, 0.3); }
+    .brand-title { font-size: 1.08rem; font-weight: 900; color: #1e293b; }
+    .nav-steps { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .nav-pill { text-decoration: none; color: #334155; background: #f1f5f9; border: 2px solid #cbd5e1; padding: 0.36rem 0.82rem; border-radius: 999px; font-size: 0.84rem; font-weight: 800; transition: all 0.2s ease; }
+    .nav-pill:hover, .nav-pill.active { background: linear-gradient(135deg, #0ea5e9, #8b5cf6); color: #fff; border-color: transparent; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(14, 165, 233, 0.35); }
+    .teacher-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+    .tool-btn { background: #f1f5f9; color: #1e293b; border: 2px solid #cbd5e1; border-radius: 11px; padding: 0.36rem 0.72rem; font-size: 0.81rem; font-weight: 800; cursor: pointer; font-family: inherit; transition: all 0.2s ease; }
+    .tool-btn:hover { background: #e2e8f0; }
+    .tool-btn.on { background: #d1fae5; border-color: #10b981; color: #065f46; }
+    .tool-btn.gold-pill { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .tool-btn.guide-on { background: #ede9fe; border-color: #8b5cf6; color: #5b21b6; }
+    .drawer-panel { max-width: 1280px; margin: 0.6rem auto 0; padding: 0.9rem 1rem; background: #ffffff; border: 2px solid #38bdf8; border-radius: 16px; display: none; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12); }
+    .drawer-panel.open { display: block; animation: fadeDown 0.2s ease; }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+    .photo-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.65rem; margin-top: 0.7rem; }
+    .photo-slot { border: 2px dashed #38bdf8; border-radius: 12px; padding: 0.65rem; text-align: center; cursor: pointer; background: #f0f9ff; color: #0f172a; transition: all 0.2s ease; font-size: 0.82rem; }
+    .photo-slot:hover, .photo-slot.drag-over { border-color: #f59e0b; background: #fefce8; }
+    .photo-slot.loaded { border-style: solid; border-color: #10b981; background: #ecfdf5; color: #065f46; }
+    .voice-row { display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: center; justify-content: space-between; }
+    .voice-picker { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; font-size: 0.84rem; font-weight: 800; color: #1e293b; }
+    .voice-select { background: #f8fafc; color: #0f172a; border: 2px solid #cbd5e1; border-radius: 8px; padding: 0.32rem 0.55rem; font-family: inherit; font-size: 0.82rem; max-width: 240px; }
+    main { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 1.4rem 1.2rem 5.5rem; display: flex; flex-direction: column; gap: 2.4rem; }
+    .hero { text-align: center; padding: 1.8rem 1.3rem; background: linear-gradient(135deg, #0284c7 0%, #06b6d4 35%, #f59e0b 75%, #ec4899 100%); color: #ffffff; border: 4px solid rgba(255,255,255,0.88); border-radius: 28px; box-shadow: 0 18px 40px rgba(14, 165, 233, 0.25); }
+    .hero h1 { font-size: clamp(1.7rem, 3.6vw, 2.55rem); font-weight: 900; text-shadow: 0 3px 10px rgba(15,23,42,0.2); margin-bottom: 0.4rem; }
+    .hero p { color: #f8fafc; font-size: 1.05rem; font-weight: 700; max-width: 780px; margin: 0 auto 1rem; }
+    .lesson-plan-strip { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; align-items: center; background: rgba(255, 255, 255, 0.94); color: #1e293b; padding: 0.52rem 1rem; border-radius: 999px; font-size: 0.86rem; font-weight: 800; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12); }
+    .plan-chip { padding: 0.22rem 0.7rem; border-radius: 999px; background: #e0f2fe; color: #0369a1; }
+    section.lesson-section { background: rgba(255, 255, 255, 0.94); border: 3px solid #ffffff; border-radius: 26px; padding: 1.65rem; box-shadow: 0 14px 36px rgba(15, 23, 42, 0.1); backdrop-filter: blur(8px); }
+    section#dialogue   { border-top: 7px solid #0ea5e9; }
+    section#vocabulary { border-top: 7px solid #10b981; }
+    section#patterns   { border-top: 7px solid #ec4899; }
+    .sec-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: 1rem; margin-bottom: 1.35rem; border-bottom: 2px dashed #e2e8f0; }
+    .sec-title-wrap { display: flex; align-items: center; gap: 0.85rem; }
+    .sec-badge { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; font-size: 1.4rem; font-weight: 900; color: #fff; flex-shrink: 0; }
+    #dialogue .sec-badge   { background: linear-gradient(135deg, #0ea5e9, #3b82f6); box-shadow: 0 4px 12px rgba(14,165,233,0.35); }
+    #vocabulary .sec-badge { background: linear-gradient(135deg, #10b981, #f59e0b); box-shadow: 0 4px 12px rgba(16,185,129,0.35); }
+    #patterns .sec-badge   { background: linear-gradient(135deg, #ec4899, #8b5cf6); box-shadow: 0 4px 12px rgba(236,72,153,0.35); }
+    .sec-title-wrap h2 { font-size: clamp(1.3rem, 2.4vw, 1.78rem); font-weight: 900; color: #0f172a; }
+    .sec-title-wrap small { display: block; color: #0284c7; font-weight: 800; font-size: 0.9rem; }
+    .btn { border: none; border-radius: 12px; padding: 0.52rem 1.05rem; font-weight: 800; font-size: 0.88rem; cursor: pointer; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 0.4rem; font-family: inherit; }
+    .btn-primary { background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #ffffff; box-shadow: 0 4px 12px rgba(14,165,233,0.3); }
+    .btn-gold { background: linear-gradient(135deg, #fbbf24, #f97316); color: #ffffff; box-shadow: 0 4px 12px rgba(245,158,11,0.3); }
+    .btn-pink { background: linear-gradient(135deg, #f472b6, #ec4899); color: #ffffff; box-shadow: 0 4px 12px rgba(236,72,153,0.3); }
+    .btn-ghost { background: #f1f5f9; color: #1e293b; border: 2px solid #cbd5e1; }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .btn-ghost.active { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .teacher-guide-box { background: linear-gradient(135deg, #f5f3ff, #fdf2f8); border: 2px dashed #a78bfa; border-radius: 18px; padding: 1rem 1.15rem; margin-bottom: 1.35rem; }
+    body.hide-guides .teacher-guide-box { display: none; }
+    .tg-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; font-weight: 900; color: #5b21b6; font-size: 1rem; margin-bottom: 0.55rem; }
+    .tg-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem; }
+    .tg-card { background: #ffffff; border-radius: 12px; padding: 0.75rem 0.9rem; border-left: 4px solid #8b5cf6; font-size: 0.87rem; color: #334155; }
+    .tg-card.correction { border-left-color: #e11d48; background: #fff1f2; }
+    .tg-card strong { color: #0f172a; }
+    .tg-card.correction strong { color: #be123c; }
+    .tg-card ul { padding-left: 1.15rem; margin-top: 0.25rem; }
+    .tg-card li { margin-bottom: 0.22rem; }
+    .media-frame { position: relative; width: 100%; overflow: hidden; background: #fff; border-radius: 16px; }
+    .media-frame img.real-photo { display: none; width: 100%; height: auto; }
+    .media-frame.has-photo img.real-photo { display: block; }
+    .media-frame.has-photo svg.fallback-svg { display: none; }
+    .media-frame svg.fallback-svg { width: 100%; height: auto; display: block; }
+    .upload-pill-btn { position: absolute; bottom: 10px; right: 10px; z-index: 6; background: rgba(255, 255, 255, 0.94); color: #92400e; border: 2px solid #f59e0b; border-radius: 999px; padding: 0.24rem 0.7rem; font-size: 0.76rem; font-weight: 800; cursor: pointer; font-family: inherit; box-shadow: 0 3px 8px rgba(0,0,0,0.15); }
+    .upload-pill-btn:hover { background: #fbbf24; color: #fff; }
+    .dialogue-stage-wrap { display: grid; grid-template-columns: 1.15fr 0.95fr; gap: 1.2rem; margin-bottom: 1.35rem; align-items: start; }
+    .sydney-scene-card { border: 3px solid #7dd3fc; border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 10px 26px rgba(14, 165, 233, 0.14); }
+    .hotspot-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; padding: 0.75rem; background: #f0f9ff; border-top: 2px solid #bae6fd; }
+    .hotspot-btn { background: #ffffff; border: 1.5px solid #38bdf8; color: #0369a1; border-radius: 999px; padding: 0.25rem 0.65rem; font-size: 0.78rem; font-weight: 800; cursor: pointer; font-family: inherit; }
+    .hotspot-btn:hover, .hotspot-btn.active { background: #0284c7; color: #fff; }
+    .hotspot-output { padding: 0.65rem 0.85rem; background: #fefce8; border-top: 2px solid #fde68a; font-size: 0.88rem; font-weight: 700; color: #78350f; display: none; }
+    .hotspot-output.show { display: block; animation: fadeDown 0.2s ease; }
+    .dialogue-panel { display: flex; flex-direction: column; gap: 0.65rem; }
+    .mascot-banner { background: linear-gradient(135deg, #e0f2fe, #fef9c3); border: 2px solid #38bdf8; border-radius: 14px; padding: 0.65rem 0.9rem; font-size: 0.88rem; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; cursor: pointer; }
+    .mascot-banner:hover { border-color: #0284c7; }
+    .d-line { display: flex; align-items: center; gap: 0.7rem; padding: 0.72rem 0.9rem; border-radius: 14px; background: #ffffff; border: 2px solid #e2e8f0; cursor: pointer; transition: all 0.2s ease; }
+    .d-line:hover { background: #f8fafc; border-color: #38bdf8; transform: translateX(3px); }
+    .d-line.speaking { background: #e0f2fe; border-color: #0284c7; box-shadow: 0 0 16px rgba(14,165,233,0.22); }
+    .d-line.dimmed { opacity: 0.35; }
+    .d-line.blurred .d-text { filter: blur(6px); }
+    .d-line.blurred:hover .d-text { filter: blur(0); }
+    .sp-pill { min-width: 68px; text-align: center; padding: 0.24rem 0.5rem; border-radius: 10px; font-weight: 900; font-size: 0.78rem; flex-shrink: 0; }
+    .sp-peter { background: #d1fae5; color: #065f46; border: 1.5px solid #10b981; }
+    .sp-sam   { background: #fef3c7; color: #b45309; border: 1.5px solid #f59e0b; }
+    .d-text { font-weight: 800; font-size: 0.98rem; color: #0f172a; flex: 1; transition: filter 0.2s; }
+    .roleplay-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem; background: #f8fafc; padding: 0.75rem 1rem; border-radius: 14px; border: 2px solid #e2e8f0; margin-bottom: 1.1rem; }
+    .time-reading-box { background: linear-gradient(135deg, #f0f9ff, #ecfdf5); border: 2.5px solid #38bdf8; border-radius: 20px; padding: 1.2rem; }
+    .tr-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.7rem; margin-bottom: 0.9rem; }
+    .stopwatch-pill { background: #0f172a; color: #fde047; font-family: monospace; font-size: 1.25rem; font-weight: 900; padding: 0.35rem 0.85rem; border-radius: 12px; letter-spacing: 0.05em; }
+    .strip-slots, .strip-pool { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.6rem; margin-bottom: 0.8rem; }
+    .strip-slot { min-height: 54px; border: 2px dashed #94a3b8; border-radius: 12px; padding: 0.5rem 0.7rem; background: rgba(255,255,255,0.65); display: flex; align-items: center; gap: 0.45rem; font-size: 0.86rem; font-weight: 800; color: #64748b; }
+    .strip-slot.filled { border-style: solid; border-color: #10b981; background: #d1fae5; color: #065f46; }
+    .strip-card { background: #ffffff; border: 2px solid #0ea5e9; border-radius: 12px; padding: 0.55rem 0.75rem; font-size: 0.88rem; font-weight: 800; color: #0f172a; cursor: pointer; transition: all 0.2s; box-shadow: 0 3px 8px rgba(14,165,233,0.12); }
+    .strip-card:hover { transform: translateY(-2px); background: #e0f2fe; }
+    .strip-card.used { opacity: 0.25; pointer-events: none; }
+    .strip-card.wrong-pick { animation: shakeCard 0.35s ease; border-color: #ef4444; background: #fee2e2; }
+    @keyframes shakeCard { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-7px);} 75%{transform:translateX(7px);} }
+    .months-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.7rem; margin-bottom: 1.2rem; }
+    .season-pill-box { border-radius: 14px; padding: 0.65rem 0.85rem; font-size: 0.84rem; font-weight: 800; cursor: pointer; border: 2px solid transparent; transition: transform 0.2s; }
+    .season-pill-box:hover { transform: translateY(-2px); }
+    .sp-spring { background: #dcfce7; border-color: #4ade80; color: #166534; }
+    .sp-summer { background: #fef3c7; border-color: #fbbf24; color: #92400e; }
+    .sp-fall   { background: #ffedd5; border-color: #fb923c; color: #9a3412; }
+    .sp-winter { background: #e0f2fe; border-color: #38bdf8; color: #075985; }
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 1rem; margin-bottom: 1.4rem; }
+    .vocab-card { background: #ffffff; border: 3px solid #cbd5e1; border-radius: 20px; padding: 0.85rem; text-align: center; cursor: pointer; transition: all 0.25s ease; position: relative; box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06); }
+    .vocab-card:hover { transform: translateY(-4px); border-color: #10b981; }
+    .vocab-card.pop { animation: smashHit 0.4s ease; border-color: #10b981; box-shadow: 0 0 22px rgba(16,185,129,0.4); }
+    @keyframes smashHit { 0%{transform:scale(1);} 45%{transform:scale(0.93);} 75%{transform:scale(1.05);} 100%{transform:scale(1);} }
+    .vocab-card .media-frame { height: 155px; display: flex; align-items: center; justify-content: center; border-radius: 12px; }
+    .vocab-card .media-frame img.real-photo { max-height: 155px; width: auto; max-width: 100%; margin: 0 auto; object-fit: contain; }
+    .vocab-word { font-size: 1.28rem; font-weight: 900; color: #0f172a; margin-top: 0.4rem; transition: opacity 0.2s; }
+    .vocab-card.hide-word .vocab-word { opacity: 0; }
+    .vocab-sub { font-size: 0.78rem; font-weight: 800; color: #0284c7; margin-top: 0.15rem; }
+    .vz-badge { display: inline-block; background: #ffe4e6; color: #be123c; border: 1px solid #fda4af; border-radius: 999px; padding: 0.1rem 0.48rem; font-size: 0.72rem; font-weight: 900; margin-top: 0.2rem; }
+    .vocab-games-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.2rem; }
+    .game-card-box { background: #f8fafc; border: 2.5px solid #cbd5e1; border-radius: 20px; padding: 1.15rem; }
+    .cross-board { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #1e293b; padding: 6px; border-radius: 16px; margin-top: 0.75rem; }
+    .quad-cell { background: #ffffff; border-radius: 11px; padding: 0.85rem 0.6rem; text-align: center; cursor: pointer; transition: all 0.2s; border: 3px solid transparent; }
+    .quad-cell:hover { transform: scale(1.02); }
+    .quad-cell.q-spring { background: #dcfce7; }
+    .quad-cell.q-summer { background: #fef3c7; }
+    .quad-cell.q-fall   { background: #ffedd5; }
+    .quad-cell.q-winter { background: #e0f2fe; }
+    .quad-cell.target-hit { animation: smashHit 0.45s ease; border-color: #10b981; }
+    .quad-cell.target-miss { animation: shakeCard 0.35s ease; border-color: #ef4444; }
+    .pm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.75rem; }
+    .pm-col { display: flex; flex-direction: column; gap: 0.5rem; }
+    .pm-btn { padding: 0.58rem 0.7rem; border-radius: 12px; border: 2px solid #cbd5e1; background: #ffffff; font-weight: 800; font-size: 0.9rem; color: #0f172a; cursor: pointer; font-family: inherit; transition: all 0.2s; }
+    .pm-btn:hover { border-color: #0ea5e9; background: #f0f9ff; }
+    .pm-btn.picked { background: #fef3c7; border-color: #f59e0b; color: #92400e; transform: scale(1.03); }
+    .pm-btn.matched { background: #d1fae5; border-color: #10b981; color: #065f46; pointer-events: none; }
+    .pm-btn.wrong-pair { animation: shakeCard 0.35s ease; border-color: #ef4444; background: #fee2e2; }
+    .pattern-tables-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.2rem; margin-bottom: 1.4rem; }
+    .p-table-card { background: #ffffff; border: 3px solid #f472b6; border-radius: 20px; padding: 1rem; box-shadow: 0 8px 20px rgba(236, 72, 153, 0.1); }
+    .p-row-pink, .p-row-grey { display: grid; border-radius: 12px; overflow: hidden; font-weight: 800; margin-bottom: 0.55rem; border: 1.5px solid #cbd5e1; font-size: 0.96rem; }
+    .p-row-pink { grid-template-columns: 0.9fr 0.9fr 1fr 0.9fr 0.7fr 1.3fr; background: #fce7f3; color: #1e293b; }
+    .p-row-grey { grid-template-columns: 0.9fr 1.1fr 1.6fr 1.3fr; background: #f1f5f9; color: #1e293b; }
+    .p-cell { padding: 0.65rem 0.4rem; border-right: 1px solid rgba(255,255,255,0.85); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .p-cell:last-child { border-right: none; }
+    .p-clickable { cursor: pointer; background: rgba(255,255,255,0.75); border: 1.5px dashed #0284c7; border-radius: 8px; padding: 0.12rem 0.45rem; transition: all 0.18s; user-select: none; }
+    .p-clickable:hover { background: #fff; transform: scale(1.04); }
+    .red-s { color: #e11d48; font-weight: 900; font-size: 1.12em; }
+    .blue-act { color: #0284c7; }
+    .red-sea { color: #e11d48; }
+    .live-qa-preview { background: linear-gradient(135deg, #4f46e5, #ec4899); color: #ffffff; border-radius: 14px; padding: 0.85rem 1rem; font-weight: 800; font-size: 1.02rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem; }
+    .magnet-game-box { background: linear-gradient(135deg, #fefce8, #fdf2f8); border: 3px solid #fbbf24; border-radius: 22px; padding: 1.25rem; }
+    .magnet-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.65rem; margin: 0.55rem 0; }
+    .magnet-card { background: #ffffff; border: 2.5px solid #cbd5e1; border-radius: 14px; padding: 0.65rem 0.5rem; text-align: center; font-weight: 900; font-size: 0.94rem; cursor: pointer; position: relative; transition: all 0.2s; }
+    .magnet-card:hover { border-color: #0ea5e9; }
+    .magnet-card.has-mag1 { border-color: #ef4444; background: #fff1f2; box-shadow: 0 0 0 2px rgba(239,68,68,0.25); }
+    .magnet-card.has-mag2 { border-color: #0284c7; background: #f0f9ff; box-shadow: 0 0 0 2px rgba(2,132,199,0.25); }
+    .mag-pin { display: inline-block; font-size: 0.72rem; padding: 0.1rem 0.45rem; border-radius: 999px; color: #fff; margin-bottom: 0.2rem; }
+    .pronoun-die-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem; background: #ffffff; border: 2px solid #f472b6; border-radius: 16px; padding: 0.85rem 1rem; margin: 0.8rem 0; }
+    .die-face-pill { background: linear-gradient(135deg, #ec4899, #8b5cf6); color: #fff; font-size: 1.25rem; font-weight: 900; padding: 0.45rem 1.1rem; border-radius: 14px; min-width: 135px; text-align: center; box-shadow: 0 4px 14px rgba(236,72,153,0.3); }
+    .confetti-piece { position: fixed; width: 10px; height: 10px; z-index: 999; pointer-events: none; animation: confettiFall 1.1s ease-out forwards; }
+    @keyframes confettiFall { 0% { opacity: 1; transform: translate(0, 0) rotate(0deg); } 100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(360deg); } }
+    .floating-nav-dock { position: fixed; right: 22px; bottom: 24px; z-index: 90; display: flex; flex-direction: column; gap: 0.65rem; opacity: 0; pointer-events: none; transform: translateY(18px); transition: opacity 0.45s ease, transform 0.3s ease; }
+    .floating-nav-dock.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .floating-nav-dock.visible.faded { opacity: 0.25; }
+    .floating-nav-dock.visible:hover, .floating-nav-dock.visible:focus-within { opacity: 1; }
+    .float-icon-btn { width: 52px; height: 52px; border-radius: 50%; border: 3px solid #ffffff; display: grid; place-items: center; color: #ffffff; text-decoration: none; cursor: pointer; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.22); transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease; position: relative; }
+    .float-icon-btn:hover { transform: translateY(-3px) scale(1.08); box-shadow: 0 12px 26px rgba(15,23,42,0.28); filter: brightness(1.06); }
+    .float-top-btn  { background: linear-gradient(135deg, #0ea5e9, #6366f1); }
+    .float-home-btn { background: linear-gradient(135deg, #f97316, #ec4899); }
+    .float-tooltip { position: absolute; right: 62px; background: rgba(15,23,42,0.88); color: #ffffff; font-size: 0.78rem; font-weight: 800; padding: 0.25rem 0.6rem; border-radius: 8px; white-space: nowrap; opacity: 0; pointer-events: none; transform: translateX(6px); transition: opacity 0.2s ease, transform 0.2s ease; }
+    .float-icon-btn:hover .float-tooltip { opacity: 1; transform: translateX(0); }
+    @media (max-width: 860px) {
+      .dialogue-stage-wrap { grid-template-columns: 1fr; }
+      section.lesson-section { padding: 1.1rem; }
+      .p-row-pink, .p-row-grey { min-width: 540px; }
+      .p-table-card { overflow-x: auto; }
+      .floating-nav-dock { right: 14px; bottom: 16px; }
+      .float-icon-btn { width: 46px; height: 46px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="skyDecor"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">MJ6 · UNIT 6</span>
+        <span class="brand-title">Seasons &amp; Sydney</span>
+      </div>
+      <nav class="nav-steps">
+        <a href="#dialogue" class="nav-pill active">1. Dialogue (15m)</a>
+        <a href="#vocabulary" class="nav-pill">2. Vocabulary (15m)</a>
+        <a href="#patterns" class="nav-pill">3. Patterns (15m)</a>
+      </nav>
+      <div class="teacher-tools">
+        <button id="guideToggleBtn" class="tool-btn guide-on">👩‍🏫 Teacher Guide: ON</button>
+        <button id="photoDrawerBtn" class="tool-btn gold-pill">🖼️ Upload Photos (Auto-Crop)</button>
+        <button id="voiceDrawerBtn" class="tool-btn on">🇬🇧 UK Voices ▾</button>
+        <button id="timerBtn" class="tool-btn" title="Click to start/pause 15m class timer">⏱️ 15:00</button>
+        <button id="voiceToggle" class="tool-btn on">🔊 Voice: ON</button>
+        <button id="sfxToggle" class="tool-btn on">✨ SFX: ON</button>
+      </div>
+    </div>
+
+    <div class="drawer-panel" id="photoDrawer">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <span id="photoSaveStatus" style="font-weight:800; color:#059669;">
+          📌 Uploaded photos save permanently in your browser until you manually replace them!
+        </span>
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="tool-btn on" id="cropModeToggleBtn" title="Toggle Auto-Crop vs Full Image">✂️ Mode: Auto-Crop</button>
+          <button type="button" class="tool-btn gold-pill" id="exportHtmlBtn" title="Download a standalone HTML file with all your uploaded photos baked inside">
+            💾 Export HTML With Photos
+          </button>
+        </div>
+      </div>
+      <div class="photo-slots">
+        <div class="photo-slot" data-slot="dialogue"><strong>1. Dialogue (Sydney pp.48–49)</strong><br><small>Click or drop image to upload / replace</small></div>
+        <div class="photo-slot" data-slot="vocab"><strong>2. Vocabulary (8 Flashcards)</strong><br><small>Click or drop image to upload / replace all 8</small></div>
+        <div class="photo-slot" data-slot="patTable"><strong>3. Pattern Table (Pink/Grey)</strong><br><small>Click or drop image to upload / replace</small></div>
+        <div class="photo-slot" data-slot="patDrill"><strong>4. Pattern Drill Slide</strong><br><small>Click or drop image to upload / replace</small></div>
+      </div>
+      <input type="file" id="slotFileInput" accept="image/*" style="position:fixed; left:-9999px; top:-9999px; opacity:0;" />
+    </div>
+
+    <div class="drawer-panel" id="voiceDrawer">
+      <div class="voice-row">
+        <div class="voice-picker">
+          <span style="color:#065f46;">👦 Peter / Sam (UK Male):</span>
+          <select id="maleVoiceSel" class="voice-select"></select>
+          <button type="button" class="tool-btn" onclick="testChar('male')">▶ Test</button>
+        </div>
+        <div class="voice-picker">
+          <span style="color:#be185d;">👧 Mia / Jane (UK Young Girl):</span>
+          <select id="girlVoiceSel" class="voice-select"></select>
+          <button type="button" class="tool-btn" onclick="testChar('girl')">▶ Test</button>
+        </div>
+      </div>
+      <div id="ukVoiceStatus" style="margin-top:0.45rem; font-size:0.8rem; color:#0284c7; font-weight:700;">Detecting natural British English voices...</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>☀️ Magic Joy 6 · Unit 6: Summer in Australia! ⛵</h1>
+      <p>Play, speak, match, and explore Sydney Harbour, the 4 seasons, and seasonal activities with Teacher's Manual games &amp; guidance!</p>
+      <div class="lesson-plan-strip">
+        <span class="plan-chip">1. Dialogue + Picture Telling + Time Your Reading (15m)</span> ➜
+        <span class="plan-chip" style="background:#d1fae5; color:#065f46;">2. Vocabulary + Hammer Grid + Pass &amp; Match (15m)</span> ➜
+        <span class="plan-chip" style="background:#fce7f3; color:#be185d;">3. Patterns + Two Magnets &amp; Pronoun Die (15m)</span>
+      </div>
+    </div>
+
+    <section id="dialogue" class="lesson-section">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <div class="sec-badge">1</div>
+          <div>
+            <h2>Dialogue: Hot January in Sydney</h2>
+            <small>15 minutes · CD1 30–32 (pp. 48–49) · Picture Telling, Role Play &amp; Time Your Reading</small>
+          </div>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="playDialogueBtn">▶ Play Full Dialogue</button>
+          <button type="button" class="btn btn-gold" onclick="openSlotUpload('dialogue')">📷 Upload / Replace Photo</button>
+        </div>
+      </div>
+
+      <div class="teacher-guide-box">
+        <div class="tg-header"><span>👩‍🏫 Teacher's Guide &amp; Corrections (Dialogue · TM pp. 142–143)</span></div>
+        <div class="tg-cols">
+          <div class="tg-card">
+            <strong>📖 Picture Telling Guide:</strong>
+            <ul>
+              <li>Point at the sky, ocean, seagulls, <strong>Sydney Opera House</strong> &amp; <strong>Sydney Harbor Bridge</strong> (guide Ss to say each once).</li>
+              <li>Point at Mia &amp; Jane taking a picture → ask: <em>"When you take a picture, you say..."</em> → Ss: <strong>"Cheese!"</strong></li>
+              <li>Check the sign: <strong>January 20</strong>, <strong>40°C</strong>. Contrast: <em>In Australia, January is hot summer; in Taiwan, January is cold winter!</em></li>
+            </ul>
+          </div>
+          <div class="tg-card correction">
+            <strong>⚠️ Mandatory Corrections &amp; Order:</strong>
+            <ul>
+              <li><strong>Mascots First:</strong> Always guide students to read Beauty &amp; Skinny's bubbles (<em>"I like to swim in summer!" / "Me too!"</em>) <strong>before</strong> practicing the main dialogue.</li>
+              <li><strong>Complete Sentences:</strong> If a response pattern was already taught before, require students to answer in a <strong>complete sentence</strong> (e.g., <em>"Yes, it's hot in January in Australia."</em>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialogue-stage-wrap">
+        <div class="sydney-scene-card">
+          <div class="media-frame" id="frameDialogue">
+            <img id="imgDialogue" class="real-photo" alt="Sydney Harbour Dialogue Scene" />
+            <svg class="fallback-svg" viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="sydSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#38bdf8"/><stop offset="65%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#fef9c3"/>
+                </linearGradient>
+                <linearGradient id="sydSea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0369a1"/>
+                </linearGradient>
+              </defs>
+              <rect width="640" height="420" fill="url(#sydSky)"/>
+              <circle cx="400" cy="52" r="34" fill="#fbbf24" opacity="0.85"/>
+              <circle cx="400" cy="52" r="24" fill="#fde047"/>
+              <g transform="translate(390, 62)" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2">
+                <path d="M0,70 Q15,10 55,0 Q45,45 45,70 Z"/>
+                <path d="M35,70 Q55,15 95,8 Q85,48 82,70 Z"/>
+                <path d="M72,70 Q92,25 122,20 Q112,50 110,70 Z"/>
+                <rect x="-10" y="70" width="150" height="10" fill="#cbd5e1"/>
+              </g>
+              <path d="M310,128 Q360,92 410,128" fill="none" stroke="#94a3b8" stroke-width="3"/>
+              <path d="M0,150 Q260,130 430,150 L430,300 L0,330 Z" fill="url(#sydSea)"/>
+              <path d="M0,315 Q340,240 445,140 L640,140 L640,420 L0,420 Z" fill="#e7e5e4" stroke="#94a3b8" stroke-width="3"/>
+              <g transform="translate(540, 26)">
+                <rect x="34" y="0" width="7" height="390" fill="#64748b"/>
+                <rect x="0" y="14" width="74" height="82" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+                <text x="37" y="38" text-anchor="middle" font-size="10" font-weight="800" fill="#fde047">JANUARY 20</text>
+                <text x="37" y="59" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">104 °F</text>
+                <text x="37" y="80" text-anchor="middle" font-size="13" font-weight="900" fill="#fb7185">40 °C</text>
+              </g>
+              <g transform="translate(15, 130)">
+                <path d="M0,105 L190,145 L335,70 L315,35 L155,45 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+                <path d="M125,52 L270,38 L245,82 L135,88 Z" fill="#0284c7"/>
+                <circle cx="52" cy="40" r="14" fill="#fed7aa"/>
+                <rect x="42" y="54" width="22" height="30" rx="5" fill="#fff"/>
+                <line x1="36" y1="68" x2="-10" y2="10" stroke="#78350f" stroke-width="2.5"/>
+              </g>
+              <g transform="translate(95, 132)">
+                <ellipse cx="0" cy="0" rx="14" ry="7" fill="#78350f"/>
+                <circle cx="15" cy="2" r="7" fill="#fff" stroke="#ef4444" stroke-width="2"/>
+                <text x="-15" y="-16" font-size="9" font-weight="800" fill="#fff">I like to swim in summer!</text>
+              </g>
+              <g transform="translate(155, 255)">
+                <circle cx="0" cy="0" r="16" fill="#fed7aa"/><rect x="-12" y="18" width="24" height="36" rx="6" fill="#16a34a"/>
+                <circle cx="95" cy="-12" r="16" fill="#fed7aa"/><rect x="83" y="6" width="24" height="38" rx="6" fill="#f59e0b"/>
+              </g>
+              <g transform="translate(425, 190)">
+                <circle cx="0" cy="0" r="15" fill="#fed7aa"/><rect x="-11" y="16" width="22" height="32" rx="6" fill="#ec4899"/>
+                <circle cx="75" cy="-10" r="16" fill="#f8fafc" stroke="#94a3b8"/>
+                <polygon points="65,-24 68,-34 75,-27 82,-34 85,-24" fill="#fde047"/>
+                <path d="M62,6 L88,6 L94,34 L56,34 Z" fill="#9333ea"/>
+              </g>
+              <g transform="translate(520, 290)">
+                <ellipse cx="0" cy="12" rx="18" ry="11" fill="#84cc16"/>
+                <circle cx="14" cy="0" r="10" fill="#84cc16"/>
+              </g>
+            </svg>
+            <button type="button" class="upload-pill-btn" onclick="openSlotUpload('dialogue')">📷 Upload Sydney Photo</button>
+          </div>
+          <div class="hotspot-bar">
+            <span style="font-size:0.78rem; font-weight:900; color:#0f172a; align-self:center;">🔎 Picture Telling Q&amp;A:</span>
+            <button type="button" class="hotspot-btn" onclick="showHotspot('landmarks', this)">🏛️ Opera House &amp; Bridge</button>
+            <button type="button" class="hotspot-btn" onclick="showHotspot('cheese', this)">📸 Mia's Photo ("Cheese!")</button>
+            <button type="button" class="hotspot-btn" onclick="showHotspot('weather', this)">🌡️ Jan 20 · 40°C (TW vs AU)</button>
+            <button type="button" class="hotspot-btn" onclick="showHotspot('mascots', this)">🦦 Beauty &amp; Skinny</button>
+            <button type="button" class="hotspot-btn" onclick="showHotspot('dad', this)">⛵ Sam's Dad</button>
+          </div>
+          <div class="hotspot-output" id="hotspotOutput"></div>
+        </div>
+
+        <div class="dialogue-panel">
+          <div class="mascot-banner" onclick="speakMascots()">
+            <span>🦦 <strong>Mascots (Read First!):</strong> "I like to swim in summer!" — "Me too!"</span>
+            <span>🔊</span>
+          </div>
+          <div id="dialogueList" style="display:flex; flex-direction:column; gap:0.55rem;"></div>
+        </div>
+      </div>
+
+      <div class="roleplay-bar">
+        <div style="display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center;">
+          <span style="font-weight:900; color:#0369a1;">🎭 Practice Role Play (p.143):</span>
+          <button type="button" class="btn btn-ghost active" data-role="all">All</button>
+          <button type="button" class="btn btn-ghost" data-role="peter">Group A: Peter</button>
+          <button type="button" class="btn btn-ghost" data-role="sam">Group B: Sam</button>
+          <button type="button" class="btn btn-ghost" id="blurDialogueBtn">🙈 Hide Text</button>
+        </div>
+        <span style="font-size:0.84rem; color:var(--text-muted); font-weight:700;">Stand up when reading, then swap roles!</span>
+      </div>
+
+      <div class="time-reading-box">
+        <div class="tr-top">
+          <div>
+            <h3 style="color:#0369a1; font-size:1.15rem; font-weight:900;">⏱️ Activity: Time Your Reading! (TM p. 143)</h3>
+            <small style="color:var(--text-muted); font-weight:700;">Click Start, tap the dialogue strips in order (1 → 5), read aloud, and beat the clock with fewest mistakes!</small>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+            <div class="stopwatch-pill" id="trStopwatch">00.0s</div>
+            <span style="font-weight:800; color:#be123c;">Mistakes: <strong id="trMistakes">0</strong></span>
+            <button type="button" class="btn btn-gold" id="trStartBtn">▶ Start Race</button>
+          </div>
+        </div>
+        <div class="strip-slots" id="stripSlots"></div>
+        <div class="strip-pool" id="stripPool"></div>
+      </div>
+    </section>
+
+    <section id="vocabulary" class="lesson-section">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <div class="sec-badge">2</div>
+          <div>
+            <h2>Vocabulary: 4 Seasons &amp; 4 Activities</h2>
+            <small style="color:#059669;">15 minutes · CD1 33 · Seasons, Activities, See-Say Hammer Grid &amp; Pass and Match</small>
+          </div>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-gold" onclick="openSlotUpload('vocab')">📷 Upload / Replace Vocab</button>
+          <button type="button" class="btn btn-ghost" id="toggleVocabWordsBtn">🃏 Picture-Side / Word-Side</button>
+        </div>
+      </div>
+
+      <div class="teacher-guide-box">
+        <div class="tg-header"><span>👩‍🏫 Teacher's Guide &amp; Corrections (Vocabulary · TM pp. 145–146)</span></div>
+        <div class="tg-cols">
+          <div class="tg-card">
+            <strong>📅 Months &amp; 4-Part Cross Board:</strong>
+            <ul>
+              <li>Review all 12 months (Jan–Dec) first, then match Taiwan's seasons (below).</li>
+              <li>Draw a cross in the center of the board to divide it into <strong>4 parts</strong>. Flip Picture-side → Word-side and spell with phonics rules.</li>
+              <li>Pair each activity with its season using: <strong>"I like to ___ in ___."</strong></li>
+            </ul>
+          </div>
+          <div class="tg-card correction">
+            <strong>⚠️ Pronunciation &amp; Phonics Correction:</strong>
+            <ul>
+              <li><strong>"maple leaves" [vz]:</strong> Make sure students pronounce <strong>"maple leaves"</strong> with the proper <strong>[vz]</strong> sound at the end! Tell them to <strong>put their top teeth on their bottom lip</strong> so <code>[v]</code> + <code>[z]</code> sounds natural (not <em>"leafs"</em>!).</li>
+              <li><strong>Local Season Awareness:</strong> Use the corresponding months for Taiwan (not Australia's reversed seasons) when teaching the 4 seasons.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="months-strip">
+        <div class="season-pill-box sp-spring" onclick="speakText('It is warm in spring. March, April, May.', 'girl')">🌸 <strong>spring</strong> · It's warm in spring.<br><small>March, April, May 🔊</small></div>
+        <div class="season-pill-box sp-summer" onclick="speakText('It is hot in summer. June, July, August.', 'male')">☀️ <strong>summer</strong> · It's hot in summer.<br><small>June, July, August 🔊</small></div>
+        <div class="season-pill-box sp-fall" onclick="speakText('It is cool in fall. September, October, November.', 'girl')">🍁 <strong>fall</strong> · It's cool in fall.<br><small>September, October, November 🔊</small></div>
+        <div class="season-pill-box sp-winter" onclick="speakText('It is cold in winter. December, January, February.', 'male')">❄️ <strong>winter</strong> · It's cold in winter.<br><small>December, January, February 🔊</small></div>
+      </div>
+
+      <div class="vocab-grid" id="vocabGrid"></div>
+
+      <div class="vocab-games-grid">
+        <div class="game-card-box" style="background:#fefce8; border-color:#fde68a;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <h3 style="color:#92400e; font-size:1.1rem; font-weight:900;">🔨 Practice: See-Say Hammer Grid (p. 145)</h3>
+            <button type="button" class="btn btn-gold" id="startHammerBtn">▶ Start / Next Call</button>
+          </div>
+          <p style="font-size:0.83rem; color:var(--text-muted); margin-top:0.25rem;">Call a season or activity + student number! Hit the matching quadrant, say the full phrase, and spell it!</p>
+          <div id="hammerPrompt" style="margin-top:0.55rem; font-weight:900; color:#be123c; font-size:1rem;">Click "Start / Next Call" to begin! &nbsp;|&nbsp; Score: <span id="hammerScore">0</span></div>
+          <div class="cross-board" id="crossBoard">
+            <div class="quad-cell q-spring" data-season="spring" data-act="have a picnic"><div style="font-size:1.5rem;">🌸🧺</div><div style="font-weight:900; color:#166534;">spring</div><div style="font-size:0.82rem; font-weight:800; color:#15803d;">have a picnic</div></div>
+            <div class="quad-cell q-summer" data-season="summer" data-act="swim in the pool"><div style="font-size:1.5rem;">☀️🏊</div><div style="font-weight:900; color:#92400e;">summer</div><div style="font-size:0.82rem; font-weight:800; color:#b45309;">swim in the pool</div></div>
+            <div class="quad-cell q-fall" data-season="fall" data-act="see maple leaves"><div style="font-size:1.5rem;">🍁🍂</div><div style="font-weight:900; color:#9a3412;">fall</div><div style="font-size:0.82rem; font-weight:800; color:#c2410c;">see maple leaves</div></div>
+            <div class="quad-cell q-winter" data-season="winter" data-act="eat hot pot"><div style="font-size:1.5rem;">❄️🍲</div><div style="font-weight:900; color:#075985;">winter</div><div style="font-size:0.82rem; font-weight:800; color:#0369a1;">eat hot pot</div></div>
+          </div>
+        </div>
+
+        <div class="game-card-box" style="background:#f0f9ff; border-color:#bae6fd;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <h3 style="color:#0369a1; font-size:1.1rem; font-weight:900;">🃏 Activity: Pass and Match (p. 145)</h3>
+            <button type="button" class="btn btn-primary" id="resetPassMatchBtn">↻ Shuffle Pairs</button>
+          </div>
+          <p style="font-size:0.83rem; color:var(--text-muted); margin-top:0.25rem;">"Stop! Go!" — Pick a Season, then tap its matching Activity to say <em>"We like to ___ in ___."</em>!</p>
+          <div id="pmOutput" style="margin-top:0.5rem; font-weight:900; color:#059669; min-height:24px;"></div>
+          <div class="pm-grid"><div class="pm-col" id="pmSeasons"></div><div class="pm-col" id="pmActivities"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="patterns" class="lesson-section">
+      <div class="sec-header">
+        <div class="sec-title-wrap">
+          <div class="sec-badge">3</div>
+          <div>
+            <h2>Patterns: What do/does ... like to do?</h2>
+            <small style="color:#db2777;">15 minutes · CD1 34 · Deductive Method, Red "s" in likes &amp; Two Magnets + Die Game</small>
+          </div>
+        </div>
+        <button type="button" class="btn btn-pink" id="speakPatternQABtn">🔊 Speak Q &amp; A</button>
+      </div>
+
+      <div class="teacher-guide-box">
+        <div class="tg-header"><span>👩‍🏫 Teacher's Guide &amp; Corrections (Patterns · TM p. 147)</span></div>
+        <div class="tg-cols">
+          <div class="tg-card">
+            <strong>🧠 Deductive Presentation:</strong>
+            <ul>
+              <li>Draw an ice cream cone on the board: <em>"I like to eat ice cream in summer."</em> (underline season &amp; activity) → ask <em>"What do you like to do in summer?"</em></li>
+              <li>Show flashcards &amp; have students answer in complete sentences.</li>
+              <li>Practice <strong>"he"</strong>, <strong>"she"</strong>, <strong>"they"</strong>, and <strong>"Name(s)"</strong>.</li>
+            </ul>
+          </div>
+          <div class="tg-card correction">
+            <strong>⚠️ Grammar Emphasis &amp; Corrections:</strong>
+            <ul>
+              <li><strong>Different Color Marker for "s":</strong> Always highlight the <span class="red-s">s</span> in <strong>like<span class="red-s">s</span></strong> in <strong>RED</strong> when teaching 3rd-person singular (<em>He/She/Mia like<span class="red-s">s</span> to...</em>)!</li>
+              <li><strong>Question vs. Answer Check:</strong> Remind students it is <em>"What <strong>does</strong> he <strong>like</strong>..."</em> (no <em>-s</em> on <em>like</em> after <em>does</em>!) → <em>"He <strong>likes</strong>..."</em></li>
+              <li><strong>"Name(s)" Die Rule:</strong> Give 1 name (singular → <em>does / likes</em>) OR 2 names (plural → <em>do / like</em>)!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="pattern-tables-grid">
+        <div class="p-table-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem; flex-wrap:wrap; gap:0.4rem;">
+            <strong style="color:#be185d;">📊 Interactive Pattern Table (Click to switch!)</strong>
+            <button type="button" class="btn btn-ghost" style="padding:0.25rem 0.6rem; font-size:0.78rem;" onclick="openSlotUpload('patTable')">📷 Upload / Replace</button>
+          </div>
+          <div class="media-frame" id="framePatTable" style="display:none; margin-bottom:0.7rem;"><img id="imgPatTable" class="real-photo" alt="Pattern Table" /></div>
+          <div class="p-row-pink">
+            <div class="p-cell">What</div><div class="p-cell" id="ptAuxCell">do</div>
+            <div class="p-cell"><span class="p-clickable" id="ptSubjBtn">you / they ▾</span></div>
+            <div class="p-cell">like to</div><div class="p-cell">do</div>
+            <div class="p-cell"><span class="p-clickable red-sea" id="ptSeasonBtn">in spring? ▾</span></div>
+          </div>
+          <div class="p-row-grey">
+            <div class="p-cell" id="ptAnsSubj">I / We / They</div><div class="p-cell" id="ptAnsLike">like to</div>
+            <div class="p-cell"><span class="p-clickable blue-act" id="ptActBtn">have a picnic ▾</span></div>
+            <div class="p-cell red-sea" id="ptAnsSeason">in spring.</div>
+          </div>
+          <div class="live-qa-preview" style="margin-top:0.7rem;">
+            <div><div id="ptLiveQ">Q: What do you like to do in spring?</div><div id="ptLiveA" style="color:#fde047;">A: I like to have a picnic in spring.</div></div>
+            <button type="button" class="btn btn-gold" onclick="speakPatternQA()">🔊 Speak</button>
+          </div>
+        </div>
+
+        <div class="p-table-card" style="border-color:#fbbf24; background:#fffbeb;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem; flex-wrap:wrap; gap:0.4rem;">
+            <strong style="color:#92400e;">✏️ Grammar Spotlight: "do" vs. "does" &amp; "like" vs. "likes"</strong>
+            <button type="button" class="btn btn-ghost" style="padding:0.25rem 0.6rem; font-size:0.78rem;" onclick="openSlotUpload('patDrill')">📷 Upload / Replace</button>
+          </div>
+          <div class="media-frame" id="framePatDrill" style="display:none; margin-bottom:0.7rem;"><img id="imgPatDrill" class="real-photo" alt="Pattern Drill Slide" /></div>
+          <div style="background:#ffffff; border-radius:14px; padding:0.9rem; border:2px solid #fde68a; font-weight:800; line-height:1.9; font-size:1.02rem;">
+            <div>1. What <strong>do</strong> you/they like to do in <span class="red-sea">spring</span>?</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;➜ I/We/They <strong>like</strong> to <span class="blue-act" id="spAct1">have a picnic</span> in <span class="red-sea" id="spSea1">spring</span>.</div>
+            <hr style="border:none; border-top:1.5px dashed #cbd5e1; margin:0.45rem 0;">
+            <div>2. What <strong style="color:#e11d48;">does</strong> 😊 he/she/Mia <strong>like</strong> to do in <span class="red-sea" id="spSea2">spring</span>?</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;➜ He/She/Mia <strong>like<span class="red-s">s</span></strong> to <span class="blue-act" id="spAct2">have a picnic</span> in <span class="red-sea" id="spSea3">spring</span>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="magnet-game-box">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.7rem;">
+          <div>
+            <h3 style="color:#92400e; font-size:1.2rem; font-weight:900;">🧲 Practice: Q&amp;A with Two Magnets &amp; Pronoun Die (TM p. 147)</h3>
+            <small style="color:var(--text-muted); font-weight:700;">Group 1 rolls the Pronoun Die + places Magnet 1 on a Season to ask the Question. Group 2 places Magnet 2 on an Activity to Answer! Swap roles!</small>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <span style="background:#fff; padding:0.35rem 0.75rem; border-radius:10px; border:2px solid #ef4444; font-weight:900; color:#b91c1c;">G1: <span id="g1Score">0</span></span>
+            <span style="background:#fff; padding:0.35rem 0.75rem; border-radius:10px; border:2px solid #0284c7; font-weight:900; color:#0369a1;">G2: <span id="g2Score">0</span></span>
+            <button type="button" class="btn btn-ghost" id="swapGroupsBtn">🔄 Swap Roles</button>
+          </div>
+        </div>
+        <div class="pronoun-die-panel">
+          <div style="display:flex; align-items:center; gap:0.8rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-pink" id="rollPronounDieBtn">🎲 Roll Pronoun Die!</button>
+            <div class="die-face-pill" id="dieFaceDisplay">you</div>
+            <span id="dieNameHint" style="font-weight:800; color:#be185d; font-size:0.9rem;"></span>
+          </div>
+          <span id="roleTurnLabel" style="font-weight:900; color:#0f172a;">Turn: Group 1 asks Q ➜ Group 2 answers A</span>
+        </div>
+        <div style="font-weight:900; color:#be123c; font-size:0.9rem;">🧲 Magnet 1 — Top Row: Seasons (Click to place Magnet 1)</div>
+        <div class="magnet-row" id="magSeasonsRow"></div>
+        <div style="font-weight:900; color:#0369a1; font-size:0.9rem; margin-top:0.5rem;">🧲 Magnet 2 — Bottom Row: Activities (Click to place Magnet 2)</div>
+        <div class="magnet-row" id="magActivitiesRow"></div>
+        <div style="background:#ffffff; border:2px solid #cbd5e1; border-radius:16px; padding:0.9rem 1rem; margin-top:0.85rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.7rem;">
+          <div>
+            <div style="font-weight:900; color:#be185d; font-size:1.05rem;" id="magQDisplay">Q: Click "Roll Pronoun Die!" &amp; place Magnet 1 on a season!</div>
+            <div style="font-weight:900; color:#059669; font-size:1.05rem; margin-top:0.2rem;" id="magADisplay">A: Place Magnet 2 on an activity, then Reveal!</div>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="revealMagQABtn">✅ Check &amp; Speak Q&amp;A (+1 pt)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="floating-nav-dock" id="floatingNavDock" aria-label="Quick Navigation">
+    <button type="button" class="float-icon-btn float-top-btn" id="goTopBtn" aria-label="Go to Top" title="Go to Top">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline><line x1="12" y1="9" x2="12" y2="21"></line></svg>
+      <span class="float-tooltip">Go to Top</span>
+    </button>
+    <a href="https://hanshanghao.github.io/Joy_English/" class="float-icon-btn float-home-btn" id="goHomeBtn" aria-label="Home - Joy English" title="Home - Joy English">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path></svg>
+      <span class="float-tooltip">Home</span>
+    </a>
+  </div>
+
+  <script>
+    (function initSky() {
+      const box = document.getElementById("skyDecor"); box.innerHTML = "";
+      const cols = ["#fbbf24", "#f472b6", "#38bdf8", "#34d399", "#a78bfa"];
+      for (let c = 0; c < 5; c++) {
+        const cl = document.createElement("div"); cl.className = "bg-cloud";
+        cl.style.width = (100 + c * 28) + "px"; cl.style.height = (36 + c * 8) + "px";
+        cl.style.top = (6 + c * 17) + "%"; cl.style.left = "-15vw";
+        cl.style.setProperty("--cdur", (28 + c * 7) + "s"); cl.style.animationDelay = (-c * 6) + "s";
+        box.appendChild(cl);
+      }
+      for (let i = 0; i < 36; i++) {
+        const d = document.createElement("div"); d.className = "sparkle-dot";
+        const sz = (Math.random() * 5 + 3).toFixed(1);
+        d.style.width = sz + "px"; d.style.height = sz + "px"; d.style.background = cols[i % cols.length];
+        d.style.left = (Math.random() * 100).toFixed(1) + "%"; d.style.top = (Math.random() * 100).toFixed(1) + "%";
+        d.style.setProperty("--d", (Math.random() * 3 + 2.5).toFixed(1) + "s"); d.style.setProperty("--delay", (Math.random() * 3).toFixed(1) + "s");
+        box.appendChild(d);
+      }
+    })();
+
+    (function initFloatingDock() {
+      const dock = document.getElementById("floatingNavDock"), topBtn = document.getElementById("goTopBtn");
+      let fadeTimer = null, isHovering = false;
+      function scheduleFade() {
+        clearTimeout(fadeTimer);
+        if (!dock.classList.contains("visible") || isHovering) return;
+        fadeTimer = setTimeout(() => { if (!isHovering && dock.classList.contains("visible")) dock.classList.add("faded"); }, 3000);
+      }
+      function wakeDock() { dock.classList.remove("faded"); scheduleFade(); }
+      function onScrollCheck() {
+        if (window.scrollY > 120) { dock.classList.add("visible"); wakeDock(); }
+        else { clearTimeout(fadeTimer); dock.classList.remove("visible", "faded"); }
+      }
+      window.addEventListener("scroll", onScrollCheck, { passive: true });
+      dock.addEventListener("mouseenter", () => { isHovering = true; clearTimeout(fadeTimer); dock.classList.remove("faded"); });
+      dock.addEventListener("mouseleave", () => { isHovering = false; scheduleFade(); });
+      dock.addEventListener("touchstart", wakeDock, { passive: true });
+      dock.addEventListener("pointerdown", wakeDock);
+      dock.addEventListener("click", wakeDock);
+      topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+      onScrollCheck();
+    })();
+
+    let voiceOn = true, sfxOn = true, audioCtx = null;
+    function playTone(freq = 587, type = "sine", dur = 0.14) {
+      if (!sfxOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = type; o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        g.gain.setValueAtTime(0.09, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+    function playWinChord() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => playTone(f, "triangle", 0.22), i * 70)); }
+    function burstConfetti(x, y) {
+      const cols = ["#fbbf24", "#38bdf8", "#f472b6", "#34d399", "#ef4444"];
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement("div"); p.className = "confetti-piece";
+        p.style.left = x + "px"; p.style.top = y + "px"; p.style.background = cols[i % cols.length];
+        p.style.borderRadius = i % 2 === 0 ? "50%" : "2px";
+        p.style.setProperty("--tx", (Math.random() * 200 - 100) + "px"); p.style.setProperty("--ty", (Math.random() * 180 - 110) + "px");
+        document.body.appendChild(p); setTimeout(() => p.remove(), 1100);
+      }
+    }
+
+    let enVoices = [], maleVoice = null, girlVoice = null, speechSeq = 0, pauseTimer = null;
+    const UK_GIRL_HINTS = ["maisie", "child", "girl", "young", "libby", "sonia", "kate", "serena", "martha", "hazel", "susan", "female"];
+    const UK_MALE_HINTS = ["ryan", "thomas", "ollie", "alfie", "daniel", "arthur", "oliver", "george", "brian", "male"];
+    function normalizeSpeech(txt) { return txt.replace(/\bMia's\b/gi, "Meeya's").replace(/\bMia\b/gi, "Meeya").replace(/\bYea\b/gi, "Yeah"); }
+    function scoreUK(v, role) {
+      const n = (v.name || "").toLowerCase(), l = (v.lang || "").toLowerCase();
+      let s = 0;
+      if (l === "en-gb" || l === "en_gb") s += 150; else if (l.startsWith("en")) s += 20; else return -999;
+      if (n.includes("natural") || n.includes("online") || n.includes("neural") || n.includes("wavenet")) s += 90;
+      if (n.includes("google uk")) s += 75;
+      if (n.includes("enhanced") || n.includes("premium")) s += 65;
+      if (n.includes("espeak") || n.includes("mbrola")) s -= 150;
+      if (role === "girl") {
+        if (n.includes("maisie") || n.includes("child") || n.includes("girl")) s += 110;
+        if (UK_GIRL_HINTS.some(k => n.includes(k))) s += 60;
+        if (UK_MALE_HINTS.some(k => n.includes(k)) && !n.includes("female")) s -= 90;
+      } else {
+        if (UK_MALE_HINTS.some(k => n.includes(k))) s += 70;
+        if (UK_GIRL_HINTS.some(k => n.includes(k)) && !n.includes("male")) s -= 90;
+      }
+      return s;
+    }
+    function populateVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const raw = window.speechSynthesis.getVoices();
+      if (!raw || !raw.length) return;
+      enVoices = raw.filter(v => (v.lang || "").toLowerCase().startsWith("en")).sort((a, b) => {
+        const aGB = (a.lang || "").toLowerCase().includes("gb") ? 1 : 0, bGB = (b.lang || "").toLowerCase().includes("gb") ? 1 : 0;
+        if (aGB !== bGB) return bGB - aGB;
+        return scoreUK(b, "girl") - scoreUK(a, "girl");
+      });
+      if (!enVoices.length) enVoices = raw;
+      const byGirl = [...enVoices].sort((a, b) => scoreUK(b, "girl") - scoreUK(a, "girl"));
+      const byMale = [...enVoices].sort((a, b) => scoreUK(b, "male") - scoreUK(a, "male"));
+      girlVoice = byGirl[0] || null; maleVoice = byMale.find(v => v !== girlVoice) || byMale[0] || girlVoice;
+      const mSel = document.getElementById("maleVoiceSel"), gSel = document.getElementById("girlVoiceSel");
+      mSel.innerHTML = ""; gSel.innerHTML = "";
+      enVoices.forEach((v, i) => { const lbl = `${v.name} (${v.lang})`; mSel.add(new Option(lbl, i)); gSel.add(new Option(lbl, i)); });
+      if (maleVoice) mSel.value = enVoices.indexOf(maleVoice); if (girlVoice) gSel.value = enVoices.indexOf(girlVoice);
+      const hasUK = enVoices.some(v => (v.lang || "").toLowerCase().includes("gb"));
+      document.getElementById("ukVoiceStatus").textContent = hasUK
+        ? `✅ UK Human Voices Ready — Male: ${maleVoice ? maleVoice.name : "Auto"} | Girl: ${girlVoice ? girlVoice.name : "Auto"}`
+        : "ℹ️ Open in Microsoft Edge or Google Chrome for natural British English voices.";
+    }
+    if ("speechSynthesis" in window) { populateVoices(); window.speechSynthesis.onvoiceschanged = populateVoices; }
+    document.getElementById("maleVoiceSel").addEventListener("change", function () { maleVoice = enVoices[Number(this.value)] || null; });
+    document.getElementById("girlVoiceSel").addEventListener("change", function () { girlVoice = enVoices[Number(this.value)] || null; });
+    document.getElementById("voiceDrawerBtn").addEventListener("click", () => { document.getElementById("voiceDrawer").classList.toggle("open"); document.getElementById("photoDrawer").classList.remove("open"); });
+    function testChar(who) {
+      if (who === "male") speakText("Of course! It is summer here in Australia. I like to sail with my dad!", "male");
+      else speakText("Hi! I'm Mia. I like to have a picnic in spring!", "girl");
+    }
+    function stopSpeech() { speechSeq++; if (pauseTimer) { clearTimeout(pauseTimer); pauseTimer = null; } if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }
+    function speakChunk(txt, role, rate, pitchOff, seq, onDone) {
+      if (!voiceOn || !("speechSynthesis" in window)) { if (seq === speechSeq && onDone) onDone(); return; }
+      const u = new SpeechSynthesisUtterance(normalizeSpeech(txt));
+      const v = role === "male" ? (maleVoice || girlVoice) : (girlVoice || maleVoice);
+      if (v) { u.voice = v; u.lang = v.lang || "en-GB"; } else { u.lang = "en-GB"; }
+      const same = maleVoice && girlVoice && maleVoice.name === girlVoice.name;
+      let p = 1.0; if (role === "girl") p = (v && /(maisie|child|girl)/i.test(v.name)) ? 1.0 : 1.07; else if (same) p = 0.92;
+      u.pitch = Math.min(1.12, Math.max(0.88, p + (pitchOff || 0))); u.rate = rate || 0.95;
+      u.onend = () => { if (seq === speechSeq && onDone) onDone(); }; u.onerror = () => { if (seq === speechSeq && onDone) onDone(); };
+      window.speechSynthesis.speak(u);
+    }
+    function speakSeqList(segs, onDone = null) {
+      stopSpeech(); const seq = speechSeq; let i = 0;
+      function step() {
+        if (seq !== speechSeq) return;
+        if (i >= segs.length) { if (onDone) onDone(); return; }
+        const s = segs[i++];
+        pauseTimer = setTimeout(() => { if (seq !== speechSeq) return; speakChunk(s.text, s.role || "male", s.rate || 0.95, s.pitchOff || 0, seq, step); }, s.pause || 0);
+      }
+      step();
+    }
+    function speakText(txt, role = "girl", rate = 0.95, onDone = null) { speakSeqList([{ text: txt, role, rate }], onDone); }
+
+    document.getElementById("guideToggleBtn").addEventListener("click", function () {
+      document.body.classList.toggle("hide-guides"); const on = !document.body.classList.contains("hide-guides");
+      this.textContent = on ? "👩‍🏫 Teacher Guide: ON" : "🙈 Teacher Guide: OFF"; this.classList.toggle("guide-on", on);
+    });
+    document.getElementById("voiceToggle").addEventListener("click", function () {
+      voiceOn = !voiceOn; if (!voiceOn) stopSpeech(); this.textContent = voiceOn ? "🔊 Voice: ON" : "🔇 Voice: OFF"; this.classList.toggle("on", voiceOn);
+    });
+    document.getElementById("sfxToggle").addEventListener("click", function () {
+      sfxOn = !sfxOn; this.textContent = sfxOn ? "✨ SFX: ON" : "🔕 SFX: OFF"; this.classList.toggle("on", sfxOn);
+    });
+
+    let timerSec = 900, timerRunning = false, timerInterval = null;
+    const timerBtn = document.getElementById("timerBtn");
+    function renderTimer() { const m = String(Math.floor(timerSec / 60)).padStart(2, "0"), s = String(timerSec % 60).padStart(2, "0"); timerBtn.textContent = `⏱️ ${m}:${s}`; }
+    timerBtn.addEventListener("click", () => {
+      timerRunning = !timerRunning; timerBtn.classList.toggle("on", timerRunning);
+      if (timerRunning) { timerInterval = setInterval(() => { if (timerSec > 0) { timerSec--; renderTimer(); } else { clearInterval(timerInterval); timerRunning = false; playWinChord(); } }, 1000); }
+      else clearInterval(timerInterval);
+    });
+
+    const navPills = document.querySelectorAll(".nav-pill");
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY + 140;
+      ["dialogue", "vocabulary", "patterns"].forEach((id, idx) => {
+        const el = document.getElementById(id);
+        if (el && y >= el.offsetTop && y < el.offsetTop + el.offsetHeight) { navPills.forEach(p => p.classList.remove("active")); navPills[idx].classList.add("active"); }
+      });
+    }, { passive: true });
+
+    const KEYS = {
+      dialogue: "mj6_u6_dialogue_v1", spring: "mj6_u6_spring_v1", summer: "mj6_u6_summer_v1",
+      fall: "mj6_u6_fall_v1", winter: "mj6_u6_winter_v1", picnic: "mj6_u6_picnic_v1",
+      swim: "mj6_u6_swim_v1", maple: "mj6_u6_maple_v1", hotpot: "mj6_u6_hotpot_v1",
+      patTable: "mj6_u6_ptable_v1", patDrill: "mj6_u6_pdrill_v1"
+    };
+    const currentPhotoMap = Object.assign({}, window.__BAKED_PHOTOS__ || {});
+    let autoCropEnabled = true;
+
+    document.getElementById("cropModeToggleBtn").addEventListener("click", function () {
+      autoCropEnabled = !autoCropEnabled;
+      this.classList.toggle("on", autoCropEnabled);
+      this.textContent = autoCropEnabled ? "✂️ Mode: Auto-Crop" : "🖼️ Mode: Full Image";
+    });
+
+    function setUploadStatus(msg, isErr = false) {
+      const el = document.getElementById("photoSaveStatus");
+      if (el) {
+        el.textContent = msg;
+        el.style.color = isErr ? "#dc2626" : "#059669";
+      }
+    }
+
+    function openVaultDB() {
+      return new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) return reject("No IDB");
+        const req = indexedDB.open("MJ6_U6_PhotoVault", 1);
+        req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains("photos")) req.result.createObjectStore("photos"); };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function savePhotoPermanent(key, dataUrl) {
+      currentPhotoMap[key] = dataUrl;
+      try {
+        const db = await openVaultDB();
+        await new Promise((res, rej) => {
+          const tx = db.transaction("photos", "readwrite");
+          tx.objectStore("photos").put(dataUrl, key);
+          tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error);
+        });
+      } catch (e) {}
+      try { localStorage.setItem(key, dataUrl); } catch (e) {}
+    }
+    async function loadAllSavedPhotos() {
+      Object.values(KEYS).forEach(k => { try { const lsVal = localStorage.getItem(k); if (lsVal) currentPhotoMap[k] = lsVal; } catch (e) {} });
+      try {
+        const db = await openVaultDB();
+        await new Promise((res) => {
+          const tx = db.transaction("photos", "readonly"), req = tx.objectStore("photos").openCursor();
+          req.onsuccess = (ev) => { const c = ev.target.result; if (c) { currentPhotoMap[c.key] = c.value; c.continue(); } else res(); };
+          req.onerror = () => res();
+        });
+      } catch (e) {}
+      return currentPhotoMap;
+    }
+    function applyPhotoToUI(key, url) {
+      if (!url) return;
+      if (key === KEYS.dialogue) { showPhoto("frameDialogue", "imgDialogue", url); markSlotLoaded("dialogue"); }
+      else if (key === KEYS.patTable) { showPhoto("framePatTable", "imgPatTable", url); markSlotLoaded("patTable"); }
+      else if (key === KEYS.patDrill) { showPhoto("framePatDrill", "imgPatDrill", url); markSlotLoaded("patDrill"); }
+      else {
+        const shortName = Object.keys(KEYS).find(k => KEYS[k] === key);
+        if (shortName) { showPhoto("vFrame_" + shortName, "vImg_" + shortName, url); markSlotLoaded("vocab"); }
+      }
+    }
+    function markSlotLoaded(slotName) {
+      const el = document.querySelector(`.photo-slot[data-slot="${slotName}"]`);
+      if (el) { el.classList.add("loaded"); const sm = el.querySelector("small"); if (sm) sm.textContent = "✅ Saved permanently! Click or drop to replace"; }
+    }
+    function showPhoto(frameId, imgId, url) {
+      const img = document.getElementById(imgId), fr = document.getElementById(frameId);
+      if (!img || !fr) return;
+      img.onload = () => { fr.classList.add("has-photo"); if (frameId === "framePatTable" || frameId === "framePatDrill") fr.style.display = "block"; };
+      img.src = url;
+    }
+    function cropCanvas(img, x0, x1, y0, y1, maxW = 860) {
+      const w = img.naturalWidth || 800, h = img.naturalHeight || 600;
+      const sx = Math.max(0, Math.round(w * x0)), sy = Math.max(0, Math.round(h * y0));
+      const sw = Math.max(1, Math.round(w * (x1 - x0))), sh = Math.max(1, Math.round(h * (y1 - y0)));
+      const sc = Math.min(1, maxW / sw);
+      const c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(sw * sc)); c.height = Math.max(1, Math.round(sh * sc));
+      c.getContext("2d").drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+      return c.toDataURL("image/jpeg", 0.88);
+    }
+    function processSlot(slot, dataUrl) {
+      setUploadStatus("⏳ Cropping & saving photo...");
+      const img = new Image();
+      img.onerror = () => setUploadStatus("❌ Could not read that image file. Please try PNG or JPG.", true);
+      img.onload = async () => {
+        try {
+          if (slot === "dialogue") {
+            const url = autoCropEnabled ? cropCanvas(img, 0.0, 0.995, 0.055, 0.985, 880) : cropCanvas(img, 0, 1, 0, 1, 920);
+            showPhoto("frameDialogue", "imgDialogue", url); await savePhotoPermanent(KEYS.dialogue, url);
+            setUploadStatus("✅ Dialogue photo cropped & saved permanently!");
+          } else if (slot === "vocab") {
+            const boxes = [["spring",0.10,0.295,0.02,0.315],["summer",0.29,0.50,0.04,0.415],["fall",0.505,0.70,0.05,0.325],["winter",0.70,0.90,0.08,0.405],["picnic",0.09,0.335,0.53,0.84],["swim",0.33,0.525,0.62,0.935],["maple",0.515,0.70,0.42,0.84],["hotpot",0.695,0.94,0.57,0.925]];
+            for (const [id, x0, x1, y0, y1] of boxes) {
+              const url = autoCropEnabled ? cropCanvas(img, x0, x1, y0, y1, 360) : cropCanvas(img, 0, 1, 0, 1, 420);
+              showPhoto("vFrame_" + id, "vImg_" + id, url); await savePhotoPermanent(KEYS[id], url);
+            }
+            setUploadStatus("✅ All 8 Vocabulary cards cropped & saved permanently!");
+          } else if (slot === "patTable") {
+            const url = cropCanvas(img, 0, 1, 0, 1, 680); showPhoto("framePatTable", "imgPatTable", url); await savePhotoPermanent(KEYS.patTable, url);
+            setUploadStatus("✅ Pattern Table saved permanently!");
+          } else if (slot === "patDrill") {
+            const url = cropCanvas(img, 0, 1, 0, 1, 560); showPhoto("framePatDrill", "imgPatDrill", url); await savePhotoPermanent(KEYS.patDrill, url);
+            setUploadStatus("✅ Pattern Drill slide saved permanently!");
+          }
+          markSlotLoaded(slot); playWinChord();
+        } catch (err) {
+          setUploadStatus("❌ Failed to process image: " + err.message, true);
+        }
+      };
+      img.src = dataUrl;
+    }
+
+    let activeSlot = "dialogue"; const fileInput = document.getElementById("slotFileInput");
+    function openSlotUpload(slot) {
+      activeSlot = slot;
+      document.getElementById("photoDrawer").classList.add("open");
+      fileInput.click();
+    }
+    document.getElementById("photoDrawerBtn").addEventListener("click", () => {
+      document.getElementById("photoDrawer").classList.toggle("open");
+      document.getElementById("voiceDrawer").classList.remove("open");
+    });
+    document.querySelectorAll(".photo-slot").forEach(el => {
+      el.addEventListener("click", () => openSlotUpload(el.dataset.slot));
+      el.addEventListener("dragover", e => { e.preventDefault(); el.classList.add("drag-over"); });
+      el.addEventListener("dragleave", () => el.classList.remove("drag-over"));
+      el.addEventListener("drop", e => {
+        e.preventDefault(); el.classList.remove("drag-over");
+        const f = e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f && f.type.startsWith("image/")) { const r = new FileReader(); r.onload = ev => processSlot(el.dataset.slot, ev.target.result); r.readAsDataURL(f); }
+      });
+    });
+    fileInput.addEventListener("change", e => {
+      const f = e.target.files && e.target.files[0];
+      if (f) {
+        const r = new FileReader();
+        r.onload = ev => processSlot(activeSlot, ev.target.result);
+        r.readAsDataURL(f);
+      }
+      fileInput.value = "";
+    });
+    window.addEventListener("paste", e => {
+      const items = e.clipboardData && e.clipboardData.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type && item.type.startsWith("image/")) {
+          const f = item.getAsFile();
+          if (f) {
+            const r = new FileReader();
+            r.onload = ev => processSlot(activeSlot, ev.target.result);
+            r.readAsDataURL(f);
+          }
+          break;
+        }
+      }
+    });
+
+    document.getElementById("exportHtmlBtn").addEventListener("click", () => {
+      const clone = document.documentElement.cloneNode(true);
+      ["skyDecor","dialogueList","vocabGrid","stripSlots","stripPool","pmSeasons","pmActivities","magSeasonsRow","magActivitiesRow"].forEach(id => { const el = clone.querySelector("#" + id); if (el) el.innerHTML = ""; });
+      clone.querySelectorAll(".drawer-panel").forEach(d => d.classList.remove("open"));
+      clone.querySelectorAll(".media-frame").forEach(fr => fr.classList.remove("has-photo"));
+      clone.querySelectorAll("img.real-photo").forEach(im => im.removeAttribute("src"));
+      clone.querySelectorAll(".floating-nav-dock").forEach(d => d.classList.remove("visible", "faded"));
+      const oldScript = clone.querySelector("#bakedPhotosScript");
+      if (oldScript) oldScript.textContent = "window.__BAKED_PHOTOS__ = " + JSON.stringify(currentPhotoMap) + ";";
+      const blob = new Blob(["<!DOCTYPE html>\n" + clone.outerHTML], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "MJ6-U6-Teaching-Saved.html"; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000); playWinChord();
+    });
+
+    const HOTSPOTS = {
+      landmarks: { text: "🏛️ Teacher: Look at these two famous landmarks in Sydney! That's the Sydney Opera House, and beside it is the Sydney Harbor Bridge! (Have students repeat both once.)", speak: "This is the Sydney Opera House, and beside it is the Sydney Harbor Bridge!" },
+      cheese:    { text: "📸 Teacher: Mia is so happy she's jumping for joy! Jane is taking a picture of her. When you take a picture, you say... 'Cheese!'", speak: "When you take a picture, you say... Cheese!" },
+      weather:   { text: "🌡️ Teacher: Look at the sign — January 20, 40 degrees Celsius! It is hot summer in Australia, but in Taiwan, January is cold winter!", speak: "It is January twenty. Forty degrees Celsius! In Australia, it is summer. In Taiwan, it is winter in January!" },
+      mascots:   { text: "🦦 Mascots Beauty & Skinny (Read First!): 'I like to swim in summer!' — 'Me too!'", speak: "I like to swim in summer! Me too!" },
+      dad:       { text: "⛵ Teacher: Look at the boat! That's Sam's dad fishing. Sam likes to sail with his dad in summer!", speak: "Sam likes to sail with his dad in summer. Do you want to come?" }
+    };
+    function showHotspot(key, btn) {
+      document.querySelectorAll(".hotspot-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active");
+      const out = document.getElementById("hotspotOutput"); out.textContent = HOTSPOTS[key].text; out.classList.add("show");
+      playTone(660); speakText(HOTSPOTS[key].speak, key === "cheese" || key === "mascots" ? "girl" : "male");
+    }
+    function speakMascots() { playTone(700); speakSeqList([{ text: "I like to swim in summer!", role: "girl", rate: 0.98 }, { text: "Me too!", role: "male", rate: 0.98, pause: 220 }]); }
+
+    const DIALOGUE = [
+      { sp: "peter", label: "👦 Peter", text: "Wow, it's hot in January here.", segs: [{ text: "Wow!", role: "male", rate: 0.95 }, { text: "It's hot in January here.", role: "male", rate: 0.95, pause: 150 }] },
+      { sp: "sam",   label: "🧑 Sam",   text: "Of course. It is summer here in Australia.", segs: [{ text: "Of course.", role: "girl", rate: 0.95 }, { text: "It is summer here in Australia.", role: "girl", rate: 0.95, pause: 160 }] },
+      { sp: "peter", label: "👦 Peter", text: "What do you like to do in summer?", segs: [{ text: "What do you like to do in summer?", role: "male", rate: 0.96, pitchOff: 0.02 }] },
+      { sp: "sam",   label: "🧑 Sam",   text: "I like to sail with my dad. Do you want to come?", segs: [{ text: "I like to sail with my dad.", role: "girl", rate: 0.95 }, { text: "Do you want to come?", role: "girl", rate: 0.97, pitchOff: 0.02, pause: 180 }] },
+      { sp: "peter", label: "👦 Peter", text: "Sure.", segs: [{ text: "Sure!", role: "male", rate: 0.98 }] }
+    ];
+    const dList = document.getElementById("dialogueList"); dList.innerHTML = "";
+    DIALOGUE.forEach((d, idx) => {
+      const el = document.createElement("div"); el.className = "d-line"; el.dataset.role = d.sp; el.dataset.idx = idx;
+      el.innerHTML = `<span class="sp-pill sp-${d.sp}">${d.label}</span><div class="d-text">${d.text}</div><span>🔊</span>`;
+      el.addEventListener("click", () => { playingStory = false; document.getElementById("playDialogueBtn").textContent = "▶ Play Full Dialogue"; playDLine(idx); });
+      dList.appendChild(el);
+    });
+    const dEls = Array.from(document.querySelectorAll(".d-line")); let playingStory = false;
+    function playDLine(idx, cb = null) { dEls.forEach(x => x.classList.remove("speaking")); dEls[idx].classList.add("speaking"); playTone(DIALOGUE[idx].sp === "peter" ? 540 : 660); speakSeqList(DIALOGUE[idx].segs, cb); }
+    document.getElementById("playDialogueBtn").addEventListener("click", function () {
+      if (playingStory) { playingStory = false; stopSpeech(); dEls.forEach(x => x.classList.remove("speaking")); this.textContent = "▶ Play Full Dialogue"; return; }
+      playingStory = true; this.textContent = "⏹ Stop"; let i = 0;
+      function nxt() { if (!playingStory || i >= DIALOGUE.length) { playingStory = false; document.getElementById("playDialogueBtn").textContent = "▶ Play Full Dialogue"; return; } playDLine(i++, () => setTimeout(nxt, 380)); }
+      nxt();
+    });
+    document.querySelectorAll("[data-role]").forEach(b => {
+      b.addEventListener("click", function () { document.querySelectorAll("[data-role]").forEach(x => x.classList.remove("active")); this.classList.add("active"); const r = this.dataset.role; dEls.forEach(el => el.classList.toggle("dimmed", r !== "all" && el.dataset.role !== r)); });
+    });
+    document.getElementById("blurDialogueBtn").addEventListener("click", function () {
+      this.classList.toggle("active"); const h = this.classList.contains("active"); this.textContent = h ? "👁️ Show Text" : "🙈 Hide Text"; dEls.forEach(el => el.classList.toggle("blurred", h));
+    });
+
+    let trInterval = null, trStart = 0, trNext = 0, trMistakes = 0, trRunning = false;
+    function setupTimeReading(startNow = false) {
+      clearInterval(trInterval); trNext = 0; trMistakes = 0; trRunning = startNow;
+      document.getElementById("trMistakes").textContent = "0"; document.getElementById("trStopwatch").textContent = "00.0s";
+      const slots = document.getElementById("stripSlots"), pool = document.getElementById("stripPool"); slots.innerHTML = ""; pool.innerHTML = "";
+      DIALOGUE.forEach((_, idx) => { const s = document.createElement("div"); s.className = "strip-slot"; s.id = "trSlot_" + idx; s.textContent = `Line ${idx + 1}: ???`; slots.appendChild(s); });
+      DIALOGUE.map((d, i) => ({ ...d, origIdx: i })).sort(() => Math.random() - 0.5).forEach(item => {
+        const c = document.createElement("div"); c.className = "strip-card"; c.textContent = item.text;
+        c.addEventListener("click", (e) => {
+          if (!trRunning) setupTimeReading(true);
+          if (item.origIdx === trNext) {
+            const sl = document.getElementById("trSlot_" + trNext); sl.classList.add("filled"); sl.textContent = `${trNext + 1}. ${item.text}`;
+            c.classList.add("used"); playTone(580 + trNext * 65); trNext++;
+            if (trNext === DIALOGUE.length) { clearInterval(trInterval); trRunning = false; playWinChord(); burstConfetti(e.clientX, e.clientY); speakText("Awesome! Finished in " + document.getElementById("trStopwatch").textContent + "!", "girl"); }
+          } else {
+            trMistakes++; document.getElementById("trMistakes").textContent = trMistakes;
+            c.classList.remove("wrong-pick"); void c.offsetWidth; c.classList.add("wrong-pick"); playTone(210, "sawtooth", 0.18);
+          }
+        });
+        pool.appendChild(c);
+      });
+      if (startNow) { trStart = performance.now(); trInterval = setInterval(() => { document.getElementById("trStopwatch").textContent = ((performance.now() - trStart) / 1000).toFixed(1).padStart(4, "0") + "s"; }, 100); }
+    }
+    document.getElementById("trStartBtn").addEventListener("click", () => setupTimeReading(true));
+    setupTimeReading(false);
+
+    const VOCAB = [
+      { id: "spring", word: "spring", sub: "Warm · Mar–May", emoji: "🌸🏡", color: "#dcfce7" },
+      { id: "summer", word: "summer", sub: "Hot · Jun–Aug",  emoji: "☀️🏡", color: "#fef3c7" },
+      { id: "fall",   word: "fall",   sub: "Cool · Sep–Nov", emoji: "🍁🏡", color: "#ffedd5" },
+      { id: "winter", word: "winter", sub: "Cold · Dec–Feb", emoji: "❄️🏡", color: "#e0f2fe" },
+      { id: "picnic", word: "have a picnic", sub: "in spring", emoji: "🧺🥪", color: "#dcfce7" },
+      { id: "swim",   word: "swim in the pool", sub: "in summer", emoji: "🏊💦", color: "#e0f2fe" },
+      { id: "maple",  word: "see maple leaves", sub: "in fall", vz: true, emoji: "🍁👧", color: "#ffedd5" },
+      { id: "hotpot", word: "eat hot pot", sub: "in winter", emoji: "🍲🥢", color: "#fee2e2" }
+    ];
+    const vGrid = document.getElementById("vocabGrid"); vGrid.innerHTML = "";
+    VOCAB.forEach(v => {
+      const card = document.createElement("div"); card.className = "vocab-card";
+      card.innerHTML = `<div class="media-frame" id="vFrame_${v.id}"><img id="vImg_${v.id}" class="real-photo" alt="${v.word}" /><svg class="fallback-svg" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="150" rx="14" fill="${v.color}"/><text x="100" y="92" text-anchor="middle" font-size="56">${v.emoji}</text></svg></div><div class="vocab-word">${v.word}</div><div class="vocab-sub">${v.sub}</div>${v.vz ? '<span class="vz-badge">⚠️ [vz] top teeth on bottom lip!</span>' : ''}`;
+      card.addEventListener("click", () => { card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop"); playTone(680); speakText(v.word, "girl", 0.92); });
+      vGrid.appendChild(card);
+    });
+    document.getElementById("toggleVocabWordsBtn").addEventListener("click", function () {
+      this.classList.toggle("active"); const h = this.classList.contains("active"); this.textContent = h ? "👁️ Show Words" : "🃏 Picture-Side / Word-Side";
+      document.querySelectorAll(".vocab-card").forEach(c => c.classList.toggle("hide-word", h));
+    });
+
+    loadAllSavedPhotos().then(map => { Object.entries(map).forEach(([k, val]) => applyPhotoToUI(k, val)); });
+
+    const HAMMER_CALLS = [
+      { target: "spring", call: "have a picnic in spring" }, { target: "summer", call: "swim in the pool in summer" },
+      { target: "fall", call: "see maple leaves in fall" }, { target: "winter", call: "eat hot pot in winter" }
+    ];
+    let hammerTarget = null, hammerScore = 0;
+    function nextHammerCall() {
+      hammerTarget = HAMMER_CALLS[Math.floor(Math.random() * HAMMER_CALLS.length)];
+      document.getElementById("hammerPrompt").innerHTML = `🔨 Hit: <span style="color:#0284c7;">"${hammerTarget.call}"</span> &nbsp;|&nbsp; Score: <span id="hammerScore">${hammerScore}</span>`;
+      speakText("Hit! " + hammerTarget.call, "girl", 0.95);
+    }
+    document.getElementById("startHammerBtn").addEventListener("click", nextHammerCall);
+    document.querySelectorAll(".quad-cell").forEach(cell => {
+      cell.addEventListener("click", (e) => {
+        const s = cell.dataset.season, a = cell.dataset.act;
+        if (!hammerTarget) { cell.classList.remove("target-hit"); void cell.offsetWidth; cell.classList.add("target-hit"); playTone(660); speakText(`${a} in ${s}`, "girl"); return; }
+        if (s === hammerTarget.target) { hammerScore++; cell.classList.remove("target-hit"); void cell.offsetWidth; cell.classList.add("target-hit"); playWinChord(); burstConfetti(e.clientX, e.clientY); speakText(`Great! ${hammerTarget.call}! ${s}!`, "girl", 0.96, () => setTimeout(nextHammerCall, 500)); }
+        else { cell.classList.remove("target-miss"); void cell.offsetWidth; cell.classList.add("target-miss"); playTone(210, "sawtooth", 0.2); speakText("Oops, try again!", "male"); }
+      });
+    });
+
+    const PM_PAIRS = [
+      { season: "spring", act: "have a picnic", iconS: "🌸", iconA: "🧺" }, { season: "summer", act: "swim in the pool", iconS: "☀️", iconA: "🏊" },
+      { season: "fall", act: "see maple leaves", iconS: "🍁", iconA: "🍂" }, { season: "winter", act: "eat hot pot", iconS: "❄️", iconA: "🍲" }
+    ];
+    let pmSelSeason = null;
+    function renderPassMatch() {
+      pmSelSeason = null; document.getElementById("pmOutput").textContent = "Step 1: Pick a season on the left!";
+      const sCol = document.getElementById("pmSeasons"), aCol = document.getElementById("pmActivities"); sCol.innerHTML = ""; aCol.innerHTML = "";
+      [...PM_PAIRS].sort(() => Math.random() - 0.5).forEach(p => {
+        const b = document.createElement("button"); b.className = "pm-btn"; b.dataset.s = p.season; b.textContent = `${p.iconS} ${p.season}`;
+        b.addEventListener("click", () => { document.querySelectorAll("#pmSeasons .pm-btn").forEach(x => x.classList.remove("picked")); b.classList.add("picked"); pmSelSeason = p.season; playTone(600); speakText(p.season, "girl"); document.getElementById("pmOutput").textContent = `Selected "${p.season}" — now tap the matching activity!`; });
+        sCol.appendChild(b);
+      });
+      [...PM_PAIRS].sort(() => Math.random() - 0.5).forEach(p => {
+        const b = document.createElement("button"); b.className = "pm-btn"; b.dataset.a = p.act; b.textContent = `${p.iconA} ${p.act}`;
+        b.addEventListener("click", (e) => {
+          if (!pmSelSeason) { speakText(p.act, "male"); return; }
+          const matchObj = PM_PAIRS.find(x => x.season === pmSelSeason);
+          if (matchObj && matchObj.act === p.act) {
+            document.querySelector(`#pmSeasons .pm-btn[data-s="${pmSelSeason}"]`).classList.add("matched"); b.classList.add("matched");
+            const sent = `We like to ${p.act} in ${pmSelSeason}.`; document.getElementById("pmOutput").textContent = "🎉 " + sent;
+            playWinChord(); burstConfetti(e.clientX, e.clientY); speakText(sent, "girl"); pmSelSeason = null;
+          } else { b.classList.remove("wrong-pair"); void b.offsetWidth; b.classList.add("wrong-pair"); playTone(210, "sawtooth", 0.2); speakText("Try another activity!", "male"); }
+        });
+        aCol.appendChild(b);
+      });
+    }
+    document.getElementById("resetPassMatchBtn").addEventListener("click", renderPassMatch);
+    renderPassMatch();
+
+    const PT_SUBJS = [
+      { q: "you", aux: "do", a: "I", verb: "like to", is3rd: false }, { q: "they", aux: "do", a: "They", verb: "like to", is3rd: false },
+      { q: "he", aux: "does", a: "He", verb: 'like<span class="red-s">s</span> to', is3rd: true }, { q: "she", aux: "does", a: "She", verb: 'like<span class="red-s">s</span> to', is3rd: true }
+    ];
+    const PT_SEASONS = ["spring", "summer", "fall", "winter"], PT_ACTS = ["have a picnic", "swim in the pool", "see maple leaves", "eat hot pot", "eat ice cream"];
+    let ptSubIdx = 0, ptSeaIdx = 0, ptActIdx = 0;
+    function renderPatternTable() {
+      const s = PT_SUBJS[ptSubIdx], sea = PT_SEASONS[ptSeaIdx], act = PT_ACTS[ptActIdx];
+      document.getElementById("ptAuxCell").textContent = s.aux; document.getElementById("ptSubjBtn").textContent = `${s.q} ▾`;
+      document.getElementById("ptSeasonBtn").textContent = `in ${sea}? ▾`; document.getElementById("ptAnsSubj").textContent = s.a;
+      document.getElementById("ptAnsLike").innerHTML = s.verb; document.getElementById("ptActBtn").textContent = `${act} ▾`;
+      document.getElementById("ptAnsSeason").textContent = `in ${sea}.`;
+      document.getElementById("ptLiveQ").textContent = `Q: What ${s.aux} ${s.q} like to do in ${sea}?`;
+      document.getElementById("ptLiveA").innerHTML = `A: ${s.a} ${s.is3rd ? 'like<span style="color:#fde047; text-decoration:underline;">s</span> to' : "like to"} ${act} in ${sea}.`;
+      document.getElementById("spAct1").textContent = act; document.getElementById("spAct2").textContent = act;
+      document.getElementById("spSea1").textContent = sea; document.getElementById("spSea2").textContent = sea; document.getElementById("spSea3").textContent = sea;
+    }
+    document.getElementById("ptSubjBtn").addEventListener("click", () => { ptSubIdx = (ptSubIdx + 1) % PT_SUBJS.length; renderPatternTable(); playTone(640); });
+    document.getElementById("ptSeasonBtn").addEventListener("click", () => { ptSeaIdx = (ptSeaIdx + 1) % PT_SEASONS.length; renderPatternTable(); playTone(640); });
+    document.getElementById("ptActBtn").addEventListener("click", () => { ptActIdx = (ptActIdx + 1) % PT_ACTS.length; renderPatternTable(); playTone(640); });
+    function speakPatternQA() {
+      const s = PT_SUBJS[ptSubIdx], sea = PT_SEASONS[ptSeaIdx], act = PT_ACTS[ptActIdx];
+      speakSeqList([{ text: `What ${s.aux} ${s.q} like to do in ${sea}?`, role: "male", rate: 0.95 }, { text: `${s.a} ${s.is3rd ? "likes to" : "like to"} ${act} in ${sea}.`, role: "girl", rate: 0.95, pause: 260 }]);
+    }
+    document.getElementById("speakPatternQABtn").addEventListener("click", speakPatternQA);
+    renderPatternTable();
+
+    const DIE_FACES = [
+      { label: "you", qSub: "you", aux: "do", aSub: "I", is3rd: false }, { label: "we", qSub: "we", aux: "do", aSub: "We", is3rd: false },
+      { label: "they", qSub: "they", aux: "do", aSub: "They", is3rd: false }, { label: "he", qSub: "he", aux: "does", aSub: "He", is3rd: true },
+      { label: "she", qSub: "she", aux: "does", aSub: "She", is3rd: true }, { label: "Name(s)", special: true }
+    ];
+    const SAMPLE_NAMES = [
+      { label: "Mia (singular)", qSub: "Mia", aux: "does", aSub: "She", is3rd: true },
+      { label: "Peter (singular)", qSub: "Peter", aux: "does", aSub: "He", is3rd: true },
+      { label: "Sam and Jane (plural)", qSub: "Sam and Jane", aux: "do", aSub: "They", is3rd: false }
+    ];
+    let curDieObj = DIE_FACES[0], mag1Season = "spring", mag2Act = "have a picnic", g1Score = 0, g2Score = 0, g1Asks = true;
+    function renderMagnetBoard() {
+      const sRow = document.getElementById("magSeasonsRow"), aRow = document.getElementById("magActivitiesRow"); sRow.innerHTML = ""; aRow.innerHTML = "";
+      PT_SEASONS.forEach(sea => {
+        const c = document.createElement("div"); c.className = "magnet-card" + (mag1Season === sea ? " has-mag1" : "");
+        c.innerHTML = (mag1Season === sea ? `<div class="mag-pin" style="background:#ef4444;">🧲 Magnet 1</div><br>` : "") + sea;
+        c.addEventListener("click", () => { mag1Season = sea; playTone(620); renderMagnetBoard(); updateMagnetQAPreview(false); });
+        sRow.appendChild(c);
+      });
+      PT_ACTS.slice(0, 4).forEach(act => {
+        const c = document.createElement("div"); c.className = "magnet-card" + (mag2Act === act ? " has-mag2" : "");
+        c.innerHTML = (mag2Act === act ? `<div class="mag-pin" style="background:#0284c7;">🧲 Magnet 2</div><br>` : "") + act;
+        c.addEventListener("click", () => { mag2Act = act; playTone(700); renderMagnetBoard(); updateMagnetQAPreview(false); });
+        aRow.appendChild(c);
+      });
+    }
+    function updateMagnetQAPreview(revealAns) {
+      document.getElementById("magQDisplay").textContent = `Q: What ${curDieObj.aux} ${curDieObj.qSub} like to do in ${mag1Season}?`;
+      if (revealAns) {
+        const likeWord = curDieObj.is3rd ? 'like<span class="red-s">s</span>' : 'like';
+        document.getElementById("magADisplay").innerHTML = `A: ${curDieObj.aSub} ${likeWord} to ${mag2Act} in ${mag1Season}.`;
+      } else { document.getElementById("magADisplay").textContent = "A: Students answer aloud, then click Check & Speak!"; }
+    }
+    document.getElementById("rollPronounDieBtn").addEventListener("click", () => {
+      const picked = DIE_FACES[Math.floor(Math.random() * DIE_FACES.length)];
+      if (picked.special) { const n = SAMPLE_NAMES[Math.floor(Math.random() * SAMPLE_NAMES.length)]; curDieObj = n; document.getElementById("dieFaceDisplay").textContent = "Name(s)"; document.getElementById("dieNameHint").textContent = `➜ Try: "${n.label}"`; }
+      else { curDieObj = picked; document.getElementById("dieFaceDisplay").textContent = picked.label; document.getElementById("dieNameHint").textContent = ""; }
+      playWinChord(); updateMagnetQAPreview(false);
+    });
+    document.getElementById("revealMagQABtn").addEventListener("click", (e) => {
+      updateMagnetQAPreview(true);
+      if (g1Asks) { g1Score++; document.getElementById("g1Score").textContent = g1Score; } else { g2Score++; document.getElementById("g2Score").textContent = g2Score; }
+      playWinChord(); burstConfetti(e.clientX, e.clientY);
+      speakSeqList([{ text: `What ${curDieObj.aux} ${curDieObj.qSub} like to do in ${mag1Season}?`, role: "male", rate: 0.95 }, { text: `${curDieObj.aSub} ${curDieObj.is3rd ? "likes" : "like"} to ${mag2Act} in ${mag1Season}.`, role: "girl", rate: 0.95, pause: 260 }]);
+    });
+    document.getElementById("swapGroupsBtn").addEventListener("click", () => {
+      g1Asks = !g1Asks; document.getElementById("roleTurnLabel").textContent = g1Asks ? "Turn: Group 1 asks Q ➜ Group 2 answers A" : "Turn: Group 2 asks Q ➜ Group 1 answers A"; playTone(740);
+    });
+    renderMagnetBoard(); updateMagnetQAPreview(false);
+  </script>
+</body>
+</html>
