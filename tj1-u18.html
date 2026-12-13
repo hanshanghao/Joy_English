@@ -3,27 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tales of Joy 1 — Unit 18: The Blue Apple (Book Photo Edition)</title>
+  <title>Tales of Joy 1 — Unit 18: The Blue Apple (GB Voices &amp; Old Witch Edition)</title>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --glass-section: rgba(255, 255, 255, 0.20);
-      --glass-card: rgba(255, 255, 255, 0.25);
-      --glass-border: rgba(255, 255, 255, 0.68);
+      --glass-section: rgba(255, 255, 255, 0.24);
+      --glass-card: rgba(255, 255, 255, 0.30);
+      --glass-border: rgba(255, 255, 255, 0.72);
       --ink-main: #1e1b4b;
       --ink-soft: #2e2459;
       --text-halo: 0 1px 8px rgba(255, 255, 255, 0.92), 0 0 16px rgba(255, 255, 255, 0.78);
     }
 
+    body.dark-sky {
+      --glass-section: rgba(255, 255, 255, 0.72);
+      --glass-card: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.94);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
-    /* Very Slow Rainbow Background */
     body {
       font-family: 'Nunito', 'Segoe UI', sans-serif;
       color: var(--ink-main);
       min-height: 100vh;
       overflow-x: hidden;
+      background: #140f2d;
+      position: relative;
+    }
+
+    /* =========================================
+       DUAL SKY LAYERS (Bright Rainbow <-> Dark Storm)
+       ========================================= */
+    .sky-bright,
+    .sky-dark {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .sky-bright {
       background: linear-gradient(
         130deg,
         #ffd4e5,
@@ -35,9 +56,27 @@
         #ffd4f5
       );
       background-size: 650% 650%;
-      animation: slowRainbow 42s ease-in-out infinite;
-      position: relative;
+      animation: slowRainbow 36s ease-in-out infinite;
+      opacity: 1;
+      transition: opacity 2.6s ease-in-out;
     }
+
+    .sky-dark {
+      background: linear-gradient(
+        145deg,
+        #09071a 0%,
+        #17113a 32%,
+        #132248 64%,
+        #26123f 100%
+      );
+      background-size: 250% 250%;
+      animation: stormDrift 18s ease-in-out infinite;
+      opacity: 0;
+      transition: opacity 2.6s ease-in-out;
+    }
+
+    body.dark-sky .sky-dark { opacity: 1; }
+    body.dark-sky .sky-bright { opacity: 0; }
 
     @keyframes slowRainbow {
       0%   { background-position: 0% 50%; }
@@ -47,21 +86,110 @@
       100% { background-position: 0% 50%; }
     }
 
-    /* Flying Objects Layer */
+    @keyframes stormDrift {
+      0%   { background-position: 0% 20%; }
+      50%  { background-position: 100% 80%; }
+      100% { background-position: 0% 20%; }
+    }
+
+    /* =========================================
+       DARK SKY EFFECTS: LIGHTNING FLASH, BOLTS & RAIN
+       ========================================= */
+    .storm-fx {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 1.8s ease;
+    }
+
+    body.dark-sky .storm-fx { opacity: 1; }
+
+    .lightning-flash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 20%, rgba(224, 242, 254, 0.72), rgba(167, 139, 250, 0.25) 55%, transparent 80%);
+      opacity: 0;
+      animation: skyFlash 6.5s infinite;
+    }
+
+    @keyframes skyFlash {
+      0%, 42%, 46%, 49%, 82%, 86%, 100% { opacity: 0; }
+      43%   { opacity: 0.78; }
+      44.5% { opacity: 0.15; }
+      47%   { opacity: 0.92; }
+      83.5% { opacity: 0.65; }
+    }
+
+    .bolt {
+      position: absolute;
+      top: -10px;
+      width: 95px;
+      height: 230px;
+      opacity: 0;
+      filter: drop-shadow(0 0 14px #fde047) drop-shadow(0 0 28px #38bdf8);
+    }
+
+    .bolt-1 { left: 12%; animation: boltStrike 6.5s infinite; }
+    .bolt-2 { left: 76%; width: 110px; animation: boltStrike 6.5s infinite 2.6s; }
+    .bolt-3 { left: 46%; width: 80px; animation: boltStrike 8.2s infinite 4.1s; }
+
+    @keyframes boltStrike {
+      0%, 42%, 48%, 100% { opacity: 0; transform: scaleY(0.85); }
+      43%   { opacity: 1; transform: scaleY(1.06); }
+      44.5% { opacity: 0.2; }
+      46.5% { opacity: 0.95; transform: scaleY(1); }
+    }
+
+    .rain-drop {
+      position: absolute;
+      top: -80px;
+      width: 2.5px;
+      height: 36px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(186, 230, 253, 0.85));
+      border-radius: 99px;
+      transform: rotate(14deg);
+      animation: rainFall linear infinite;
+    }
+
+    @keyframes rainFall {
+      0%   { transform: translate(0, -10vh) rotate(14deg); opacity: 0; }
+      10%  { opacity: 0.85; }
+      90%  { opacity: 0.85; }
+      100% { transform: translate(-18vw, 115vh) rotate(14deg); opacity: 0; }
+    }
+
+    /* =========================================
+       ANIMATED SVG IMAGES & FLYING LAYER
+       ========================================= */
     .flying-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
       overflow: hidden;
-      z-index: 0;
+      z-index: 1;
     }
+
+    .bright-only-fx,
+    .dark-only-fx {
+      position: absolute;
+      inset: 0;
+      transition: opacity 1.8s ease;
+    }
+
+    .bright-only-fx { opacity: 1; }
+    body.dark-sky .bright-only-fx { opacity: 0; }
+
+    .dark-only-fx { opacity: 0; }
+    body.dark-sky .dark-only-fx { opacity: 1; }
 
     .fly-item {
       position: absolute;
-      bottom: -90px;
-      opacity: 0.82;
+      bottom: -120px;
       user-select: none;
-      filter: drop-shadow(0 6px 12px rgba(30, 27, 75, 0.14));
+      filter: drop-shadow(0 8px 14px rgba(30, 27, 75, 0.18));
       animation: floatUp linear infinite;
     }
 
@@ -69,20 +197,173 @@
       animation: floatDiagonal linear infinite;
     }
 
+    .char-flyer {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+      filter: drop-shadow(0 8px 16px rgba(15, 10, 40, 0.25));
+    }
+
+    .fly-speech {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      background: rgba(255, 255, 255, 0.94);
+      color: #31105e;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 2px solid #a855f7;
+      white-space: nowrap;
+      margin-bottom: 3px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    }
+
+    .broom-swoop-right {
+      left: -200px;
+      animation: swoopRight linear infinite;
+    }
+
+    .broom-swoop-left {
+      right: -200px;
+      animation: swoopLeft linear infinite;
+    }
+
+    .bob-float {
+      animation: bobAround ease-in-out infinite;
+    }
+
+    .svg-wing-flap {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: wingFlap 0.42s ease-in-out infinite;
+    }
+
+    .svg-bat-wings {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: batFlap 0.36s ease-in-out infinite;
+    }
+
+    .svg-tail-wag {
+      transform-box: fill-box;
+      transform-origin: bottom right;
+      animation: tailWag 0.9s ease-in-out infinite;
+    }
+
+    .svg-wave-arm {
+      transform-box: fill-box;
+      transform-origin: bottom left;
+      animation: waveArm 0.75s ease-in-out infinite;
+    }
+
+    .svg-spin-slow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinSlow 6s linear infinite;
+    }
+
+    .svg-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseSparkle 1.3s ease-in-out infinite;
+    }
+
+    .svg-cape {
+      transform-box: fill-box;
+      transform-origin: right center;
+      animation: capeFlutter 0.55s ease-in-out infinite;
+    }
+
+    .svg-bolt-blink {
+      animation: boltBlink 1.8s ease-in-out infinite;
+    }
+
+    @keyframes wingFlap {
+      0%, 100% { transform: scaleX(1); }
+      50%      { transform: scaleX(0.32); }
+    }
+
+    @keyframes batFlap {
+      0%, 100% { transform: scaleY(1) translateY(0); }
+      50%      { transform: scaleY(0.50) translateY(5px); }
+    }
+
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(-12deg); }
+      50%      { transform: rotate(18deg); }
+    }
+
+    @keyframes waveArm {
+      0%, 100% { transform: rotate(-10deg); }
+      50%      { transform: rotate(18deg); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @keyframes pulseSparkle {
+      0%, 100% { transform: scale(0.86); opacity: 0.78; }
+      50%      { transform: scale(1.18); opacity: 1; }
+    }
+
+    @keyframes capeFlutter {
+      0%, 100% { transform: skewY(0deg) scaleX(1); }
+      50%      { transform: skewY(-6deg) scaleX(0.92); }
+    }
+
+    @keyframes boltBlink {
+      0%, 60%, 100% { opacity: 0.3; }
+      70%, 85%      { opacity: 1; }
+    }
+
+    @keyframes swoopRight {
+      0%   { transform: translate(-15vw, 8vh) rotate(-6deg) scale(0.95); opacity: 0; }
+      8%   { opacity: 1; }
+      25%  { transform: translate(25vw, -4vh) rotate(6deg) scale(1.06); }
+      50%  { transform: translate(56vw, 6vh) rotate(-8deg) scale(1); }
+      75%  { transform: translate(86vw, -6vh) rotate(8deg) scale(1.08); }
+      92%  { opacity: 1; }
+      100% { transform: translate(118vw, 2vh) rotate(-4deg) scale(0.95); opacity: 0; }
+    }
+
+    @keyframes swoopLeft {
+      0%   { transform: translate(15vw, 4vh) rotate(6deg) scale(0.95); opacity: 0; }
+      8%   { opacity: 1; }
+      30%  { transform: translate(-30vw, -7vh) rotate(-8deg) scale(1.06); }
+      65%  { transform: translate(-75vw, 5vh) rotate(7deg) scale(1.02); }
+      92%  { opacity: 1; }
+      100% { transform: translate(-122vw, -3vh) rotate(-5deg) scale(0.95); opacity: 0; }
+    }
+
+    @keyframes bobAround {
+      0%, 100% { transform: translateY(0px) translateX(0px) rotate(-4deg); }
+      25%      { transform: translateY(-22px) translateX(14px) rotate(4deg); }
+      50%      { transform: translateY(-8px) translateX(-10px) rotate(-3deg); }
+      75%      { transform: translateY(-28px) translateX(8px) rotate(5deg); }
+    }
+
     @keyframes floatUp {
       0%   { transform: translateY(0) translateX(0) rotate(0deg) scale(0.9); opacity: 0; }
-      12%  { opacity: 0.85; }
-      50%  { transform: translateY(-55vh) translateX(40px) rotate(14deg) scale(1.08); }
-      88%  { opacity: 0.85; }
-      100% { transform: translateY(-118vh) translateX(-30px) rotate(-14deg) scale(0.95); opacity: 0; }
+      12%  { opacity: 0.95; }
+      50%  { transform: translateY(-55vh) translateX(40px) rotate(12deg) scale(1.08); }
+      88%  { opacity: 0.95; }
+      100% { transform: translateY(-118vh) translateX(-30px) rotate(-12deg) scale(0.95); opacity: 0; }
     }
 
     @keyframes floatDiagonal {
-      0%   { transform: translate(-10vw, 10vh) rotate(-10deg) scale(0.85); opacity: 0; }
-      15%  { opacity: 0.85; }
-      50%  { transform: translate(45vw, -48vh) rotate(12deg) scale(1.1); }
-      85%  { opacity: 0.85; }
-      100% { transform: translate(105vw, -108vh) rotate(24deg) scale(0.92); opacity: 0; }
+      0%   { transform: translate(-10vw, 10vh) rotate(-10deg) scale(0.88); opacity: 0; }
+      15%  { opacity: 0.95; }
+      50%  { transform: translate(45vw, -48vh) rotate(10deg) scale(1.1); }
+      85%  { opacity: 0.95; }
+      100% { transform: translate(105vw, -108vh) rotate(22deg) scale(0.92); opacity: 0; }
+    }
+
+    /* Teacher Cue Visibility Toggle */
+    body.student-mode .teacher-cue {
+      display: none !important;
     }
 
     /* Colored + Bold + Underlined Grammar Highlights */
@@ -95,9 +376,9 @@
     .page-wrap {
       position: relative;
       z-index: 2;
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 24px 18px 60px;
+      padding: 24px 18px 70px;
     }
 
     /* Transparent Hero */
@@ -109,8 +390,9 @@
       border-radius: 30px;
       padding: 26px 24px;
       text-align: center;
-      box-shadow: 0 14px 36px rgba(45, 25, 80, 0.10);
+      box-shadow: 0 14px 36px rgba(45, 25, 80, 0.12);
       margin-bottom: 18px;
+      transition: background 2s ease, border-color 2s ease;
     }
 
     .hero-title {
@@ -125,7 +407,7 @@
     }
 
     .hero-sub {
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       font-weight: 800;
       color: var(--ink-soft);
       text-shadow: var(--text-halo);
@@ -143,11 +425,11 @@
       font-family: 'Fredoka', sans-serif;
       text-decoration: none;
       color: #31105e;
-      background: rgba(255, 255, 255, 0.42);
-      border: 2px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.56);
+      border: 2px solid rgba(255, 255, 255, 0.90);
       padding: 8px 15px;
       border-radius: 999px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 600;
       text-shadow: 0 1px 4px rgba(255, 255, 255, 0.8);
       cursor: pointer;
@@ -156,7 +438,89 @@
 
     .nav-pill:hover {
       transform: translateY(-2px) scale(1.04);
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .nav-pill.coach-active {
+      background: linear-gradient(135deg, #6d28d9, #db2777);
+      color: #ffffff;
+      text-shadow: none;
+      border-color: #ffffff;
+    }
+
+    .nav-pill.storm-active {
+      background: linear-gradient(135deg, #1e1b4b, #4338ca);
+      color: #fde047;
+      text-shadow: none;
+      border-color: #a5b4fc;
+    }
+
+    /* Teacher Cue Boxes */
+    .teacher-cue {
+      background: rgba(255, 251, 235, 0.88);
+      border: 2px solid #f59e0b;
+      border-left: 7px solid #d97706;
+      border-radius: 18px;
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      text-shadow: none;
+      box-shadow: 0 6px 18px rgba(180, 83, 9, 0.10);
+    }
+
+    .cue-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.02rem;
+      color: #92400e;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      font-size: 0.92rem;
+      line-height: 1.48;
+      color: #3f2a1d;
+      font-weight: 700;
+    }
+
+    .say-badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1.5px solid #22c55e;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 0.82rem;
+    }
+
+    .avoid-badge {
+      display: inline-block;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1.5px solid #ef4444;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 0.82rem;
+    }
+
+    .mini-cue {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: rgba(254, 243, 199, 0.90);
+      border-left: 4px solid #d97706;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #78350f;
+      text-shadow: none;
+      line-height: 1.42;
     }
 
     /* Photo Manager Setup Bar */
@@ -169,11 +533,10 @@
       padding: 18px 20px;
       margin-bottom: 18px;
       text-shadow: var(--text-halo);
+      transition: background 2s ease, border-color 2s ease;
     }
 
-    .photo-manager.hidden {
-      display: none;
-    }
+    .photo-manager.hidden { display: none; }
 
     .pm-head {
       display: flex;
@@ -191,7 +554,7 @@
     }
 
     .pm-slot {
-      background: rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.40);
       border: 2px solid rgba(255, 255, 255, 0.85);
       border-radius: 16px;
       padding: 10px;
@@ -204,15 +567,8 @@
       gap: 6px;
     }
 
-    .pm-slot:hover {
-      transform: translateY(-2px);
-      background: rgba(255, 255, 255, 0.56);
-    }
-
-    .pm-slot.loaded {
-      border-color: #059669;
-      background: rgba(209, 250, 229, 0.42);
-    }
+    .pm-slot:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.65); }
+    .pm-slot.loaded { border-color: #059669; background: rgba(209, 250, 229, 0.55); }
 
     .pm-thumb {
       width: 100%;
@@ -226,11 +582,7 @@
       font-size: 1.4rem;
     }
 
-    .pm-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .pm-thumb img { width: 100%; height: 100%; object-fit: cover; }
 
     .pm-label {
       font-family: 'Fredoka', sans-serif;
@@ -256,10 +608,11 @@
       font-weight: 800;
       font-size: 0.94rem;
       text-shadow: var(--text-halo);
+      transition: background 2s ease, border-color 2s ease;
     }
 
     .legend-chip {
-      background: rgba(255, 255, 255, 0.42);
+      background: rgba(255, 255, 255, 0.48);
       border: 1.5px solid rgba(255, 255, 255, 0.85);
       padding: 4px 12px;
       border-radius: 999px;
@@ -274,7 +627,8 @@
       border-radius: 28px;
       padding: 26px;
       margin-bottom: 26px;
-      box-shadow: 0 12px 32px rgba(45, 25, 80, 0.08);
+      box-shadow: 0 12px 32px rgba(45, 25, 80, 0.10);
+      transition: background 2s ease, border-color 2s ease;
     }
 
     .section-head {
@@ -290,7 +644,7 @@
 
     .section-title {
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.65rem;
+      font-size: 1.62rem;
       font-weight: 700;
       color: #4c1d95;
       text-shadow: var(--text-halo);
@@ -298,8 +652,8 @@
 
     .time-tag {
       font-family: 'Fredoka', sans-serif;
-      background: rgba(255, 255, 255, 0.45);
-      border: 2px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.56);
+      border: 2px solid rgba(255, 255, 255, 0.88);
       color: #1e3a8a;
       padding: 5px 15px;
       border-radius: 999px;
@@ -318,18 +672,15 @@
     /* Transparent Inner Cards */
     .glass-card {
       background: var(--glass-card);
-      border: 2px solid rgba(255, 255, 255, 0.74);
+      border: 2px solid rgba(255, 255, 255, 0.78);
       border-radius: 22px;
       padding: 16px;
       box-shadow: 0 8px 20px rgba(45, 25, 80, 0.06);
       text-shadow: var(--text-halo);
-      transition: transform 0.22s ease, border-color 0.22s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 2s ease;
     }
 
-    .glass-card:hover {
-      transform: translateY(-3px);
-      border-color: #ffffff;
-    }
+    .glass-card:hover { transform: translateY(-2px); border-color: #ffffff; }
 
     .name-banner {
       text-align: center;
@@ -353,10 +704,16 @@
       overflow: hidden;
       border-radius: 16px;
       border: 2.5px solid rgba(255, 255, 255, 0.88);
-      background: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.30);
       margin-bottom: 12px;
       box-shadow: 0 6px 16px rgba(45, 25, 80, 0.12);
       cursor: pointer;
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .crop-frame.picture-spotlight {
+      box-shadow: 0 0 0 5px #f59e0b, 0 10px 26px rgba(245, 158, 11, 0.45);
+      transform: scale(1.02);
     }
 
     .crop-frame img.cropped-img {
@@ -366,9 +723,7 @@
       pointer-events: none;
     }
 
-    .crop-frame.has-img img.cropped-img {
-      display: block;
-    }
+    .crop-frame.has-img img.cropped-img { display: block; }
 
     .crop-placeholder {
       position: absolute;
@@ -387,9 +742,7 @@
       margin: 4px;
     }
 
-    .crop-frame.has-img .crop-placeholder {
-      display: none;
-    }
+    .crop-frame.has-img .crop-placeholder { display: none; }
 
     .grid-cards {
       display: grid;
@@ -411,40 +764,74 @@
       line-height: 1.45;
     }
 
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    .btn-scaffold {
+      font-family: 'Fredoka', sans-serif;
+      border: 2px solid rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.72);
+      color: #4c1d95;
+      text-shadow: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .btn-scaffold:hover { transform: scale(1.04); background: #ffffff; }
+
     .btn-reveal {
       font-family: 'Fredoka', sans-serif;
       border: 2px solid rgba(255, 255, 255, 0.85);
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.85), rgba(5, 150, 105, 0.92));
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.88), rgba(5, 150, 105, 0.94));
       color: #ffffff;
       text-shadow: none;
-      padding: 7px 15px;
+      padding: 6px 13px;
       border-radius: 999px;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      align-self: flex-start;
       box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
       transition: transform 0.2s ease;
     }
 
     .btn-reveal:hover { transform: scale(1.05); }
 
+    .choice-box {
+      display: none;
+      margin-top: 10px;
+      background: rgba(224, 242, 254, 0.90);
+      border: 2px dashed #0284c7;
+      padding: 9px 12px;
+      border-radius: 14px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #0c4a6e;
+      text-shadow: none;
+    }
+
+    .choice-box.visible { display: block; animation: popIn 0.25s ease; }
+
     .answer-box {
       display: none;
       margin-top: 10px;
-      background: rgba(255, 255, 255, 0.52);
+      background: rgba(255, 255, 255, 0.84);
       border: 2px dashed #059669;
       padding: 10px 12px;
       border-radius: 14px;
-      font-size: 1.04rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: #1e1b4b;
     }
 
-    .answer-box.visible {
-      display: block;
-      animation: popIn 0.28s ease;
-    }
+    .answer-box.visible { display: block; animation: popIn 0.28s ease; }
 
     @keyframes popIn {
       from { transform: scale(0.94); opacity: 0; }
@@ -476,25 +863,76 @@
     }
 
     .story-text {
-      font-size: 1.01rem;
-      line-height: 1.6;
+      font-size: 1rem;
+      line-height: 1.58;
       font-weight: 700;
       color: #1e1b4b;
       margin-bottom: 10px;
     }
 
     .speech-quote {
-      background: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.62);
       border-left: 5px solid #6d28d9;
       padding: 8px 12px;
       border-radius: 12px;
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.06rem;
+      font-size: 1.04rem;
       color: #1e1b4b;
       line-height: 1.5;
     }
 
-    /* Dialogue Cards with Cropped Scene */
+    .story-hear-btn {
+      margin-top: 8px;
+      font-family: 'Fredoka', sans-serif;
+      border: 2px solid #ffffff;
+      background: rgba(124, 58, 237, 0.86);
+      color: #ffffff;
+      text-shadow: none;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+
+    .story-hear-btn:hover { transform: scale(1.05); }
+
+    /* Dialogue Board + Word Pointer */
+    .dialogue-head-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 22px 0 8px;
+    }
+
+    .sub-block-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      color: #4c1d95;
+      text-shadow: var(--text-halo);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .witch-style-btn {
+      font-family: 'Fredoka', sans-serif;
+      border: 2px solid #ffffff;
+      background: linear-gradient(135deg, #581c87, #7e22ce);
+      color: #fde047;
+      text-shadow: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(88, 28, 135, 0.25);
+      transition: transform 0.18s ease;
+    }
+
+    .witch-style-btn:hover { transform: scale(1.04); }
+
     .dialogue-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -514,7 +952,7 @@
 
     .bubble-row {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
     }
@@ -522,68 +960,254 @@
     .speaker-pill {
       display: inline-block;
       font-family: 'Fredoka', sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.80rem;
       padding: 3px 10px;
       border-radius: 999px;
       color: #fff;
       text-shadow: none;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .b-abby .speaker-pill  { background: #db2777; }
-    .b-witch .speaker-pill { background: #7c3aed; }
+    .b-witch .speaker-pill { background: #581c87; }
     .b-smart .speaker-pill { background: #0284c7; }
 
     .line-text {
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.25rem;
+      font-size: 1.28rem;
       color: #1e1b4b;
+      line-height: 1.4;
+    }
+
+    .word-token {
+      display: inline-block;
+      padding: 1px 4px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+
+    .word-token:hover { background: rgba(254, 240, 138, 0.7); }
+
+    .word-token.word-active {
+      background: #fde047;
+      color: #1e1b4b;
+      transform: scale(1.12);
+      box-shadow: 0 3px 10px rgba(234, 179, 8, 0.45);
     }
 
     .gesture-note {
-      font-size: 0.87rem;
+      font-size: 0.88rem;
       font-weight: 800;
       color: #3b2d66;
-      margin-top: 3px;
+      margin-top: 5px;
+      background: rgba(255, 255, 255, 0.56);
+      padding: 4px 10px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+
+    .bubble-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .btn-speak {
-      background: rgba(255, 255, 255, 0.58);
-      border: 2px solid rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.72);
+      border: 2px solid rgba(255, 255, 255, 0.94);
       border-radius: 50%;
-      width: 42px;
-      height: 42px;
-      font-size: 1.15rem;
+      width: 40px;
+      height: 40px;
+      font-size: 1.1rem;
       cursor: pointer;
-      flex-shrink: 0;
       transition: transform 0.2s ease, background 0.2s ease;
     }
 
-    .btn-speak:hover {
-      transform: scale(1.12);
-      background: rgba(255, 255, 255, 0.88);
-    }
+    .btn-speak:hover { transform: scale(1.1); background: #ffffff; }
 
-    /* Closure */
-    .act-card {
-      text-align: center;
+    /* Practice Steps */
+    .team-split-box {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      gap: 12px;
       align-items: center;
       justify-content: space-between;
+      background: rgba(255, 255, 255, 0.45);
+      border: 2px solid rgba(255, 255, 255, 0.88);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
     }
 
-    .act-card .btn-reveal { align-self: center; }
+    .role-badge {
+      font-family: 'Fredoka', sans-serif;
+      padding: 7px 14px;
+      border-radius: 14px;
+      color: #ffffff;
+      text-shadow: none;
+      font-size: 0.96rem;
+    }
 
-    .act-prompt {
-      font-weight: 800;
+    .guided-act-panel {
+      background: rgba(255, 255, 255, 0.44);
+      border: 2px solid rgba(255, 255, 255, 0.90);
+      border-radius: 22px;
+      padding: 18px;
+    }
+
+    .pair-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .pair-btn {
+      font-family: 'Fredoka', sans-serif;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 2px solid #ffffff;
+      background: rgba(255, 255, 255, 0.72);
       color: #31105e;
-      font-size: 1.02rem;
-      margin-bottom: 12px;
-      line-height: 1.45;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: all 0.2s ease;
     }
 
-    .card-emoji { font-size: 2.2rem; margin-bottom: 6px; }
+    .pair-btn.active {
+      background: linear-gradient(135deg, #7c3aed, #db2777);
+      color: #ffffff;
+      text-shadow: none;
+    }
+
+    .pair-stage {
+      background: rgba(255, 255, 255, 0.74);
+      border: 2px dashed #7c3aed;
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    /* Closure: Listen, Look and Choose Game */
+    .llc-setup-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.46);
+      border: 2px solid rgba(255, 255, 255, 0.90);
+      border-radius: 20px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+
+    .team-score-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 8px 14px;
+      border-radius: 16px;
+      border: 2px solid #ffffff;
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .score-num {
+      font-size: 1.45rem;
+      color: #be123c;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    .btn-mini {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: #4c1d95;
+      color: #fff;
+      font-weight: 900;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .num-caller-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .called-num-pill {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.18rem;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: #ffffff;
+      text-shadow: none;
+      min-width: 125px;
+      text-align: center;
+    }
+
+    .llc-round-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .llc-round { display: none; }
+    .llc-round.active { display: block; animation: popIn 0.25s ease; }
+
+    .llc-prompt-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.70);
+      border: 2.5px solid #ffffff;
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+    }
+
+    .llc-choices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .llc-option {
+      background: rgba(255, 255, 255, 0.65);
+      border: 3px solid rgba(255, 255, 255, 0.94);
+      border-radius: 20px;
+      padding: 12px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .llc-option:hover { transform: translateY(-3px); background: rgba(255, 255, 255, 0.88); }
+    .llc-option.correct { border-color: #059669; background: rgba(209, 250, 229, 0.92); }
+    .llc-option.wrong   { border-color: #dc2626; background: rgba(254, 226, 226, 0.92); }
+
+    .opt-letter {
+      display: inline-block;
+      font-family: 'Fredoka', sans-serif;
+      background: #4c1d95;
+      color: #fff;
+      text-shadow: none;
+      width: 30px;
+      height: 30px;
+      line-height: 30px;
+      border-radius: 50%;
+      margin-bottom: 8px;
+    }
 
     /* Grammar Spotlight */
     .g-card h3 {
@@ -607,9 +1231,15 @@
       color: #31105e;
       text-shadow: var(--text-halo);
       margin-top: 10px;
+      background: rgba(255,255,255,0.45);
+      padding: 8px 16px;
+      border-radius: 999px;
+      display: inline-block;
     }
 
-    /* Floating quick actions (home + back to top) */
+    .footer-wrap { text-align: center; }
+
+    /* Floating quick actions */
     .floating-actions {
       position: fixed;
       right: max(18px, env(safe-area-inset-right));
@@ -624,20 +1254,10 @@
       transition: opacity 0.4s ease, transform 0.4s ease;
     }
 
-    .floating-actions.is-visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
-    }
-
-    .floating-actions.is-visible.is-idle {
-      opacity: 0.22;
-    }
-
+    .floating-actions.is-visible { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    .floating-actions.is-visible.is-idle { opacity: 0.22; }
     .floating-actions.is-visible.is-idle:hover,
-    .floating-actions.is-visible.is-idle:focus-within {
-      opacity: 1;
-    }
+    .floating-actions.is-visible.is-idle:focus-within { opacity: 1; }
 
     .fab {
       width: 54px;
@@ -653,72 +1273,337 @@
       backdrop-filter: blur(10px);
       box-shadow: 0 10px 26px rgba(45, 25, 80, 0.22);
       transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.3s ease;
-      -webkit-tap-highlight-color: transparent;
     }
 
-    .fab:hover {
-      transform: translateY(-3px) scale(1.06);
-      box-shadow: 0 16px 34px rgba(45, 25, 80, 0.3);
-    }
-
-    .fab:active {
-      transform: scale(0.96);
-    }
-
-    .fab:focus-visible {
-      outline: 3px solid #fff;
-      outline-offset: 3px;
-    }
-
-    .fab svg {
-      width: 26px;
-      height: 26px;
-      pointer-events: none;
-    }
-
-    .fab-home {
-      background: linear-gradient(135deg, #7c3aed, #ec4899);
-    }
-
-    .fab-top {
-      background: linear-gradient(135deg, #06b6d4, #3b82f6);
-    }
-
-    @media (max-width: 480px) {
-      .fab {
-        width: 48px;
-        height: 48px;
-      }
-
-      .fab svg {
-        width: 23px;
-        height: 23px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .floating-actions,
-      .fab {
-        transition: none;
-      }
-    }
+    .fab:hover { transform: translateY(-3px) scale(1.06); }
+    .fab svg { width: 26px; height: 26px; pointer-events: none; }
+    .fab-home { background: linear-gradient(135deg, #7c3aed, #ec4899); }
+    .fab-top  { background: linear-gradient(135deg, #06b6d4, #3b82f6); }
   </style>
 </head>
 <body>
 
-  <!-- Flying Objects Layer -->
+  <!-- Sky Color Layers -->
+  <div class="sky-bright" aria-hidden="true"></div>
+  <div class="sky-dark" aria-hidden="true"></div>
+
+  <!-- Dark Storm FX: Lightning + Rain -->
+  <div class="storm-fx" id="stormFx" aria-hidden="true">
+    <div class="lightning-flash"></div>
+    <svg class="bolt bolt-1" viewBox="0 0 100 220" fill="none">
+      <polygon points="58,0 20,96 52,96 28,215 88,82 54,82" fill="#fef08a" stroke="#38bdf8" stroke-width="3"/>
+    </svg>
+    <svg class="bolt bolt-2" viewBox="0 0 100 220" fill="none">
+      <polygon points="45,0 12,104 46,104 20,218 82,88 50,88" fill="#fef9c3" stroke="#a855f7" stroke-width="3"/>
+    </svg>
+    <svg class="bolt bolt-3" viewBox="0 0 100 220" fill="none">
+      <polygon points="55,0 24,88 52,88 32,200 84,74 52,74" fill="#e0f2fe" stroke="#fde047" stroke-width="3"/>
+    </svg>
+  </div>
+
+  <!-- Animated SVG Images & Funny Story Characters Layer -->
   <div class="flying-layer" aria-hidden="true">
-    <span class="fly-item" style="left: 5%; font-size: 2.3rem; animation-duration: 16s; animation-delay: 0s;">🍏</span>
-    <span class="fly-item" style="left: 14%; font-size: 1.9rem; animation-duration: 20s; animation-delay: 2s;">✨</span>
-    <span class="fly-item diagonal" style="left: 8%; font-size: 2.2rem; animation-duration: 24s; animation-delay: 1s;">🦋</span>
-    <span class="fly-item" style="left: 26%; font-size: 2.5rem; animation-duration: 18s; animation-delay: 4s; filter: hue-rotate(155deg) drop-shadow(0 6px 10px rgba(0,0,0,0.12));">🍏</span>
-    <span class="fly-item" style="left: 38%; font-size: 1.9rem; animation-duration: 15s; animation-delay: 1s;">💖</span>
-    <span class="fly-item" style="left: 50%; font-size: 2.3rem; animation-duration: 21s; animation-delay: 3s;">🧙‍♀️</span>
-    <span class="fly-item diagonal" style="left: 32%; font-size: 2rem; animation-duration: 25s; animation-delay: 5s;">🌟</span>
-    <span class="fly-item" style="left: 64%; font-size: 2.3rem; animation-duration: 17s; animation-delay: 0.5s; filter: hue-rotate(155deg) drop-shadow(0 6px 10px rgba(0,0,0,0.12));">🍏</span>
-    <span class="fly-item" style="left: 75%; font-size: 2rem; animation-duration: 19s; animation-delay: 6s;">🎈</span>
-    <span class="fly-item" style="left: 86%; font-size: 2.1rem; animation-duration: 16s; animation-delay: 2.5s;">🌸</span>
-    <span class="fly-item" style="left: 93%; font-size: 2rem; animation-duration: 22s; animation-delay: 4.5s;">⭐</span>
+
+    <!-- ======== BRIGHT SKY ANIMATED IMAGES ======== -->
+    <div class="bright-only-fx">
+
+      <!-- 1. Witch Flying on Broom + Black Cat + Animated Sparkles -->
+      <div class="char-flyer broom-swoop-right" style="top: 10%; animation-duration: 19s; animation-delay: 0s;">
+        <span class="fly-speech">Witch: "Wheee! Sunny day!"</span>
+        <svg width="166" height="88" viewBox="0 0 170 92">
+          <line x1="25" y1="68" x2="148" y2="54" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+          <path d="M12 62 L35 60 L32 78 L8 76 Z" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>
+          <line x1="10" y1="67" x2="32" y2="67" stroke="#b45309" stroke-width="2"/>
+          <line x1="10" y1="72" x2="31" y2="72" stroke="#b45309" stroke-width="2"/>
+          <path class="svg-tail-wag" d="M42 54 Q29 40 36 29" stroke="#1f2937" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <circle cx="52" cy="50" r="10" fill="#1f2937"/>
+          <polygon points="44,44 47,33 52,42" fill="#1f2937"/>
+          <polygon points="52,42 57,33 60,44" fill="#1f2937"/>
+          <circle cx="49" cy="49" r="2" fill="#fde047"/>
+          <circle cx="56" cy="49" r="2" fill="#fde047"/>
+          <path class="svg-cape" d="M72 52 Q50 42 44 60 L82 62 Z" fill="#7c3aed"/>
+          <ellipse cx="86" cy="52" rx="12" ry="15" fill="#5b21b6"/>
+          <circle cx="90" cy="34" r="11" fill="#bbf7d0" stroke="#166534" stroke-width="1.5"/>
+          <circle cx="94" cy="33" r="1.8" fill="#1e1b4b"/>
+          <path d="M89 39 Q94 42 98 37" stroke="#be123c" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <ellipse cx="90" cy="24" rx="18" ry="4.5" fill="#4c1d95"/>
+          <polygon points="78,24 91,3 102,24" fill="#6d28d9"/>
+          <rect x="81" y="20" width="18" height="4" fill="#f59e0b"/>
+          <polygon class="svg-pulse" points="14,34 16,40 22,42 16,44 14,50 12,44 6,42 12,40" fill="#fde047"/>
+          <polygon class="svg-pulse" points="28,18 30,22 34,24 30,26 28,30 26,26 22,24 26,22" fill="#f472b6"/>
+        </svg>
+      </div>
+
+      <!-- 2. Abby (Animated Waving Arm) -->
+      <div class="char-flyer bob-float" style="left: 4%; top: 18%; animation-duration: 7s;">
+        <span class="fly-speech" style="border-color:#db2777;">Abby: "How are you?"</span>
+        <svg width="82" height="86" viewBox="0 0 84 86">
+          <circle cx="40" cy="48" r="18" fill="#ec4899"/>
+          <circle cx="40" cy="30" r="16" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+          <path d="M24 28 Q40 8 56 28" fill="#78350f"/>
+          <polygon points="30,15 40,20 30,25" fill="#e11d48"/>
+          <polygon points="50,15 40,20 50,25" fill="#e11d48"/>
+          <circle cx="40" cy="20" r="3.5" fill="#fb7185"/>
+          <circle cx="34" cy="31" r="2.2" fill="#1e1b4b"/>
+          <circle cx="46" cy="31" r="2.2" fill="#1e1b4b"/>
+          <path d="M35 37 Q40 42 45 37" stroke="#be123c" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <g class="svg-wave-arm">
+            <line x1="56" y1="48" x2="72" y2="30" stroke="#fde68a" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="73" cy="28" r="5" fill="#fde68a" stroke="#b45309" stroke-width="1"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 3. Smart (Squinting with Glasses & Magnifying Glass) -->
+      <div class="char-flyer bob-float" style="right: 4%; top: 22%; animation-duration: 8.5s; animation-delay: 1s;">
+        <span class="fly-speech" style="border-color:#0284c7;">Smart: "What is it?"</span>
+        <svg width="84" height="86" viewBox="0 0 86 86">
+          <circle cx="42" cy="52" r="18" fill="#0284c7"/>
+          <circle cx="42" cy="33" r="15" fill="#fed7aa" stroke="#9a3412" stroke-width="1.5"/>
+          <polygon points="24,25 42,4 60,25" fill="#0369a1"/>
+          <circle cx="35" cy="33" r="5" fill="#e0f2fe" stroke="#1e293b" stroke-width="2"/>
+          <circle cx="49" cy="33" r="5" fill="#e0f2fe" stroke="#1e293b" stroke-width="2"/>
+          <line x1="40" y1="33" x2="44" y2="33" stroke="#1e293b" stroke-width="2"/>
+          <circle cx="35" cy="33" r="1.6" fill="#1e1b4b"/>
+          <circle cx="49" cy="33" r="1.6" fill="#1e1b4b"/>
+          <g class="svg-pulse">
+            <circle cx="68" cy="48" r="8.5" fill="rgba(186,230,253,0.8)" stroke="#334155" stroke-width="2.5"/>
+            <line x1="62" y1="54" x2="54" y2="63" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 4. Cheerful Dwarfs Pair -->
+      <div class="char-flyer broom-swoop-left" style="top: 66%; animation-duration: 24s; animation-delay: 2s;">
+        <span class="fly-speech" style="border-color:#059669;">Dwarfs: "Yay! Magic!"</span>
+        <svg width="118" height="74" viewBox="0 0 120 74">
+          <circle cx="34" cy="48" r="14" fill="#10b981"/>
+          <circle cx="34" cy="33" r="11" fill="#fde68a"/>
+          <polygon points="20,27 34,6 48,27" fill="#059669"/>
+          <path d="M25 38 Q34 50 43 38 Z" fill="#ffffff"/>
+          <circle cx="30" cy="32" r="1.6" fill="#1e1b4b"/>
+          <circle cx="38" cy="32" r="1.6" fill="#1e1b4b"/>
+          <circle cx="82" cy="48" r="14" fill="#f97316"/>
+          <circle cx="82" cy="33" r="11" fill="#fed7aa"/>
+          <polygon points="68,27 82,6 96,27" fill="#ea580c"/>
+          <path d="M73 38 Q82 50 91 38 Z" fill="#ffffff"/>
+          <circle cx="78" cy="32" r="1.6" fill="#1e1b4b"/>
+          <circle cx="86" cy="32" r="1.6" fill="#1e1b4b"/>
+        </svg>
+      </div>
+
+      <!-- 5. Glowing Blue Apple Animated SVG -->
+      <div class="char-flyer fly-item" style="left: 16%; animation-duration: 16s; animation-delay: 1s;">
+        <span class="fly-speech" style="border-color:#2563eb;">Blue Apple!</span>
+        <svg class="svg-pulse" width="60" height="64" viewBox="0 0 60 64">
+          <circle cx="30" cy="36" r="25" fill="rgba(96,165,250,0.35)"/>
+          <path d="M30 16 C16 14 8 26 12 42 C15 54 24 58 30 55 C36 58 45 54 48 42 C52 26 44 14 30 16 Z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>
+          <ellipse cx="22" cy="28" rx="4" ry="7" fill="#93c5fd" opacity="0.85"/>
+          <path d="M30 16 Q32 8 36 6" stroke="#78350f" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <ellipse cx="38" cy="11" rx="7" ry="4" fill="#22c55e" transform="rotate(-20 38 11)"/>
+        </svg>
+      </div>
+
+      <!-- 6. Playful Black Cat Animated SVG -->
+      <div class="fly-item" style="left: 28%; animation-duration: 15s; animation-delay: 2s;">
+        <svg width="62" height="58" viewBox="0 0 64 60">
+          <path class="svg-tail-wag" d="M18 44 Q4 30 12 18" stroke="#1f2937" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="34" cy="40" rx="16" ry="13" fill="#1f2937"/>
+          <circle cx="38" cy="24" r="12" fill="#1f2937"/>
+          <polygon points="28,16 31,4 37,14" fill="#1f2937"/>
+          <polygon points="39,14 45,4 48,16" fill="#1f2937"/>
+          <circle cx="34" cy="23" r="2.4" fill="#fde047"/>
+          <circle cx="42" cy="23" r="2.4" fill="#fde047"/>
+          <polygon points="37,26 39,26 38,28" fill="#fb7185"/>
+          <line x1="25" y1="26" x2="31" y2="27" stroke="#e2e8f0" stroke-width="1.2"/>
+          <line x1="45" y1="27" x2="51" y2="26" stroke="#e2e8f0" stroke-width="1.2"/>
+        </svg>
+      </div>
+
+      <!-- 7. Flapping Butterfly Animated SVG -->
+      <div class="fly-item diagonal" style="left: 10%; animation-duration: 21s; animation-delay: 0.5s;">
+        <svg width="58" height="54" viewBox="0 0 64 58">
+          <g class="svg-wing-flap">
+            <ellipse cx="20" cy="22" rx="14" ry="11" fill="#f472b6" stroke="#db2777" stroke-width="1.5" transform="rotate(-20 20 22)"/>
+            <ellipse cx="44" cy="22" rx="14" ry="11" fill="#f472b6" stroke="#db2777" stroke-width="1.5" transform="rotate(20 44 22)"/>
+            <ellipse cx="22" cy="36" rx="10" ry="8" fill="#a78bfa" stroke="#7c3aed" stroke-width="1.5"/>
+            <ellipse cx="42" cy="36" rx="10" ry="8" fill="#a78bfa" stroke="#7c3aed" stroke-width="1.5"/>
+            <circle cx="19" cy="21" r="4" fill="#fef08a"/>
+            <circle cx="45" cy="21" r="4" fill="#fef08a"/>
+          </g>
+          <ellipse cx="32" cy="30" rx="3" ry="14" fill="#31105e"/>
+          <path d="M31 17 Q26 8 23 10" stroke="#31105e" stroke-width="1.8" fill="none"/>
+          <path d="M33 17 Q38 8 41 10" stroke="#31105e" stroke-width="1.8" fill="none"/>
+        </svg>
+      </div>
+
+      <!-- 8. Smiling Blue/Aqua Apple Animated SVG -->
+      <div class="fly-item" style="left: 62%; animation-duration: 17s; animation-delay: 3s;">
+        <svg class="svg-pulse" width="54" height="58" viewBox="0 0 60 64">
+          <path d="M30 16 C16 14 8 26 12 42 C15 54 24 58 30 55 C36 58 45 54 48 42 C52 26 44 14 30 16 Z" fill="#06b6d4" stroke="#0e7490" stroke-width="2"/>
+          <circle cx="24" cy="34" r="2.2" fill="#1e1b4b"/>
+          <circle cx="36" cy="34" r="2.2" fill="#1e1b4b"/>
+          <path d="M25 41 Q30 46 35 41" stroke="#1e1b4b" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M30 16 Q32 8 36 6" stroke="#78350f" stroke-width="3" fill="none"/>
+          <ellipse cx="38" cy="11" rx="7" ry="4" fill="#4ade80" transform="rotate(-20 38 11)"/>
+        </svg>
+      </div>
+
+      <!-- 9. Spinning Rainbow Flower Animated SVG -->
+      <div class="fly-item" style="left: 78%; animation-duration: 18s; animation-delay: 1.5s;">
+        <svg class="svg-spin-slow" width="54" height="54" viewBox="0 0 60 60">
+          <circle cx="30" cy="14" r="10" fill="#fb7185"/>
+          <circle cx="44" cy="24" r="10" fill="#fbbf24"/>
+          <circle cx="39" cy="41" r="10" fill="#34d399"/>
+          <circle cx="21" cy="41" r="10" fill="#60a5fa"/>
+          <circle cx="16" cy="24" r="10" fill="#c084fc"/>
+          <circle cx="30" cy="30" r="9" fill="#fef08a" stroke="#f59e0b" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <!-- 10. Twinkling Magic Star Animated SVG -->
+      <div class="fly-item" style="left: 88%; animation-duration: 14s; animation-delay: 4s;">
+        <svg class="svg-pulse" width="52" height="52" viewBox="0 0 60 60">
+          <polygon points="30,4 37,22 56,22 41,34 46,53 30,42 14,53 19,34 4,22 23,22" fill="#fde047" stroke="#f59e0b" stroke-width="2.5"/>
+          <circle cx="25" cy="27" r="2" fill="#78350f"/>
+          <circle cx="35" cy="27" r="2" fill="#78350f"/>
+          <path d="M26 33 Q30 37 34 33" stroke="#78350f" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ======== DARK STORM ANIMATED IMAGES ======== -->
+    <div class="dark-only-fx">
+
+      <!-- 1. Funny Storm Witch Zooming Fast on Broomstick -->
+      <div class="char-flyer broom-swoop-right" style="top: 14%; animation-duration: 11s; animation-delay: 0s;">
+        <span class="fly-speech" style="background:#fef08a; border-color:#f59e0b;">Witch: "Whoa!! Rainy storm! Hehehe!"</span>
+        <svg width="178" height="94" viewBox="0 0 180 96">
+          <line class="svg-pulse" x1="0" y1="68" x2="35" y2="66" stroke="#fde047" stroke-width="3.5" stroke-dasharray="5 5"/>
+          <line x1="25" y1="68" x2="155" y2="52" stroke="#b45309" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M10 60 L35 58 L32 80 L6 78 Z" fill="#fbbf24" stroke="#78350f" stroke-width="2"/>
+          <path class="svg-tail-wag" d="M41 53 Q28 42 33 32" stroke="#111827" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <circle cx="52" cy="49" r="10.5" fill="#111827" stroke="#e2e8f0" stroke-width="1.2"/>
+          <polygon points="44,42 47,30 52,40" fill="#111827"/>
+          <polygon points="52,40 57,30 60,42" fill="#111827"/>
+          <circle cx="48" cy="48" r="3" fill="#ffffff"/>
+          <circle cx="56" cy="48" r="3" fill="#ffffff"/>
+          <circle cx="48" cy="48" r="1.3" fill="#000"/>
+          <circle cx="56" cy="48" r="1.3" fill="#000"/>
+          <path class="svg-cape" d="M72 52 Q46 38 40 58 L84 62 Z" fill="#9333ea"/>
+          <ellipse cx="88" cy="52" rx="12" ry="15" fill="#6b21a8"/>
+          <circle cx="94" cy="34" r="11.5" fill="#86efac" stroke="#14532d" stroke-width="1.5"/>
+          <circle cx="98" cy="33" r="2" fill="#1e1b4b"/>
+          <path d="M93 39 Q98 43 103 37" stroke="#be123c" stroke-width="2.2" fill="none"/>
+          <ellipse cx="94" cy="23" rx="19" ry="5" fill="#3b0764"/>
+          <polygon points="81,23 95,1 107,23" fill="#581c87"/>
+          <rect x="84" y="19" width="20" height="4" fill="#fde047"/>
+          <circle class="svg-pulse" cx="152" cy="60" r="8.5" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <!-- 2. Cat Flying on Pink Umbrella -->
+      <div class="char-flyer broom-swoop-left" style="top: 60%; animation-duration: 13s; animation-delay: 2.5s;">
+        <span class="fly-speech" style="background:#e0f2fe; border-color:#38bdf8;">Cat: "MEOW! Too windy!"</span>
+        <svg width="130" height="78" viewBox="0 0 135 80">
+          <path d="M30 34 Q65 4 100 34 Z" fill="#ec4899" stroke="#ffffff" stroke-width="2"/>
+          <line x1="65" y1="34" x2="65" y2="66" stroke="#fde047" stroke-width="3.5" stroke-linecap="round"/>
+          <path class="svg-tail-wag" d="M53 59 Q40 48 45 38" stroke="#1f2937" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <circle cx="65" cy="56" r="12" fill="#1f2937" stroke="#f8fafc" stroke-width="1.2"/>
+          <polygon points="55,48 58,37 64,46" fill="#1f2937"/>
+          <polygon points="66,46 72,37 75,48" fill="#1f2937"/>
+          <circle cx="61" cy="55" r="2.6" fill="#fde047"/>
+          <circle cx="69" cy="55" r="2.6" fill="#fde047"/>
+        </svg>
+      </div>
+
+      <!-- 3. Grumpy-Cute Thunder Cloud Animated SVG -->
+      <div class="fly-item" style="left: 10%; animation-duration: 12s; animation-delay: 0s;">
+        <svg width="78" height="70" viewBox="0 0 84 74">
+          <polygon class="svg-bolt-blink" points="44,40 32,56 42,56 36,72 54,52 44,52" fill="#fde047" stroke="#f59e0b" stroke-width="1.5"/>
+          <circle cx="28" cy="30" r="15" fill="#475569"/>
+          <circle cx="46" cy="24" r="18" fill="#64748b"/>
+          <circle cx="62" cy="32" r="14" fill="#475569"/>
+          <rect x="24" y="30" width="42" height="16" rx="8" fill="#475569"/>
+          <circle cx="38" cy="30" r="2.3" fill="#fef08a"/>
+          <circle cx="52" cy="30" r="2.3" fill="#fef08a"/>
+          <line x1="34" y1="25" x2="41" y2="27" stroke="#e2e8f0" stroke-width="2"/>
+          <line x1="56" y1="25" x2="49" y2="27" stroke="#e2e8f0" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <!-- 4. Glowing Storm Blue Apple Animated SVG #1 -->
+      <div class="fly-item" style="left: 24%; animation-duration: 14s; animation-delay: 1s;">
+        <svg class="svg-pulse" width="60" height="64" viewBox="0 0 60 64">
+          <circle cx="30" cy="36" r="26" fill="rgba(56,189,248,0.45)"/>
+          <path d="M30 16 C16 14 8 26 12 42 C15 54 24 58 30 55 C36 58 45 54 48 42 C52 26 44 14 30 16 Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/>
+          <ellipse cx="22" cy="28" rx="4" ry="7" fill="#ffffff" opacity="0.75"/>
+          <path d="M30 16 Q32 8 36 6" stroke="#fde047" stroke-width="3" fill="none"/>
+          <ellipse cx="38" cy="11" rx="7" ry="4" fill="#4ade80" transform="rotate(-20 38 11)"/>
+        </svg>
+      </div>
+
+      <!-- 5. Crackling Lightning Bolt Sprite Animated SVG -->
+      <div class="fly-item diagonal" style="left: 18%; animation-duration: 15s; animation-delay: 2s;">
+        <svg class="svg-pulse" width="52" height="66" viewBox="0 0 56 70">
+          <polygon points="34,4 10,36 26,36 18,66 46,30 30,30" fill="#fde047" stroke="#38bdf8" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <!-- 6. Flapping Cartoon Bat Animated SVG -->
+      <div class="fly-item" style="left: 45%; animation-duration: 13s; animation-delay: 0.5s;">
+        <svg width="78" height="48" viewBox="0 0 84 52">
+          <g class="svg-bat-wings">
+            <path d="M42 26 Q22 6 4 22 Q16 32 24 28 Q30 36 42 30 Z" fill="#312e81" stroke="#a5b4fc" stroke-width="1.5"/>
+            <path d="M42 26 Q62 6 80 22 Q68 32 60 28 Q54 36 42 30 Z" fill="#312e81" stroke="#a5b4fc" stroke-width="1.5"/>
+          </g>
+          <circle cx="42" cy="27" r="9" fill="#1e1b4b"/>
+          <polygon points="36,20 38,11 41,19" fill="#1e1b4b"/>
+          <polygon points="43,19 46,11 48,20" fill="#1e1b4b"/>
+          <circle cx="39" cy="26" r="2.2" fill="#fde047"/>
+          <circle cx="45" cy="26" r="2.2" fill="#fde047"/>
+          <polygon points="39,31 41,34 42,31" fill="#ffffff"/>
+          <polygon points="42,31 44,34 45,31" fill="#ffffff"/>
+        </svg>
+      </div>
+
+      <!-- 7. Glowing Storm Blue Apple Animated SVG #2 -->
+      <div class="fly-item" style="left: 65%; animation-duration: 11s; animation-delay: 3s;">
+        <svg class="svg-pulse" width="56" height="60" viewBox="0 0 60 64">
+          <circle cx="30" cy="36" r="24" fill="rgba(129,140,248,0.45)"/>
+          <path d="M30 16 C16 14 8 26 12 42 C15 54 24 58 30 55 C36 58 45 54 48 42 C52 26 44 14 30 16 Z" fill="#2563eb" stroke="#93c5fd" stroke-width="2"/>
+          <ellipse cx="22" cy="28" rx="4" ry="7" fill="#bfdbfe" opacity="0.85"/>
+          <path d="M30 16 Q32 8 36 6" stroke="#fbbf24" stroke-width="3" fill="none"/>
+          <ellipse cx="38" cy="11" rx="7" ry="4" fill="#22c55e" transform="rotate(-20 38 11)"/>
+        </svg>
+      </div>
+
+      <!-- 8. Mini Swooping Witch on Broom Animated SVG -->
+      <div class="fly-item" style="left: 80%; animation-duration: 16s; animation-delay: 1.8s;">
+        <svg width="88" height="58" viewBox="0 0 96 64">
+          <line x1="10" y1="48" x2="86" y2="38" stroke="#d97706" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M4 44 L18 42 L16 54 L2 52 Z" fill="#fde047"/>
+          <path class="svg-cape" d="M42 36 Q26 28 24 42 L50 44 Z" fill="#a855f7"/>
+          <circle cx="52" cy="24" r="8" fill="#bbf7d0"/>
+          <ellipse cx="52" cy="17" rx="13" ry="3.5" fill="#4c1d95"/>
+          <polygon points="44,17 52,3 60,17" fill="#7c3aed"/>
+        </svg>
+      </div>
+
+      <!-- 9. Storm Cloud with Rain Animated SVG -->
+      <div class="fly-item" style="left: 90%; animation-duration: 13s; animation-delay: 4s;">
+        <svg width="68" height="60" viewBox="0 0 76 66">
+          <circle cx="24" cy="28" r="13" fill="#334155"/>
+          <circle cx="40" cy="22" r="16" fill="#475569"/>
+          <circle cx="54" cy="29" r="12" fill="#334155"/>
+          <rect x="20" y="28" width="38" height="14" rx="7" fill="#334155"/>
+          <line class="svg-pulse" x1="26" y1="46" x2="22" y2="58" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+          <line class="svg-pulse" x1="38" y1="46" x2="34" y2="58" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+          <line class="svg-pulse" x1="50" y1="46" x2="46" y2="58" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+    </div>
   </div>
 
   <main class="page-wrap">
@@ -726,16 +1611,40 @@
     <!-- Hero -->
     <header class="hero">
       <h1 class="hero-title">🌈 Tales of Joy 1 — Unit 18: The Blue Apple 🍏</h1>
-      <p class="hero-sub">Copy-of-Book Interactive HTML Lesson • Dialogue (pp. 120–122) • 10–15 Mins</p>
+      <p class="hero-sub">Orientation Pass Edition • Dialogue (pp. 120–122) • Young GB Voices &amp; Old Slow Witch</p>
       <nav class="quick-nav">
-        <a class="nav-pill" href="#warmup">🌟 Warm-up (3m)</a>
-        <a class="nav-pill" href="#presentation">📖 Presentation (4m)</a>
-        <a class="nav-pill" href="#practice">🎧 Practice (4m)</a>
-        <a class="nav-pill" href="#closure">🎭 Closure (3m)</a>
+        <a class="nav-pill" href="#warmup">🌟 Warm-up &amp; Pre-Q</a>
+        <a class="nav-pill" href="#presentation">📖 Story &amp; Text Pointing</a>
+        <a class="nav-pill" href="#practice">🎭 Practice &amp; Relay</a>
+        <a class="nav-pill" href="#closure">🎯 Listen, Look &amp; Choose</a>
         <a class="nav-pill" href="#grammar">✨ Grammar Magic</a>
-        <button class="nav-pill" id="toggleSetupBtn" onclick="togglePhotoBar()">📸 Show/Hide Photo Setup</button>
+        <button class="nav-pill" id="skyModeBtn" onclick="cycleSkyMode()">🌦️ Sky: Auto</button>
+        <button class="nav-pill coach-active" id="toggleCoachBtn" onclick="toggleCoachMode()">🎓 Teacher Script: ON</button>
+        <button class="nav-pill" id="toggleSetupBtn" onclick="togglePhotoBar()">📸 Photo Setup</button>
       </nav>
     </header>
+
+    <!-- Orientation Pass Master Checklist -->
+    <aside class="teacher-cue">
+      <div class="cue-title">🏆 Evaluator Pass Checklist &amp; Lesson Plan Alignment</div>
+      <div class="cue-grid">
+        <div>
+          <b>1. Natural Classroom Language:</b><br>
+          <span class="avoid-badge">❌ Never say:</span> "Let's do pre-questioning for Warm-up." / "This practice is Listen, Look and Choose."<br>
+          <span class="say-badge">✅ Say:</span> "Do you remember the story?" / "Look at the picture!" / "Let's play a game! Listen carefully."
+        </div>
+        <div>
+          <b>2. Eye Contact &amp; Word Pointing:</b><br>
+          Point to the written text on screen/poster (use <b>👆 Point &amp; Read</b>), then <b>immediately turn your eyes to students</b> to monitor pronunciation &amp; participation!
+        </div>
+        <div>
+          <b>3. Lesson Plan Consistency:</b><br>
+          Update your written Lesson Plan Dialogue section to match this exact flow:<br>
+          • <b>Practice:</b> Action Modeling + Reading Relay + Guided Act &amp; Guess (Role Play)<br>
+          • <b>Closure:</b> Listen, Look and Choose (Team/Number Assessment)
+        </div>
+      </div>
+    </aside>
 
     <!-- Book Photo Loader -->
     <section class="photo-manager" id="photoManager">
@@ -797,18 +1706,30 @@
     <!-- 1. WARM-UP -->
     <section class="lesson-section" id="warmup">
       <div class="section-head">
-        <h2 class="section-title">🌟 1. Warm-up &amp; E-Teaching Pre-Reading</h2>
+        <h2 class="section-title">🌟 1. Warm-up: Greeting &amp; Picture Recall (Pre-Q)</h2>
         <span class="time-tag">⏱️ 3 Minutes</span>
       </div>
 
+      <div class="teacher-cue">
+        <div class="cue-title">🎙️ Teacher Script — Warm-up &amp; Pre-Q (Activate Prior Knowledge, Don't Drill!)</div>
+        <div class="cue-grid">
+          <div>
+            <span class="say-badge">✅ Say:</span> "Hi everyone! Smile and wave! 👋 What's your name? ... Awesome! Now, <b>do you remember the story? Look at the picture!</b>"
+          </div>
+          <div>
+            <b>If students freeze:</b> Do NOT make them repeat the full answer! Click <b>🔍 Picture Clue</b> (point to the picture), then <b>💡 Give Choices</b> ("Is it yellow or blue?"), then confirm naturally!
+          </div>
+        </div>
+      </div>
+
       <div class="glass-card name-banner">
-        <div style="font-weight:900; color:#be123c; font-size:1rem;">👋 Quick Greeting Chain (1 Min)</div>
+        <div style="font-weight:900; color:#be123c; font-size:1rem;">👋 Quick Greeting Chain (Eye Contact + High-Five / Wave!)</div>
         <div class="big-sentence">
           "What<span class="g-s">'s</span> your name?" &nbsp;➡&nbsp; "I<span class="g-be">'m</span> _______." / "My name <span class="g-be">is</span> _______."
         </div>
       </div>
 
-      <p class="helper-note">💻 E-Teaching Pre-Reading Questions (2 Mins) — Look at each book photo &amp; click to reveal!</p>
+      <p class="helper-note">👀 Look at each picture and remember the story! (Use Picture Clue ➡ Choices ➡ Confirm)</p>
 
       <div class="grid-cards">
         <article class="glass-card preq-card">
@@ -819,9 +1740,15 @@
             </div>
             <div class="preq-q">Q1: Look at the table! What color <span class="g-be">is</span> the eraser?</div>
           </div>
-          <button class="btn-reveal" onclick="toggleAnswer(this)">Show Answer</button>
-          <div class="answer-box">
-            "Look! That<span class="g-s">'s</span> my eraser. It<span class="g-s">'s</span> yellow."
+          <div>
+            <div class="btn-row">
+              <button class="btn-scaffold" onclick="spotlightCard(this)">🔍 Picture Clue</button>
+              <button class="btn-scaffold" onclick="toggleChoice(this)">💡 Give Choices</button>
+              <button class="btn-reveal" onclick="toggleAnswer(this)">✅ Confirm</button>
+            </div>
+            <div class="choice-box">Simplify: "Point to the eraser! Is it <b>yellow</b> or <b>red</b>?"</div>
+            <div class="answer-box">"Yes! It<span class="g-s">'s</span> yellow. (That<span class="g-s">'s</span> my eraser!)"</div>
+            <div class="mini-cue teacher-cue">🎭 Point at the eraser, tilt your head curiously, look at students' eyes!</div>
           </div>
         </article>
 
@@ -833,9 +1760,15 @@
             </div>
             <div class="preq-q">Q2: <span class="g-be">Is</span> that your ruler? What color <span class="g-be">is</span> it?</div>
           </div>
-          <button class="btn-reveal" onclick="toggleAnswer(this)">Show Answer</button>
-          <div class="answer-box">
-            "No. That<span class="g-s">'s</span> Shy<span class="g-s">'s</span> ruler. It<span class="g-s">'s</span> white."
+          <div>
+            <div class="btn-row">
+              <button class="btn-scaffold" onclick="spotlightCard(this)">🔍 Picture Clue</button>
+              <button class="btn-scaffold" onclick="toggleChoice(this)">💡 Give Choices</button>
+              <button class="btn-reveal" onclick="toggleAnswer(this)">✅ Confirm</button>
+            </div>
+            <div class="choice-box">Simplify: "Whose ruler? Is it <b>Shy's</b> or <b>Abby's</b>? Is it <b>white</b> or <b>black</b>?"</div>
+            <div class="answer-box">"Right! No, that<span class="g-s">'s</span> Shy<span class="g-s">'s</span> ruler. It<span class="g-s">'s</span> white."</div>
+            <div class="mini-cue teacher-cue">🎭 Shake finger "No, no!" with a playful smile; point to Shy!</div>
           </div>
         </article>
 
@@ -847,9 +1780,15 @@
             </div>
             <div class="preq-q">Q3: <span class="g-be">Is</span> the crayon green? What color <span class="g-be">is</span> it?</div>
           </div>
-          <button class="btn-reveal" onclick="toggleAnswer(this)">Show Answer</button>
-          <div class="answer-box">
-            "No. It<span class="g-s">'s</span> orange."
+          <div>
+            <div class="btn-row">
+              <button class="btn-scaffold" onclick="spotlightCard(this)">🔍 Picture Clue</button>
+              <button class="btn-scaffold" onclick="toggleChoice(this)">💡 Give Choices</button>
+              <button class="btn-reveal" onclick="toggleAnswer(this)">✅ Confirm</button>
+            </div>
+            <div class="choice-box">Simplify: "Look closely! Is it <b>green</b> or <b>orange</b>?"</div>
+            <div class="answer-box">"Good eye! No, it<span class="g-s">'s</span> orange."</div>
+            <div class="mini-cue teacher-cue">🎭 Pretend to draw in the air, shake head for "green", nod big for "orange"!</div>
           </div>
         </article>
 
@@ -859,11 +1798,17 @@
               <img class="cropped-img" alt="Pre-Q 4 Witch and Black Cat" />
               <div class="crop-placeholder">📷 Click to attach <b>Pre-Q 4</b><br>(Witch &amp; Black Cat at Door)</div>
             </div>
-            <div class="preq-q">Q4: What color <span class="g-be">is</span> the cat? <span class="g-be">Are</span> the dwarf<span class="g-s">s</span> mad?</div>
+            <div class="preq-q">Q4: Look! Who's at the door? What color <span class="g-be">is</span> the cat?</div>
           </div>
-          <button class="btn-reveal" onclick="toggleAnswer(this)">Show Answer</button>
-          <div class="answer-box">
-            "It<span class="g-s">'s</span> black." / "No. They<span class="g-be">'re</span> not mad."
+          <div>
+            <div class="btn-row">
+              <button class="btn-scaffold" onclick="spotlightCard(this)">🔍 Picture Clue</button>
+              <button class="btn-scaffold" onclick="toggleChoice(this)">💡 Give Choices</button>
+              <button class="btn-reveal" onclick="toggleAnswer(this)">✅ Confirm</button>
+            </div>
+            <div class="choice-box">Simplify: "Meow! 🐱 Is the cat <b>black</b> or <b>white</b>? Are the dwarfs mad?"</div>
+            <div class="answer-box">"A witch and a cat! It<span class="g-s">'s</span> black. No, they<span class="g-be">'re</span> not mad!"</div>
+            <div class="mini-cue teacher-cue">🎭 Knock-knock on desk, make cat whiskers, make a gentle "not mad" face!</div>
           </div>
         </article>
 
@@ -873,11 +1818,17 @@
               <img class="cropped-img" alt="Pre-Q 5 Glowing Blue Apple" />
               <div class="crop-placeholder">📷 Click to attach <b>Pre-Q 5</b><br>(Red Circle on Blue Apple)</div>
             </div>
-            <div class="preq-q">Q5: What <span class="g-be">is</span> the witch hold<span class="g-ing">ing</span>? What color <span class="g-be">is</span> it?</div>
+            <div class="preq-q">Q5: Ooh! What <span class="g-be">is</span> the witch hold<span class="g-ing">ing</span>? What color <span class="g-be">is</span> it?</div>
           </div>
-          <button class="btn-reveal" onclick="toggleAnswer(this)">Show Answer</button>
-          <div class="answer-box">
-            "It<span class="g-s">'s</span> <span class="g-art">an</span> apple." / "It<span class="g-s">'s</span> blue!"
+          <div>
+            <div class="btn-row">
+              <button class="btn-scaffold" onclick="spotlightCard(this)">🔍 Picture Clue</button>
+              <button class="btn-scaffold" onclick="toggleChoice(this)">💡 Give Choices</button>
+              <button class="btn-reveal" onclick="toggleAnswer(this)">✅ Confirm</button>
+            </div>
+            <div class="choice-box">Simplify: "Is it a <b>banana</b> or an <b>apple</b>? Is it <b>red</b> or <b>blue</b>?"</div>
+            <div class="answer-box">"Whoa! It<span class="g-s">'s</span> <span class="g-art">an</span> apple... and it<span class="g-s">'s</span> BLUE!"</div>
+            <div class="mini-cue teacher-cue">🎭 Gasp with wide eyes ("Whoa! A BLUE apple?!"), building curiosity for the story!</div>
           </div>
         </article>
       </div>
@@ -886,8 +1837,29 @@
     <!-- 2. PRESENTATION -->
     <section class="lesson-section" id="presentation">
       <div class="section-head">
-        <h2 class="section-title">📖 2. Presentation: Storytelling (Book Scenes)</h2>
+        <h2 class="section-title">📖 2. Presentation: Storytelling &amp; Point-to-Text</h2>
         <span class="time-tag">⏱️ 4 Minutes</span>
+      </div>
+
+      <div class="teacher-cue">
+        <div class="cue-title">🎭 Teacher Script — Storytelling + Dialogue Word Recognition</div>
+        <div class="cue-grid">
+          <div>
+            <b>Part A — Bring the Story to Life:</b><br>
+            Use 3 distinct character voices:<br>
+            • <b>Abby:</b> Young British girl (bright, sweet).<br>
+            • <b>Witch:</b> Old slow woman witch (creaky, slow).<br>
+            • <b>Smart:</b> Young British boy (curious, suspicious!).
+          </div>
+          <div>
+            <b>Part B — Point to Text + Eye Contact:</b><br>
+            Click <b>👆 Point &amp; Read</b> on each dialogue card. Physically point word-by-word on screen while <b>looking back at students' eyes</b> to check pronunciation!
+          </div>
+          <div>
+            <b>Part C — Real Interaction (Keep Your Strength!):</b><br>
+            Hold a real/paper blue apple prop! Walk to a student, hand it over ("This is for you!"), and elicit a real "Thank you!"
+          </div>
+        </div>
       </div>
 
       <div class="story-grid">
@@ -898,13 +1870,15 @@
             <div class="crop-placeholder">📷 Click to attach <b>Photo A</b><br>(Auto-crops Greeting Scene)</div>
           </div>
           <p class="story-text">
-            <span class="g-art">An</span> old witch visit<span class="g-s">s</span> the dwarf<span class="g-s">s</span>' house with <span class="g-art">a</span> black cat.
-            Abby <span class="g-be">is</span> polite and open<span class="g-s">s</span> the door!
+            *Knock, knock!* <span class="g-art">An</span> old witch visit<span class="g-s">s</span> with <span class="g-art">a</span> black cat.
+            Abby opens the door and smiles!
           </p>
           <div class="speech-quote">
             Abby: "How <span class="g-be">are</span> you?"<br>
             Witch: "So-so."
           </div>
+          <button class="story-hear-btn" onclick="speakPair('How are you?', 'abby', 'So-so.', 'witch')">🔊 Hear Abby &amp; Old Witch</button>
+          <div class="mini-cue teacher-cue">🗣️ <b>Voice &amp; Action:</b> Young GB girl Abby waves big; old slow woman Witch wobbles hand tiredly ("So-so...").</div>
         </article>
 
         <article class="glass-card story-panel sp-2">
@@ -914,27 +1888,31 @@
             <div class="crop-placeholder">📷 Click to attach <b>Photo B</b><br>(Auto-crops Intro Circle)</div>
           </div>
           <p class="story-text">
-            Everyone <span class="g-be">is</span> watch<span class="g-ing">ing</span> curiously. The witch smile<span class="g-s">s</span> and talk<span class="g-s">s</span> to Abby.
+            Everyone <span class="g-be">is</span> watch<span class="g-ing">ing</span>! The old witch leans in slowly and asks...
           </p>
           <div class="speech-quote">
             Witch: "What<span class="g-s">'s</span> your name?"<br>
             Abby: "My name <span class="g-be">is</span> Abby."
           </div>
+          <button class="story-hear-btn" onclick="speakPair('What is your name?', 'witch', 'My name is Abby.', 'abby')">🔊 Hear Old Witch &amp; Abby</button>
+          <div class="mini-cue teacher-cue">🗣️ <b>Voice &amp; Action:</b> Old slow Witch leans in creakily; young GB girl Abby places hand on chest!</div>
         </article>
 
         <article class="glass-card story-panel sp-3">
-          <span class="panel-badge" style="background:#047857;">3. Appreciation 💖</span>
+          <span class="panel-badge" style="background:#047857;">3. Gift &amp; Thanks 💖</span>
           <div class="crop-frame" data-photo="photoB" data-crop="0.13,0.46,0.54,0.95" onclick="pickPhoto('photoB')">
             <img class="cropped-img" alt="Scene 3 Appreciation" />
             <div class="crop-placeholder">📷 Click to attach <b>Photo B</b><br>(Auto-crops Blue Apple Gift)</div>
           </div>
           <p class="story-text">
-            The witch <span class="g-be">is</span> giv<span class="g-ing">ing</span> Abby <span class="g-art">a</span> shiny blue apple. Abby love<span class="g-s">s</span> fruit and feel<span class="g-s">s</span> so excit<span class="g-ed">ed</span>!
+            The witch <span class="g-be">is</span> giv<span class="g-ing">ing</span> Abby <span class="g-art">a</span> shiny blue apple! Abby feel<span class="g-s">s</span> so excit<span class="g-ed">ed</span>!
           </p>
           <div class="speech-quote">
             Witch: "This <span class="g-be">is</span> for you, Abby."<br>
             Abby: "Thank you."
           </div>
+          <button class="story-hear-btn" onclick="speakPair('This is for you, Abby.', 'witch', 'Thank you.', 'abby')">🔊 Hear Old Witch &amp; Abby</button>
+          <div class="mini-cue teacher-cue">🎁 <b>Live Prop Moment:</b> Hand a blue apple prop to a student: "This is for you!" → Student: "Thank you!"</div>
         </article>
 
         <article class="glass-card story-panel sp-4">
@@ -944,11 +1922,182 @@
             <div class="crop-placeholder">📷 Click to attach <b>Photo B</b><br>(Auto-crops Smart &amp; Witch)</div>
           </div>
           <p class="story-text">
-            Wait! Smart <span class="g-be">is</span> very cautious. He look<span class="g-s">s</span> closely at the glow<span class="g-ing">ing</span> fruit and ask<span class="g-s">s</span> slowly...
+            Wait! Smart squint<span class="g-s">s</span> at the glow<span class="g-ing">ing</span> blue fruit and ask<span class="g-s">s</span>...
           </p>
           <div class="speech-quote">
             Smart: "What <span class="g-be">is</span> it?"<br>
             Witch: "It<span class="g-s">'s</span> <span class="g-art">an</span> apple."
+          </div>
+          <button class="story-hear-btn" onclick="speakPair('What is it?', 'smart', 'It is an apple.', 'witch')">🔊 Hear Smart &amp; Old Witch</button>
+          <div class="mini-cue teacher-cue">🗣️ <b>Voice &amp; Action:</b> Young GB boy Smart squints suspiciously; old slow Witch grins slyly!</div>
+        </article>
+      </div>
+
+      <!-- Point-to-Text Dialogue Board -->
+      <div class="dialogue-head-bar">
+        <h3 class="sub-block-title">👆 Look, Point to the Words &amp; Lock In the Action!</h3>
+        <button class="witch-style-btn" id="witchStyleBtn" onclick="toggleWitchVoiceStyle()">🧙‍♀️ Witch Voice: Old Slow Woman</button>
+      </div>
+      <p class="helper-note">
+        Tap <b>🔊</b> to hear each voice (<b>Abby = Young GB Girl</b>, <b>Smart = Young GB Boy</b>, <b>Witch = Old Slow Woman</b>), or tap <b>👆</b> to point word-by-word!
+      </p>
+
+      <div class="dialogue-grid">
+        <article class="glass-card bubble-card b-abby">
+          <div class="crop-frame" data-photo="photoA" data-crop="0.19,0.37,0.44,0.79" onclick="pickPhoto('photoA')">
+            <img class="cropped-img" alt="Dialogue 1 Abby" />
+            <div class="crop-placeholder">📷 Attach <b>Photo A</b> for Bubble 1</div>
+          </div>
+          <div class="bubble-row">
+            <div>
+              <span class="speaker-pill">1 • Abby (Young GB Girl)</span>
+              <div class="line-text">
+                <span class="word-token">How</span> <span class="word-token g-be">are</span> <span class="word-token">you?</span>
+              </div>
+              <div class="gesture-note">👋 Action: Wave hello warmly</div>
+            </div>
+            <div class="bubble-actions">
+              <button class="btn-speak" onclick="speakLine('How are you?', 'abby')" title="Listen (Abby - Young GB Girl)">🔊</button>
+              <button class="btn-speak" onclick="pointAndRead(this, 'How are you?', 'abby')" title="Point Word by Word">👆</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass-card bubble-card b-witch">
+          <div class="crop-frame" data-photo="photoA" data-crop="0.37,0.26,0.63,0.81" onclick="pickPhoto('photoA')">
+            <img class="cropped-img" alt="Dialogue 2 Witch" />
+            <div class="crop-placeholder">📷 Attach <b>Photo A</b> for Bubble 2</div>
+          </div>
+          <div class="bubble-row">
+            <div>
+              <span class="speaker-pill">2 • Old Witch 🧙‍♀️ (Slow Woman)</span>
+              <div class="line-text"><span class="word-token">So-so.</span></div>
+              <div class="gesture-note">🤚 Action: Wobble flat hand side-to-side</div>
+            </div>
+            <div class="bubble-actions">
+              <button class="btn-speak" onclick="speakLine('So-so.', 'witch')" title="Listen (Old Slow Woman Witch)">🔊</button>
+              <button class="btn-speak" onclick="pointAndRead(this, 'So-so.', 'witch')" title="Point Word by Word">👆</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass-card bubble-card b-witch">
+          <div class="crop-frame" data-photo="photoB" data-crop="0.24,0.05,0.51,0.44" onclick="pickPhoto('photoB')">
+            <img class="cropped-img" alt="Dialogue 3 Witch" />
+            <div class="crop-placeholder">📷 Attach <b>Photo B</b> for Bubble 3</div>
+          </div>
+          <div class="bubble-row">
+            <div>
+              <span class="speaker-pill">3 • Old Witch 🧙‍♀️ (Slow Woman)</span>
+              <div class="line-text">
+                <span class="word-token">What<span class="g-s">'s</span></span> <span class="word-token">your</span> <span class="word-token">name?</span>
+              </div>
+              <div class="gesture-note">❓ Action: Point kindly &amp; tilt head</div>
+            </div>
+            <div class="bubble-actions">
+              <button class="btn-speak" onclick="speakLine('What is your name?', 'witch')" title="Listen (Old Slow Woman Witch)">🔊</button>
+              <button class="btn-speak" onclick="pointAndRead(this, 'What is your name?', 'witch')" title="Point Word by Word">👆</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass-card bubble-card b-abby">
+          <div class="crop-frame" data-photo="photoB" data-crop="0.15,0.18,0.39,0.50" onclick="pickPhoto('photoB')">
+            <img class="cropped-img" alt="Dialogue 4 Abby" />
+            <div class="crop-placeholder">📷 Attach <b>Photo B</b> for Bubble 4</div>
+          </div>
+          <div class="bubble-row">
+            <div>
+              <span class="speaker-pill">4 • Abby (Young GB Girl)</span>
+              <div class="line-text">
+                <span class="word-token">My</span> <span class="word-token">name</span> <span class="word-token g-be">is</span> <span class="word-token">Abby.</span>
+              </div>
+              <div class="gesture-note">😊 Action: Both hands on chest</div>
+            </div>
+            <div class="bubble-actions">
+              <button class="btn-speak" onclick="speakLine('My name is Abby.', 'abby')" title="Listen (Abby - Young GB Girl)">🔊</button>
+              <button class="btn-speak" onclick="pointAndRead(this, 'My name is Abby.', 'abby')" title="Point Word by Word">👆</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass-card bubble-card b-witch">
+          <div class="crop-frame" data-photo="photoB" data-crop="0.24,0.45,0.54,0.92" onclick="pickPhoto('photoB')">
+            <img class="cropped-img" alt="Dialogue 5 Witch" />
+            <div class="crop-placeholder">📷 Attach <b>Photo B</b> for Bubble 5</div>
+          </div>
+          <div class="bubble-row">
+            <div>
+              <span class="speaker-pill">5 • Old Witch 🧙‍♀️ (Slow Woman)</span>
+              <div class="line-text">
+                <span class="word-token">This</span> <span class="word-token g-be">is</span> <span class="word-token">for</span> <span class="word-token">you,</span> <span class="word-token">Abby.</span>
+              </div>
+              <div class="gesture-note">💙 Action: Offer gift with both hands</div>
+            </div>
+            <div class="bubble-actions">
+              <button class="btn-speak" onclick="speakLine('This is for you, Abby.', 'witch')" title="Listen (Old Slow Woman Witch)">🔊</button>
+              <button class="btn-speak" onclick="pointAndRead(this, 'This is for you, Abby.', 'witch')" title="Point Word by Word">👆</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass-card bubble-card b-abby">
+          <div class="crop-frame" data-photo="photoB" data-crop="0.13,0.55,0.37,0.92" onclick="pickPhoto('photoB')">
+            <img class="cropped-img" alt="Dialogue 6 Abby" />
+            <div class="crop-placeholder">📷 Attach <b>Photo B</b> for Bubble 6</div>
+          </div>
+          <div class="bubble-row">
+            <div>
+              <span class="speaker-pill">6 • Abby (Young GB Girl)</span>
+              <div class="line-text">
+                <span class="word-token">Thank</span> <span class="word-token">you.</span>
+              </div>
+              <div class="gesture-note">💖 Action: Bow &amp; clasp hands happily</div>
+            </div>
+            <div class="bubble-actions">
+              <button class="btn-speak" onclick="speakLine('Thank you.', 'abby')" title="Listen (Abby - Young GB Girl)">🔊</button>
+              <button class="btn-speak" onclick="pointAndRead(this, 'Thank you.', 'abby')" title="Point Word by Word">👆</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass-card bubble-card b-smart">
+          <div class="crop-frame" data-photo="photoB" data-crop="0.59,0.40,0.84,0.79" onclick="pickPhoto('photoB')">
+            <img class="cropped-img" alt="Dialogue 7 Smart" />
+            <div class="crop-placeholder">📷 Attach <b>Photo B</b> for Bubble 7</div>
+          </div>
+          <div class="bubble-row">
+            <div>
+              <span class="speaker-pill">7 • Smart (Young GB Boy)</span>
+              <div class="line-text">
+                <span class="word-token">What</span> <span class="word-token g-be">is</span> <span class="word-token">it?</span>
+              </div>
+              <div class="gesture-note">🧐 Action: Squint &amp; make magnifying glass</div>
+            </div>
+            <div class="bubble-actions">
+              <button class="btn-speak" onclick="speakLine('What is it?', 'smart')" title="Listen (Smart - Young GB Boy)">🔊</button>
+              <button class="btn-speak" onclick="pointAndRead(this, 'What is it?', 'smart')" title="Point Word by Word">👆</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass-card bubble-card b-witch">
+          <div class="crop-frame" data-photo="photoB" data-crop="0.71,0.23,0.98,0.76" onclick="pickPhoto('photoB')">
+            <img class="cropped-img" alt="Dialogue 8 Witch" />
+            <div class="crop-placeholder">📷 Attach <b>Photo B</b> for Bubble 8</div>
+          </div>
+          <div class="bubble-row">
+            <div>
+              <span class="speaker-pill">8 • Old Witch 🧙‍♀️ (Slow Woman)</span>
+              <div class="line-text">
+                <span class="word-token">It<span class="g-s">'s</span></span> <span class="word-token g-art">an</span> <span class="word-token">apple.</span>
+              </div>
+              <div class="gesture-note">🍏 Action: Hold up round apple &amp; wink</div>
+            </div>
+            <div class="bubble-actions">
+              <button class="btn-speak" onclick="speakLine('It is an apple.', 'witch')" title="Listen (Old Slow Woman Witch)">🔊</button>
+              <button class="btn-speak" onclick="pointAndRead(this, 'It is an apple.', 'witch')" title="Point Word by Word">👆</button>
+            </div>
           </div>
         </article>
       </div>
@@ -957,217 +2106,277 @@
     <!-- 3. PRACTICE -->
     <section class="lesson-section" id="practice">
       <div class="section-head">
-        <h2 class="section-title">🎧 3. Practice: Look, Listen &amp; Say (Cropped Book Bubbles 1–8)</h2>
+        <h2 class="section-title">🎭 3. Practice: Model Actions ➡ Reading Relay ➡ Guided Role Play</h2>
         <span class="time-tag">⏱️ 4 Minutes</span>
       </div>
 
-      <p class="helper-note">
-        👉 Look at each cropped book picture, tap 🔊 to listen, copy the gesture, then split into <b>Side A (Abby &amp; Smart)</b> vs. <b>Side B (Witch)</b>!
-      </p>
+      <div class="teacher-cue">
+        <div class="cue-title">🎙️ Teacher Script — Scaffolded Practice (Never Throw Beginners In Cold!)</div>
+        <div class="cue-grid">
+          <div>
+            <b>Step 1 — Say &amp; Do Together (1 min):</b><br>
+            <span class="say-badge">✅ Say:</span> "Stand up! Copy me! Say the words AND do the action!" (Teacher models every gesture big while class speaks + acts.)
+          </div>
+          <div>
+            <b>Step 2 — Reading Relay (1.5 mins):</b><br>
+            Split class into <b>Team A (Abby &amp; Smart)</b> and <b>Team B (Witch)</b>. Point clearly to each bubble as teams take turns reading with actions, then switch roles!
+          </div>
+          <div>
+            <b>Step 3 — Guided Act &amp; Guess (1.5 mins):</b><br>
+            <b>Demonstrate 1 round first!</b> Whisper/assign one of the 4 scenes below (don't ask beginners to invent or pick blindly). Group acts it out -> other group guesses the English line!
+          </div>
+        </div>
+      </div>
 
-      <div class="dialogue-grid">
-        <!-- Bubble 1 -->
-        <article class="glass-card bubble-card b-abby">
-          <div class="crop-frame" data-photo="photoA" data-crop="0.19,0.37,0.44,0.79" onclick="pickPhoto('photoA')">
-            <img class="cropped-img" alt="Dialogue 1 Abby" />
-            <div class="crop-placeholder">📷 Attach <b>Photo A</b> for Bubble 1</div>
-          </div>
-          <div class="bubble-row">
-            <div>
-              <span class="speaker-pill">1 • Abby</span>
-              <div class="line-text">How <span class="g-be">are</span> you?</div>
-              <div class="gesture-note">👋 Wave hello warmly</div>
-            </div>
-            <button class="btn-speak" onclick="speakLine('How are you?')" title="Listen">🔊</button>
-          </div>
-        </article>
+      <div class="team-split-box">
+        <div style="font-family:'Fredoka',sans-serif; font-size:1.05rem; color:#31105e;">
+          ⚡ <b>Reading Relay Roles:</b>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <span class="role-badge" style="background:linear-gradient(135deg,#db2777,#0284c7);">🍏 Team A: Abby &amp; Smart (Lines 1, 4, 6, 7)</span>
+          <span class="role-badge" style="background:linear-gradient(135deg,#7c3aed,#4c1d95);">🧙‍♀️ Team B: Old Witch (Lines 2, 3, 5, 8)</span>
+          <button class="nav-pill" onclick="swapRelayRoles()" style="font-size:0.86rem;">🔄 Switch Roles!</button>
+        </div>
+      </div>
+      <div id="relayNotice" style="display:none; text-align:center; font-family:'Fredoka',sans-serif; color:#047857; margin-bottom:14px; font-size:1.05rem; text-shadow:var(--text-halo);">
+        🔄 Roles Switched! Now <b>Team A = Old Witch</b> &amp; <b>Team B = Abby &amp; Smart</b>!
+      </div>
 
-        <!-- Bubble 2 -->
-        <article class="glass-card bubble-card b-witch">
-          <div class="crop-frame" data-photo="photoA" data-crop="0.37,0.26,0.63,0.81" onclick="pickPhoto('photoA')">
-            <img class="cropped-img" alt="Dialogue 2 Witch" />
-            <div class="crop-placeholder">📷 Attach <b>Photo A</b> for Bubble 2</div>
-          </div>
-          <div class="bubble-row">
-            <div>
-              <span class="speaker-pill">2 • Witch</span>
-              <div class="line-text">So-so.</div>
-              <div class="gesture-note">🤚 Wobble hand side to side</div>
-            </div>
-            <button class="btn-speak" onclick="speakLine('So-so.')" title="Listen">🔊</button>
-          </div>
-        </article>
+      <div class="guided-act-panel">
+        <div style="font-family:'Fredoka',sans-serif; font-size:1.18rem; color:#4c1d95; margin-bottom:4px;">
+          🎬 Guided Act &amp; Guess (Role Play) — Teacher Assigns a Scene Card!
+        </div>
+        <p style="font-weight:800; font-size:0.94rem; color:#3b2d66;">
+          1. Teacher models acting + guessing first! &nbsp;➡&nbsp; 2. Secretly show one card below to Team A to act &nbsp;➡&nbsp; 3. Team B guesses the sentence!
+        </p>
 
-        <!-- Bubble 3 -->
-        <article class="glass-card bubble-card b-witch">
-          <div class="crop-frame" data-photo="photoB" data-crop="0.24,0.05,0.51,0.44" onclick="pickPhoto('photoB')">
-            <img class="cropped-img" alt="Dialogue 3 Witch" />
-            <div class="crop-placeholder">📷 Attach <b>Photo B</b> for Bubble 3</div>
-          </div>
-          <div class="bubble-row">
-            <div>
-              <span class="speaker-pill">3 • Witch</span>
-              <div class="line-text">What<span class="g-s">'s</span> your name?</div>
-              <div class="gesture-note">❓ Point kindly &amp; tilt head</div>
-            </div>
-            <button class="btn-speak" onclick="speakLine('What is your name?')" title="Listen">🔊</button>
-          </div>
-        </article>
+        <div class="pair-picker">
+          <button class="pair-btn active" onclick="selectActScene(0, this)">Scene 1: Greeting 👋😒</button>
+          <button class="pair-btn" onclick="selectActScene(1, this)">Scene 2: Name ❓😊</button>
+          <button class="pair-btn" onclick="selectActScene(2, this)">Scene 3: Blue Gift 💙💖</button>
+          <button class="pair-btn" onclick="selectActScene(3, this)">Scene 4: Mystery 🧐🍏</button>
+        </div>
 
-        <!-- Bubble 4 -->
-        <article class="glass-card bubble-card b-abby">
-          <div class="crop-frame" data-photo="photoB" data-crop="0.15,0.18,0.39,0.50" onclick="pickPhoto('photoB')">
-            <img class="cropped-img" alt="Dialogue 4 Abby" />
-            <div class="crop-placeholder">📷 Attach <b>Photo B</b> for Bubble 4</div>
+        <div class="pair-stage" id="actStage">
+          <div id="actEmoji" style="font-size:2.4rem; margin-bottom:6px;">👋 ➡ 🤚😒</div>
+          <div id="actActionHint" style="font-weight:900; color:#be123c; font-size:1.05rem; margin-bottom:10px;">
+            Action to Model: Wave hello warmly ➡ Wobble hand side-to-side!
           </div>
-          <div class="bubble-row">
-            <div>
-              <span class="speaker-pill">4 • Abby</span>
-              <div class="line-text">My name <span class="g-be">is</span> Abby.</div>
-              <div class="gesture-note">😊 Hand on chest</div>
-            </div>
-            <button class="btn-speak" onclick="speakLine('My name is Abby.')" title="Listen">🔊</button>
+          <button class="btn-reveal" id="actRevealBtn" onclick="toggleActLine()">Show Matching Lines</button>
+          <div id="actTargetLines" class="answer-box" style="max-width:480px; margin:10px auto 0;">
+            "How <span class="g-be">are</span> you?" &nbsp;/&nbsp; "So-so."
           </div>
-        </article>
-
-        <!-- Bubble 5 -->
-        <article class="glass-card bubble-card b-witch">
-          <div class="crop-frame" data-photo="photoB" data-crop="0.24,0.45,0.54,0.92" onclick="pickPhoto('photoB')">
-            <img class="cropped-img" alt="Dialogue 5 Witch" />
-            <div class="crop-placeholder">📷 Attach <b>Photo B</b> for Bubble 5</div>
-          </div>
-          <div class="bubble-row">
-            <div>
-              <span class="speaker-pill">5 • Witch</span>
-              <div class="line-text">This <span class="g-be">is</span> for you, Abby.</div>
-              <div class="gesture-note">💙 Hold out the blue apple</div>
-            </div>
-            <button class="btn-speak" onclick="speakLine('This is for you, Abby.')" title="Listen">🔊</button>
-          </div>
-        </article>
-
-        <!-- Bubble 6 -->
-        <article class="glass-card bubble-card b-abby">
-          <div class="crop-frame" data-photo="photoB" data-crop="0.13,0.55,0.37,0.92" onclick="pickPhoto('photoB')">
-            <img class="cropped-img" alt="Dialogue 6 Abby" />
-            <div class="crop-placeholder">📷 Attach <b>Photo B</b> for Bubble 6</div>
-          </div>
-          <div class="bubble-row">
-            <div>
-              <span class="speaker-pill">6 • Abby</span>
-              <div class="line-text">Thank you.</div>
-              <div class="gesture-note">💖 Bow &amp; clasp hands</div>
-            </div>
-            <button class="btn-speak" onclick="speakLine('Thank you.')" title="Listen">🔊</button>
-          </div>
-        </article>
-
-        <!-- Bubble 7 -->
-        <article class="glass-card bubble-card b-smart">
-          <div class="crop-frame" data-photo="photoB" data-crop="0.59,0.40,0.84,0.79" onclick="pickPhoto('photoB')">
-            <img class="cropped-img" alt="Dialogue 7 Smart" />
-            <div class="crop-placeholder">📷 Attach <b>Photo B</b> for Bubble 7</div>
-          </div>
-          <div class="bubble-row">
-            <div>
-              <span class="speaker-pill">7 • Smart</span>
-              <div class="line-text">What <span class="g-be">is</span> it?</div>
-              <div class="gesture-note">🧐 Squint &amp; point closely</div>
-            </div>
-            <button class="btn-speak" onclick="speakLine('What is it?')" title="Listen">🔊</button>
-          </div>
-        </article>
-
-        <!-- Bubble 8 -->
-        <article class="glass-card bubble-card b-witch">
-          <div class="crop-frame" data-photo="photoB" data-crop="0.71,0.23,0.98,0.76" onclick="pickPhoto('photoB')">
-            <img class="cropped-img" alt="Dialogue 8 Witch" />
-            <div class="crop-placeholder">📷 Attach <b>Photo B</b> for Bubble 8</div>
-          </div>
-          <div class="bubble-row">
-            <div>
-              <span class="speaker-pill">8 • Witch</span>
-              <div class="line-text">It<span class="g-s">'s</span> <span class="g-art">an</span> apple.</div>
-              <div class="gesture-note">🍏 Smile mysteriously</div>
-            </div>
-            <button class="btn-speak" onclick="speakLine('It is an apple.')" title="Listen">🔊</button>
-          </div>
-        </article>
+        </div>
       </div>
     </section>
 
-    <!-- 4. CLOSURE -->
+    <!-- 4. CLOSURE: LISTEN, LOOK AND CHOOSE -->
     <section class="lesson-section" id="closure">
       <div class="section-head">
-        <h2 class="section-title">🎭 4. Closure: Act &amp; Guess the Dialogue</h2>
+        <h2 class="section-title">🎯 4. Closure: "Listen, Look and Choose" Game</h2>
         <span class="time-tag">⏱️ 3 Minutes</span>
       </div>
 
-      <p class="helper-note">
-        🎬 Silently act out each prompt! Students shout the matching English lines, then click <b>Show Answer + Book Photo</b>.
-      </p>
-
-      <div class="grid-cards">
-        <article class="glass-card act-card">
+      <div class="teacher-cue">
+        <div class="cue-title">🎙️ Teacher Script — How to Run "Listen, Look and Choose" for a Pass!</div>
+        <div class="cue-grid">
           <div>
-            <div class="card-emoji">🚪👋😒</div>
-            <div class="act-prompt">Round 1: Open the door, wave warmly, then wobble your hand looking tired.</div>
+            <b>1. Group &amp; Number First:</b><br>
+            <span class="say-badge">✅ Say:</span> "You are Team Apple! You are Team Star! Remember your number: 1, 2, 3, 4!" (Check by saying "Number 2s, raise your hands!")
           </div>
-          <button class="btn-reveal" onclick="toggleAnswer(this)">Show Answer + Photo</button>
-          <div class="answer-box" style="width:100%;">
-            <div class="crop-frame" style="margin-bottom:8px;" data-photo="photoA" data-crop="0.16,0.26,0.63,0.91" onclick="pickPhoto('photoA')">
-              <img class="cropped-img" alt="Round 1 Photo" />
-              <div class="crop-placeholder">📷 Photo A</div>
-            </div>
-            "How <span class="g-be">are</span> you?" / "So-so."
-          </div>
-        </article>
-
-        <article class="glass-card act-card">
           <div>
-            <div class="card-emoji">🎁🍏🙇‍♀️</div>
-            <div class="act-prompt">Round 2: Give <span class="g-art">a</span> glowing blue apple. Receiver smiles brightly and bows!</div>
+            <b>2. Demonstrate Once:</b><br>
+            <span class="say-badge">✅ Say:</span> "Let's play a game! Listen carefully, look at A, B, C, and think!"
           </div>
-          <button class="btn-reveal" onclick="toggleAnswer(this)">Show Answer + Photo</button>
-          <div class="answer-box" style="width:100%;">
-            <div class="crop-frame" style="margin-bottom:8px;" data-photo="photoB" data-crop="0.13,0.46,0.54,0.95" onclick="pickPhoto('photoB')">
-              <img class="cropped-img" alt="Round 2 Photo" />
-              <div class="crop-placeholder">📷 Photo B</div>
-            </div>
-            "This <span class="g-be">is</span> for you, Abby." / "Thank you."
-          </div>
-        </article>
-
-        <article class="glass-card act-card">
           <div>
-            <div class="card-emoji">🤨🔍🍏</div>
-            <div class="act-prompt">Round 3: Grab the blue apple, squint suspiciously, and stare at it!</div>
+            <b>3. Question First ➡ Number Last:</b><br>
+            Press 🔊 (or read aloud) to the <b>WHOLE CLASS first</b>. Wait 3 seconds so <i>everyone</i> thinks. THEN click <b>🎲 Call Number</b> ("Number 3, go!")!
           </div>
-          <button class="btn-reveal" onclick="toggleAnswer(this)">Show Answer + Photo</button>
-          <div class="answer-box" style="width:100%;">
-            <div class="crop-frame" style="margin-bottom:8px;" data-photo="photoB" data-crop="0.53,0.22,0.98,0.86" onclick="pickPhoto('photoB')">
-              <img class="cropped-img" alt="Round 3 Photo" />
-              <div class="crop-placeholder">📷 Photo B</div>
-            </div>
-            "What <span class="g-be">is</span> it?" / "It<span class="g-s">'s</span> <span class="g-art">an</span> apple."
-          </div>
-        </article>
-
-        <article class="glass-card act-card">
-          <div>
-            <div class="card-emoji">❓👉👧</div>
-            <div class="act-prompt">Bonus Round: Point to <span class="g-art">a</span> friend questioningly, then pat your chest proudly.</div>
-          </div>
-          <button class="btn-reveal" onclick="toggleAnswer(this)">Show Answer + Photo</button>
-          <div class="answer-box" style="width:100%;">
-            <div class="crop-frame" style="margin-bottom:8px;" data-photo="photoB" data-crop="0.12,0.03,0.51,0.49" onclick="pickPhoto('photoB')">
-              <img class="cropped-img" alt="Round 4 Photo" />
-              <div class="crop-placeholder">📷 Photo B</div>
-            </div>
-            "What<span class="g-s">'s</span> your name?" / "My name <span class="g-be">is</span> ___."
-          </div>
-        </article>
+        </div>
       </div>
+
+      <div class="llc-setup-bar">
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <div class="team-score-box">
+            <span>🍏 Team Apple:</span>
+            <button class="btn-mini" onclick="changeScore('A', -1)">-</button>
+            <span class="score-num" id="scoreA">0</span>
+            <button class="btn-mini" onclick="changeScore('A', 1)">+</button>
+          </div>
+          <div class="team-score-box">
+            <span>⭐ Team Star:</span>
+            <button class="btn-mini" onclick="changeScore('B', -1)">-</button>
+            <span class="score-num" id="scoreB">0</span>
+            <button class="btn-mini" onclick="changeScore('B', 1)">+</button>
+          </div>
+        </div>
+
+        <div class="num-caller-box">
+          <button class="nav-pill coach-active" onclick="callStudentNumber()">🎲 Call Number (1–4)</button>
+          <div class="called-num-pill" id="calledNumPill">Number: ?</div>
+        </div>
+      </div>
+
+      <div class="llc-round-tabs">
+        <button class="pair-btn active" onclick="switchLLCRound(0, this)">Round 1</button>
+        <button class="pair-btn" onclick="switchLLCRound(1, this)">Round 2</button>
+        <button class="pair-btn" onclick="switchLLCRound(2, this)">Round 3</button>
+        <button class="pair-btn" onclick="switchLLCRound(3, this)">Round 4</button>
+      </div>
+
+      <div class="llc-round active" data-round="0">
+        <div class="llc-prompt-bar">
+          <div>
+            <span class="speaker-pill" style="background:#db2777;">Round 1 • Abby (Young GB Girl) • Whole Class Listen First!</span>
+            <div style="font-family:'Fredoka',sans-serif; font-size:1.22rem; color:#1e1b4b;">
+              1️⃣ Tap 🔊 for the whole class ➡ 2️⃣ Think! ➡ 3️⃣ Call a Number!
+            </div>
+          </div>
+          <button class="btn-reveal" onclick="speakLine('How are you?', 'abby')">🔊 Listen (Abby)</button>
+        </div>
+        <div class="llc-choices">
+          <div class="llc-option" onclick="checkLLC(this, true)">
+            <span class="opt-letter">A</span>
+            <div class="crop-frame" data-photo="photoA" data-crop="0.19,0.37,0.44,0.79">
+              <img class="cropped-img" alt="Option A" />
+              <div class="crop-placeholder">👋 Abby waving</div>
+            </div>
+            <div style="font-family:'Fredoka',sans-serif; font-size:1.08rem;">"How <span class="g-be">are</span> you?"</div>
+          </div>
+          <div class="llc-option" onclick="checkLLC(this, false)">
+            <span class="opt-letter">B</span>
+            <div class="crop-frame" data-photo="photoB" data-crop="0.24,0.45,0.54,0.92">
+              <img class="cropped-img" alt="Option B" />
+              <div class="crop-placeholder">💙 Witch giving apple</div>
+            </div>
+            <div style="font-family:'Fredoka',sans-serif; font-size:1.08rem;">"This <span class="g-be">is</span> for you."</div>
+          </div>
+          <div class="llc-option" onclick="checkLLC(this, false)">
+            <span class="opt-letter">C</span>
+            <div class="crop-frame" data-photo="photoB" data-crop="0.59,0.40,0.84,0.79">
+              <img class="cropped-img" alt="Option C" />
+              <div class="crop-placeholder">🧐 Smart looking</div>
+            </div>
+            <div style="font-family:'Fredoka',sans-serif; font-size:1.08rem;">"What <span class="g-be">is</span> it?"</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="llc-round" data-round="1">
+        <div class="llc-prompt-bar">
+          <div>
+            <span class="speaker-pill" style="background:#0284c7;">Round 2 • Smart (Young GB Boy) • Whole Class Listen First!</span>
+            <div style="font-family:'Fredoka',sans-serif; font-size:1.22rem; color:#1e1b4b;">
+              1️⃣ Tap 🔊 for the whole class ➡ 2️⃣ Think! ➡ 3️⃣ Call a Number!
+            </div>
+          </div>
+          <button class="btn-reveal" onclick="speakLine('What is it?', 'smart')">🔊 Listen (Smart)</button>
+        </div>
+        <div class="llc-choices">
+          <div class="llc-option" onclick="checkLLC(this, false)">
+            <span class="opt-letter">A</span>
+            <div class="crop-frame" data-photo="photoA" data-crop="0.37,0.26,0.63,0.81">
+              <img class="cropped-img" alt="Option A" />
+              <div class="crop-placeholder">😒 Witch: So-so</div>
+            </div>
+            <div style="font-family:'Fredoka',sans-serif; font-size:1.08rem;">"So-so."</div>
+          </div>
+          <div class="llc-option" onclick="checkLLC(this, true)">
+            <span class="opt-letter">B</span>
+            <div class="crop-frame" data-photo="photoB" data-crop="0.59,0.40,0.84,0.79">
+              <img class="cropped-img" alt="Option B" />
+              <div class="crop-placeholder">🧐 Smart squinting</div>
+            </div>
+            <div style="font-family:'Fredoka',sans-serif; font-size:1.08rem;">"What <span class="g-be">is</span> it?"</div>
+          </div>
+          <div class="llc-option" onclick="checkLLC(this, false)">
+            <span class="opt-letter">C</span>
+            <div class="crop-frame" data-photo="photoB" data-crop="0.13,0.55,0.37,0.92">
+              <img class="cropped-img" alt="Option C" />
+              <div class="crop-placeholder">💖 Abby bowing</div>
+            </div>
+            <div style="font-family:'Fredoka',sans-serif; font-size:1.08rem;">"Thank you."</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="llc-round" data-round="2">
+        <div class="llc-prompt-bar">
+          <div>
+            <span class="speaker-pill" style="background:#581c87;">Round 3 • Old Slow Witch 🧙‍♀️ • Whole Class Listen First!</span>
+            <div style="font-family:'Fredoka',sans-serif; font-size:1.22rem; color:#1e1b4b;">
+              1️⃣ Tap 🔊 for the whole class ➡ 2️⃣ Think! ➡ 3️⃣ Call a Number!
+            </div>
+          </div>
+          <button class="btn-reveal" onclick="speakLine('This is for you, Abby.', 'witch')">🔊 Listen (Old Witch)</button>
+        </div>
+        <div class="llc-choices">
+          <div class="llc-option" onclick="checkLLC(this, false)">
+            <span class="opt-letter">A</span>
+            <div class="crop-frame" data-photo="photoB" data-crop="0.24,0.05,0.51,0.44">
+              <img class="cropped-img" alt="Option A" />
+              <div class="crop-placeholder">❓ Witch asking name</div>
+            </div>
+            <div style="font-family:'Fredoka',sans-serif; font-size:1.08rem;">"What<span class="g-s">'s</span> your name?"</div>
+          </div>
+          <div class="llc-option" onclick="checkLLC(this, false)">
+            <span class="opt-letter">B</span>
+            <div class="crop-frame" data-photo="photoB" data-crop="0.71,0.23,0.98,0.76">
+              <img class="cropped-img" alt="Option B" />
+              <div class="crop-placeholder">🍏 Witch: It's an apple</div>
+            </div>
+            <div style="font-family:'Fredoka',sans-serif; font-size:1.08rem;">"It<span class="g-s">'s</span> <span class="g-art">an</span> apple."</div>
+          </div>
+          <div class="llc-option" onclick="checkLLC(this, true)">
+            <span class="opt-letter">C</span>
+            <div class="crop-frame" data-photo="photoB" data-crop="0.24,0.45,0.54,0.92">
+              <img class="cropped-img" alt="Option C" />
+              <div class="crop-placeholder">💙 Witch giving blue apple</div>
+            </div>
+            <div style="font-family:'Fredoka',sans-serif; font-size:1.08rem;">"This <span class="g-be">is</span> for you, Abby."</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="llc-round" data-round="3">
+        <div class="llc-prompt-bar">
+          <div>
+            <span class="speaker-pill" style="background:#581c87;">Round 4 • Old Slow Witch 🧙‍♀️ • Whole Class Listen First!</span>
+            <div style="font-family:'Fredoka',sans-serif; font-size:1.22rem; color:#1e1b4b;">
+              1️⃣ Tap 🔊 for the whole class ➡ 2️⃣ Think! ➡ 3️⃣ Call a Number!
+            </div>
+          </div>
+          <button class="btn-reveal" onclick="speakLine('It is an apple.', 'witch')">🔊 Listen (Old Witch)</button>
+        </div>
+        <div class="llc-choices">
+          <div class="llc-option" onclick="checkLLC(this, true)">
+            <span class="opt-letter">A</span>
+            <div class="crop-frame" data-photo="photoB" data-crop="0.71,0.23,0.98,0.76">
+              <img class="cropped-img" alt="Option A" />
+              <div class="crop-placeholder">🍏 Witch: It's an apple</div>
+            </div>
+            <div style="font-family:'Fredoka',sans-serif; font-size:1.08rem;">"It<span class="g-s">'s</span> <span class="g-art">an</span> apple."</div>
+          </div>
+          <div class="llc-option" onclick="checkLLC(this, false)">
+            <span class="opt-letter">B</span>
+            <div class="crop-frame" data-photo="photoB" data-crop="0.15,0.18,0.39,0.50">
+              <img class="cropped-img" alt="Option B" />
+              <div class="crop-placeholder">😊 Abby: My name is Abby</div>
+            </div>
+            <div style="font-family:'Fredoka',sans-serif; font-size:1.08rem;">"My name <span class="g-be">is</span> Abby."</div>
+          </div>
+          <div class="llc-option" onclick="checkLLC(this, false)">
+            <span class="opt-letter">C</span>
+            <div class="crop-frame" data-photo="photoA" data-crop="0.19,0.37,0.44,0.79">
+              <img class="cropped-img" alt="Option C" />
+              <div class="crop-placeholder">👋 Abby: How are you?</div>
+            </div>
+            <div style="font-family:'Fredoka',sans-serif; font-size:1.08rem;">"How <span class="g-be">are</span> you?"</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="llcFeedback" style="text-align:center; font-family:'Fredoka',sans-serif; font-size:1.15rem; margin-top:12px; min-height:28px; color:#31105e; text-shadow:var(--text-halo);"></div>
     </section>
 
     <!-- 5. GRAMMAR MAGIC -->
@@ -1216,7 +2425,9 @@
       </div>
     </section>
 
-    <p class="footer-note">💖 Remember to say <b>"Thank you!"</b> whenever someone gives you something today! 🌟</p>
+    <div class="footer-wrap">
+      <p class="footer-note">💖 Remember to say <b>"Thank you!"</b> whenever someone gives you something today! 🌟</p>
+    </div>
 
   </main>
 
@@ -1238,6 +2449,65 @@
   </div>
 
   <script>
+    /* =========================================
+       RAIN GENERATOR & BRIGHT/DARK SKY CONTROLLER
+       ========================================= */
+    function initRain() {
+      const stormFx = document.getElementById('stormFx');
+      if (!stormFx) return;
+      for (let i = 0; i < 48; i++) {
+        const drop = document.createElement('span');
+        drop.className = 'rain-drop';
+        drop.style.left = (Math.random() * 110) + '%';
+        drop.style.animationDuration = (0.65 + Math.random() * 0.55).toFixed(2) + 's';
+        drop.style.animationDelay = (Math.random() * 2).toFixed(2) + 's';
+        drop.style.height = (26 + Math.random() * 26) + 'px';
+        stormFx.appendChild(drop);
+      }
+    }
+
+    let skyMode = 'auto';
+    let skyTimer = null;
+
+    function applyDarkState(isDark) {
+      document.body.classList.toggle('dark-sky', isDark);
+    }
+
+    function startAutoSkyCycle() {
+      clearInterval(skyTimer);
+      skyTimer = setInterval(() => {
+        if (skyMode === 'auto') {
+          document.body.classList.toggle('dark-sky');
+        }
+      }, 14000);
+    }
+
+    function cycleSkyMode() {
+      const btn = document.getElementById('skyModeBtn');
+      if (skyMode === 'auto') {
+        skyMode = 'dark';
+        clearInterval(skyTimer);
+        applyDarkState(true);
+        btn.textContent = '⛈️ Sky: Dark Storm';
+        btn.classList.add('storm-active');
+      } else if (skyMode === 'dark') {
+        skyMode = 'bright';
+        clearInterval(skyTimer);
+        applyDarkState(false);
+        btn.textContent = '☀️ Sky: Bright';
+        btn.classList.remove('storm-active');
+      } else {
+        skyMode = 'auto';
+        applyDarkState(false);
+        startAutoSkyCycle();
+        btn.textContent = '🌦️ Sky: Auto';
+        btn.classList.remove('storm-active');
+      }
+    }
+
+    /* =========================================
+       BOOK PHOTO INDEXEDDB & CROPPER
+       ========================================= */
     const DB_NAME = 'TalesOfJoyUnit18DB';
     const STORE_NAME = 'bookPhotos';
     const PHOTO_KEYS = ['photoA', 'photoB', 'photoC', 'photoD', 'photoE', 'photoF', 'photoG'];
@@ -1292,6 +2562,7 @@
 
     function applyCropToFrame(frame, dataUrl) {
       const img = frame.querySelector('img.cropped-img');
+      if (!img || !frame.dataset.crop) return;
       const [x1, y1, x2, y2] = frame.dataset.crop.split(',').map(Number);
       const cropW = x2 - x1;
       const cropH = y2 - y1;
@@ -1349,25 +2620,319 @@
       document.getElementById('photoManager').classList.toggle('hidden');
     }
 
-    function toggleAnswer(btn) {
-      const box = btn.nextElementSibling;
-      const shown = box.classList.toggle('visible');
-      const isClosure = btn.textContent.includes('Photo');
-      btn.textContent = shown ? 'Hide Answer' : (isClosure ? 'Show Answer + Photo' : 'Show Answer');
+    function toggleCoachMode() {
+      const isStudent = document.body.classList.toggle('student-mode');
+      const btn = document.getElementById('toggleCoachBtn');
+      if (isStudent) {
+        btn.textContent = '🎓 Teacher Script: OFF';
+        btn.classList.remove('coach-active');
+      } else {
+        btn.textContent = '🎓 Teacher Script: ON';
+        btn.classList.add('coach-active');
+      }
     }
 
-    function speakLine(text) {
+    /* Pre-Q 3-Step Scaffolding */
+    function spotlightCard(btn) {
+      const card = btn.closest('.preq-card');
+      const frame = card.querySelector('.crop-frame');
+      frame.classList.add('picture-spotlight');
+      setTimeout(() => frame.classList.remove('picture-spotlight'), 2200);
+    }
+
+    function toggleChoice(btn) {
+      const card = btn.closest('.preq-card');
+      const box = card.querySelector('.choice-box');
+      const shown = box.classList.toggle('visible');
+      btn.textContent = shown ? '💡 Hide Choices' : '💡 Give Choices';
+    }
+
+    function toggleAnswer(btn) {
+      const card = btn.closest('.preq-card');
+      const box = card.querySelector('.answer-box');
+      const shown = box.classList.toggle('visible');
+      btn.textContent = shown ? 'Hide' : '✅ Confirm';
+    }
+
+    /* =========================================
+       CHARACTER VOICES:
+       - ABBY: Young GB Girl (en-GB)
+       - SMART: Young GB Boy (en-GB)
+       - WITCH: Old Slow Woman Witch
+       ========================================= */
+    let cachedVoices = [];
+    let witchVoiceStyle = 'oldwoman'; // 'oldwoman' (creaky old slow woman) | 'cackle' (screechy old woman)
+
+    function loadVoices() {
       if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = 'en-US';
-        utter.rate = 0.88;
-        utter.pitch = 1.08;
+        cachedVoices = window.speechSynthesis.getVoices();
+      }
+    }
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function toggleWitchVoiceStyle() {
+      const btn = document.getElementById('witchStyleBtn');
+      if (witchVoiceStyle === 'oldwoman') {
+        witchVoiceStyle = 'cackle';
+        btn.textContent = '🧙‍♀️ Witch Voice: Screechy Old Woman';
+      } else {
+        witchVoiceStyle = 'oldwoman';
+        btn.textContent = '🧙‍♀️ Witch Voice: Old Slow Woman';
+      }
+      speakLine('It is an apple.', 'witch');
+    }
+
+    function pickVoiceForCharacter(role) {
+      if (!cachedVoices.length) loadVoices();
+      const en = cachedVoices.filter(v => /^en/i.test(v.lang));
+      if (!en.length) return null;
+
+      const gb = en.filter(v => /en[-_]GB/i.test(v.lang));
+
+      if (role === 'abby') {
+        // Young GB Girl: British female / girl voices
+        const abbyPrefs = ['Maisie', 'Libby', 'Google UK English Female', 'Sonia', 'Kate', 'Serena', 'Stephanie', 'Martha', 'Hazel', 'Amy', 'Emma'];
+        for (const name of abbyPrefs) {
+          const found = gb.find(v => v.name.includes(name)) || en.find(v => v.name.includes(name));
+          if (found) return found;
+        }
+        const gbNonMale = gb.find(v => !/Male|Daniel|Ryan|Thomas|George|Oliver|Arthur|Alfie/i.test(v.name));
+        if (gbNonMale) return gbNonMale;
+        if (gb.length) return gb[0];
+        return en.find(v => /Female|Samantha|Zira|Jenny|Aria/i.test(v.name)) || en[0];
+      }
+
+      if (role === 'smart') {
+        // Young GB Boy: British male voices pitched up slightly
+        const smartPrefs = ['Alfie', 'Google UK English Male', 'Ryan', 'Thomas', 'Oliver', 'Daniel', 'George', 'Arthur'];
+        for (const name of smartPrefs) {
+          const found = gb.find(v => v.name.includes(name)) || en.find(v => v.name.includes(name));
+          if (found) return found;
+        }
+        const gbMale = gb.find(v => /Male|Daniel|Ryan|Thomas|George|Oliver|Arthur/i.test(v.name));
+        if (gbMale) return gbMale;
+        if (gb.length) return gb[gb.length - 1];
+        return en.find(v => /Male|David|Guy|Mark|Alex/i.test(v.name)) || en[0];
+      }
+
+      if (role === 'witch') {
+        // Old Slow Woman Witch: Mature female voices (never male or child voices)
+        const witchPrefs = ['Hazel', 'Sonia', 'Google UK English Female', 'Victoria', 'Kate', 'Fiona', 'Zira', 'Susan', 'Catherine', 'Samantha', 'Google US English'];
+        for (const name of witchPrefs) {
+          const found = en.find(v => v.name.includes(name) && !/Maisie|Male/i.test(v.name));
+          if (found) return found;
+        }
+        const femaleFallback = en.find(v => /Female|Woman|Hazel|Sonia|Libby|Zira|Kate|Samantha|Victoria|Karen/i.test(v.name) && !/Maisie/i.test(v.name));
+        return femaleFallback || en[0];
+      }
+
+      return en[0];
+    }
+
+    // Subtle 180ms witchy shimmer before Old Witch speaks (never overlaps her words)
+    function playWitchCueChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(340, now);
+        osc.frequency.exponentialRampToValueAtTime(210, now + 0.16);
+        gain.gain.setValueAtTime(0.055, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.18);
+        setTimeout(() => ctx.close().catch(() => {}), 250);
+      } catch (_) {}
+    }
+
+    function buildUtterance(text, role) {
+      const utter = new SpeechSynthesisUtterance(text);
+      const chosenVoice = pickVoiceForCharacter(role);
+      if (chosenVoice) utter.voice = chosenVoice;
+
+      if (role === 'abby') {
+        // Young GB Girl
+        utter.lang = 'en-GB';
+        const isNativeChild = chosenVoice && /Maisie/i.test(chosenVoice.name);
+        utter.pitch = isNativeChild ? 1.08 : 1.48;
+        utter.rate  = 0.96;
+      } else if (role === 'smart') {
+        // Young GB Boy
+        utter.lang = 'en-GB';
+        const isNativeBoy = chosenVoice && /Alfie/i.test(chosenVoice.name);
+        utter.pitch = isNativeBoy ? 1.06 : 1.32;
+        utter.rate  = 0.92;
+      } else if (role === 'witch') {
+        // Old Slow Woman Witch
+        utter.lang = chosenVoice ? chosenVoice.lang : 'en-GB';
+        if (witchVoiceStyle === 'oldwoman') {
+          utter.pitch = 0.65; // Clearly an older woman (creaky/low), not a deep man
+          utter.rate  = 0.62; // Slow & crooked
+        } else {
+          utter.pitch = 1.56; // Screechy crooked old woman hag
+          utter.rate  = 0.70; // Slow & cackly
+        }
+      }
+      return utter;
+    }
+
+    function speakLine(text, role = 'abby') {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      if (role === 'witch') playWitchCueChime();
+      const utter = buildUtterance(text, role);
+      setTimeout(() => {
         window.speechSynthesis.speak(utter);
+      }, role === 'witch' ? 120 : 0);
+    }
+
+    function speakPair(text1, role1, text2, role2) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      if (role1 === 'witch') playWitchCueChime();
+      const u1 = buildUtterance(text1, role1);
+      const u2 = buildUtterance(text2, role2);
+      u1.onend = () => {
+        if (role2 === 'witch') playWitchCueChime();
+        setTimeout(() => window.speechSynthesis.speak(u2), role2 === 'witch' ? 180 : 120);
+      };
+      setTimeout(() => window.speechSynthesis.speak(u1), role1 === 'witch' ? 120 : 0);
+    }
+
+    let pointerTimer = null;
+    function pointAndRead(btn, text, role = 'abby') {
+      clearInterval(pointerTimer);
+      document.querySelectorAll('.word-token.word-active').forEach(w => w.classList.remove('word-active'));
+
+      const card = btn.closest('.bubble-card');
+      const tokens = card.querySelectorAll('.word-token');
+      speakLine(text, role);
+
+      const stepMs = role === 'witch' ? 680 : 440;
+      let idx = 0;
+      if (tokens.length > 0) {
+        setTimeout(() => {
+          tokens[0].classList.add('word-active');
+          pointerTimer = setInterval(() => {
+            tokens[idx].classList.remove('word-active');
+            idx++;
+            if (idx < tokens.length) {
+              tokens[idx].classList.add('word-active');
+            } else {
+              clearInterval(pointerTimer);
+            }
+          }, stepMs);
+        }, role === 'witch' ? 130 : 0);
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.classList.contains('word-token')) {
+        document.querySelectorAll('.word-token.word-active').forEach(w => w.classList.remove('word-active'));
+        e.target.classList.add('word-active');
+        setTimeout(() => e.target.classList.remove('word-active'), 900);
+      }
+    });
+
+    /* Practice: Reading Relay & Guided Act Out */
+    function swapRelayRoles() {
+      const notice = document.getElementById('relayNotice');
+      notice.style.display = notice.style.display === 'none' ? 'block' : 'none';
+    }
+
+    const ACT_SCENES = [
+      {
+        emoji: '👋 ➡ 🤚😒',
+        hint: 'Action to Model: Wave hello warmly ➡ Wobble hand side-to-side!',
+        lines: '"How <span class="g-be">are</span> you?" &nbsp;/&nbsp; "So-so."'
+      },
+      {
+        emoji: '❓👉 ➡ 😊🤲',
+        hint: 'Action to Model: Point kindly & tilt head ➡ Hands on chest proudly!',
+        lines: '"What<span class="g-s">\'s</span> your name?" &nbsp;/&nbsp; "My name <span class="g-be">is</span> Abby."'
+      },
+      {
+        emoji: '🎁💙 ➡ 🙇‍♀️💖',
+        hint: 'Action to Model: Offer blue apple with two hands ➡ Bow & clasp hands!',
+        lines: '"This <span class="g-be">is</span> for you, Abby." &nbsp;/&nbsp; "Thank you."'
+      },
+      {
+        emoji: '🧐🔍 ➡ 🍏😉',
+        hint: 'Action to Model: Squint & poke suspiciously ➡ Hold round apple & wink!',
+        lines: '"What <span class="g-be">is</span> it?" &nbsp;/&nbsp; "It<span class="g-s">\'s</span> <span class="g-art">an</span> apple."'
+      }
+    ];
+
+    function selectActScene(idx, btn) {
+      document.querySelectorAll('.guided-act-panel .pair-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const s = ACT_SCENES[idx];
+      document.getElementById('actEmoji').textContent = s.emoji;
+      document.getElementById('actActionHint').textContent = s.hint;
+      const target = document.getElementById('actTargetLines');
+      target.innerHTML = s.lines;
+      target.classList.remove('visible');
+      document.getElementById('actRevealBtn').textContent = 'Show Matching Lines';
+    }
+
+    function toggleActLine() {
+      const box = document.getElementById('actTargetLines');
+      const shown = box.classList.toggle('visible');
+      document.getElementById('actRevealBtn').textContent = shown ? 'Hide Lines' : 'Show Matching Lines';
+    }
+
+    /* Closure: Listen, Look and Choose */
+    const scores = { A: 0, B: 0 };
+    function changeScore(team, delta) {
+      scores[team] = Math.max(0, scores[team] + delta);
+      document.getElementById('score' + team).textContent = scores[team];
+    }
+
+    let lastNum = 0;
+    function callStudentNumber() {
+      let num;
+      do {
+        num = Math.floor(Math.random() * 4) + 1;
+      } while (num === lastNum);
+      lastNum = num;
+      document.getElementById('calledNumPill').textContent = 'Number: #' + num + '!';
+    }
+
+    function switchLLCRound(idx, btn) {
+      document.querySelectorAll('.llc-round-tabs .pair-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.llc-round').forEach(r => r.classList.remove('active'));
+      const activeRound = document.querySelector(`.llc-round[data-round="${idx}"]`);
+      activeRound.classList.add('active');
+      activeRound.querySelectorAll('.llc-option').forEach(o => o.classList.remove('correct', 'wrong'));
+      document.getElementById('llcFeedback').textContent = '';
+    }
+
+    function checkLLC(optionEl, isCorrect) {
+      const round = optionEl.closest('.llc-round');
+      round.querySelectorAll('.llc-option').forEach(o => o.classList.remove('correct', 'wrong'));
+      const fb = document.getElementById('llcFeedback');
+      if (isCorrect) {
+        optionEl.classList.add('correct');
+        fb.textContent = '🎉 Great job! Add +1 point to the winning team!';
+      } else {
+        optionEl.classList.add('wrong');
+        fb.textContent = '🤔 Nice try! Look carefully at the picture and listen again!';
       }
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
+      initRain();
+      startAutoSkyCycle();
       try {
         await loadAllPhotosFromDB();
         PHOTO_KEYS.forEach(renderPhotoKey);
@@ -1385,15 +2950,8 @@
       const IDLE_AFTER = 3000;
       let idleTimer = null;
 
-      function isVisible() {
-        return actions.classList.contains('is-visible');
-      }
-
-      function hide() {
-        clearTimeout(idleTimer);
-        actions.classList.remove('is-visible', 'is-idle');
-      }
-
+      function isVisible() { return actions.classList.contains('is-visible'); }
+      function hide() { clearTimeout(idleTimer); actions.classList.remove('is-visible', 'is-idle'); }
       function wake() {
         if (!isVisible()) return;
         clearTimeout(idleTimer);
@@ -1402,7 +2960,6 @@
           if (isVisible()) actions.classList.add('is-idle');
         }, IDLE_AFTER);
       }
-
       function onScroll() {
         if (window.scrollY > SHOW_AFTER) {
           if (!isVisible()) actions.classList.add('is-visible');
@@ -1414,17 +2971,14 @@
 
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll, { passive: true });
-
       ['pointerdown', 'touchstart', 'mouseenter', 'mousemove', 'focusin'].forEach(function (type) {
         actions.addEventListener(type, wake, { passive: true });
       });
       actions.addEventListener('mouseleave', wake);
-
       scrollTopBtn.addEventListener('click', function () {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         wake();
       });
-
       onScroll();
     })();
   </script>
