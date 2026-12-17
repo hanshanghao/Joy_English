@@ -488,6 +488,7 @@
     .svg-art-wrap  { display: flex; align-items: center; justify-content: center; width: 100%; }
 
     body.use-book-art .book-art-wrap.ready { display: flex; align-items: center; justify-content: center; }
+    body.use-book-art .book-art-wrap.party-book-overlay.ready { display: block; }
     body.use-book-art .svg-art-wrap.has-book-fallback { display: none; }
 
     /* Teacher Lesson Plan Cue */
@@ -509,6 +510,7 @@
       display: flex;
       align-items: center;
       gap: 7px;
+      flex-wrap: wrap;
     }
 
     .cue-grid {
@@ -907,6 +909,7 @@
     .party-book-overlay .crop-frame {
       width: 100%;
       height: auto;
+      display: block;
       border: none;
       border-radius: 0;
       box-shadow: none;
@@ -917,6 +920,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
+      touch-action: none;
     }
 
     .party-hotspot { cursor: pointer; transition: filter 0.2s ease; }
@@ -927,14 +931,27 @@
       stroke: #22c55e;
       stroke-width: 8;
       stroke-linecap: round;
-      stroke-dasharray: 460;
-      stroke-dashoffset: 460;
+      stroke-dasharray: 560;
+      stroke-dashoffset: 560;
       opacity: 0;
       pointer-events: none;
       filter: drop-shadow(0 0 6px #ffffff);
     }
 
     .circle-ring.circled { opacity: 1; animation: drawCircle 0.55s ease forwards; }
+
+    /* Align-Circles Drag Mode */
+    .align-label { display: none; pointer-events: none; font-family: 'Fredoka', sans-serif; font-weight: 700; }
+    .party-overlay-svg.aligning .party-hotspot { cursor: grab; }
+    .party-overlay-svg.aligning .party-hotspot:active { cursor: grabbing; }
+    .party-overlay-svg.aligning .circle-ring {
+      opacity: 0.95 !important;
+      stroke-dashoffset: 0 !important;
+      stroke: #f59e0b;
+      stroke-dasharray: 12 8;
+      animation: none !important;
+    }
+    .party-overlay-svg.aligning .align-label { display: block; }
 
     @keyframes drawCircle { to { stroke-dashoffset: 0; } }
 
@@ -1536,7 +1553,6 @@
       </div>
 
       <div class="grid-3">
-        <!-- Warmup Card 1: Glowing Pumpkin SVG -->
         <article class="glass-card" style="text-align:center;">
           <div class="warmup-art-slot">
             <svg width="96" height="86" viewBox="0 0 100 90">
@@ -1555,7 +1571,6 @@
           <div class="reveal-box"><span class="g-art">A</span> pumpkin lantern!</div>
         </article>
 
-        <!-- Warmup Card 2: Costumes Trio SVG -->
         <article class="glass-card" style="text-align:center;">
           <div class="warmup-art-slot">
             <svg width="142" height="86" viewBox="0 0 150 90">
@@ -1578,7 +1593,6 @@
           <div class="reveal-box">Fun costumes! (witch, ghost, bat!)</div>
         </article>
 
-        <!-- Warmup Card 3: Trick-or-Treat Door / Auto-Cropped Book Arrival -->
         <article class="glass-card" style="text-align:center;">
           <div class="warmup-art-slot">
             <div class="book-art-wrap" data-artgroup="warmup-door">
@@ -1817,10 +1831,18 @@
       </div>
 
       <div class="teacher-cue">
-        <div class="cue-title">Teacher Script — Interactive Part B</div>
+        <div class="cue-title">
+          Teacher Script — Interactive Part B
+          <button class="btn-action" id="alignPartBBtn" onclick="togglePartBAlignMode()" style="font-size:0.82rem; padding:5px 12px;">
+            Adjust Circle Positions
+          </button>
+          <button class="btn-action btn-green" id="resetAlignBtn" onclick="resetPartBPositions()" style="display:none; font-size:0.82rem; padding:5px 12px;">
+            Reset Positions
+          </button>
+        </div>
         <div class="cue-grid">
-          <div><b>How to Play:</b> Click <b>1. Listen</b> -> Everyone listens! Invite 1 student up to the screen to <b>touch &amp; circle</b> the matching Halloween item (works on both the original Book Image &amp; SVG scene!).</div>
-          <div><b>Say:</b> <i>"Look at the Halloween party! Listen carefully! Number 1... Where is the bat? Come touch it!"</i></div>
+          <div><b>How to Play:</b> Click <b>1. Listen</b> -> Everyone listens! Invite 1 student up to the screen to <b>touch &amp; circle</b> the matching Halloween item!</div>
+          <div><b>Alignment Helper:</b> If needed, click <b>Adjust Circle Positions</b> and drag the 4 circles directly onto the book objects (auto-saves &amp; exports!).</div>
         </div>
       </div>
 
@@ -1847,27 +1869,31 @@
       </div>
 
       <div class="party-stage-wrap">
-        <!-- BOOK PHOTO VERSION (Auto-cropped from uploaded book image + clickable hotspots) -->
+        <!-- BOOK PHOTO VERSION (Exact Crop + Draggable Circle Alignment) -->
         <div class="book-art-wrap party-book-overlay" data-artgroup="partb-scene">
-          <div class="crop-frame" data-slot="left" data-spread-crop="0.102,0.562,0.500,0.938" data-single-crop="0.19,0.562,1.0,0.938">
+          <div class="crop-frame" data-slot="left" data-spread-crop="0.101,0.545,0.502,0.945" data-single-crop="0.196,0.545,0.975,0.945">
             <img class="cropped-img" alt="Book Halloween Party Scene" />
           </div>
-          <svg class="party-overlay-svg" viewBox="0 0 800 500" preserveAspectRatio="none">
-            <g class="party-hotspot" onclick="checkPartBClick('candy')">
-              <ellipse cx="228" cy="206" rx="64" ry="52" fill="transparent"/>
-              <ellipse class="circle-ring circle-candy" cx="228" cy="206" rx="54" ry="44"/>
+          <svg class="party-overlay-svg" id="partBOverlaySvg" viewBox="0 0 800 500" preserveAspectRatio="none">
+            <g class="party-hotspot" data-item="candy">
+              <ellipse class="hit-area" cx="188" cy="188" rx="64" ry="52" fill="transparent"/>
+              <ellipse class="circle-ring circle-candy" cx="188" cy="188" rx="56" ry="44"/>
+              <text class="align-label" x="188" y="192" text-anchor="middle" fill="#b91c1c" font-size="18" stroke="#fff" stroke-width="4" paint-order="stroke">candy</text>
             </g>
-            <g class="party-hotspot" onclick="checkPartBClick('ghost')">
-              <ellipse cx="362" cy="256" rx="86" ry="120" fill="transparent"/>
-              <ellipse class="circle-ring circle-ghost" cx="362" cy="256" rx="76" ry="110"/>
+            <g class="party-hotspot" data-item="ghost">
+              <ellipse class="hit-area" cx="332" cy="230" rx="84" ry="118" fill="transparent"/>
+              <ellipse class="circle-ring circle-ghost" cx="332" cy="230" rx="74" ry="108"/>
+              <text class="align-label" x="332" y="234" text-anchor="middle" fill="#0369a1" font-size="18" stroke="#fff" stroke-width="4" paint-order="stroke">ghost</text>
             </g>
-            <g class="party-hotspot" onclick="checkPartBClick('witch')">
-              <ellipse cx="538" cy="192" rx="90" ry="125" fill="transparent"/>
-              <ellipse class="circle-ring circle-witch" cx="538" cy="192" rx="80" ry="115"/>
+            <g class="party-hotspot" data-item="witch">
+              <ellipse class="hit-area" cx="508" cy="175" rx="92" ry="126" fill="transparent"/>
+              <ellipse class="circle-ring circle-witch" cx="508" cy="175" rx="84" ry="118"/>
+              <text class="align-label" x="508" y="179" text-anchor="middle" fill="#7e22ce" font-size="18" stroke="#fff" stroke-width="4" paint-order="stroke">witch</text>
             </g>
-            <g class="party-hotspot" onclick="checkPartBClick('bat')">
-              <ellipse cx="688" cy="82" rx="88" ry="70" fill="transparent"/>
-              <ellipse class="circle-ring circle-bat" cx="688" cy="82" rx="78" ry="60"/>
+            <g class="party-hotspot" data-item="bat">
+              <ellipse class="hit-area" cx="688" cy="60" rx="84" ry="62" fill="transparent"/>
+              <ellipse class="circle-ring circle-bat" cx="688" cy="60" rx="76" ry="54"/>
+              <text class="align-label" x="688" y="64" text-anchor="middle" fill="#312e81" font-size="18" stroke="#fff" stroke-width="4" paint-order="stroke">bat</text>
             </g>
           </svg>
         </div>
@@ -2019,7 +2045,6 @@
       </div>
 
       <div class="story-grid">
-        <!-- 1. Trick or treat! -->
         <article class="glass-card story-card sc-1">
           <div>
             <div class="scene-art-box">
@@ -2061,7 +2086,6 @@
           </div>
         </article>
 
-        <!-- 2. This is for you. -->
         <article class="glass-card story-card sc-2">
           <div>
             <div class="scene-art-box">
@@ -2104,7 +2128,6 @@
           </div>
         </article>
 
-        <!-- 3. Thank you! -->
         <article class="glass-card story-card sc-3">
           <div>
             <div class="scene-art-box">
@@ -2147,7 +2170,6 @@
           </div>
         </article>
 
-        <!-- 4. Happy Halloween! -->
         <article class="glass-card story-card sc-4">
           <div>
             <div class="scene-art-box">
@@ -2345,14 +2367,22 @@
 
   <script>
     /* =====================================================
-       1. BOOK PHOTO LOCK, INDEXEDDB, AUTO-CROPPER & PERMANENT EXPORT
-       (NO DELETE / RESET — PRESERVES EXISTING UPLOADED IMAGE)
+       1. BOOK PHOTO LOCK, INDEXEDDB, AUTO-CROPPER & EXPORT
        ===================================================== */
     const DB_NAME = 'FunUnit1HalloweenDB';
     const STORE_NAME = 'bookImages';
     const PHOTO_KEYS = ['bookSpread', 'page42', 'page43'];
+    const POS_KEY = 'partBPositions';
     const photoCache = {};
     let activePhotoSlot = null;
+
+    const DEFAULT_PARTB_POS = {
+      candy: { cx: 188, cy: 188, rx: 56, ry: 44 },
+      ghost: { cx: 332, cy: 230, rx: 74, ry: 108 },
+      witch: { cx: 508, cy: 175, rx: 84, ry: 118 },
+      bat:   { cx: 688, cy: 60,  rx: 76, ry: 54 }
+    };
+    let partBPos = JSON.parse(JSON.stringify(DEFAULT_PARTB_POS));
 
     function openDB() {
       return new Promise((resolve, reject) => {
@@ -2363,26 +2393,30 @@
       });
     }
 
-    async function saveBookPhoto(key, dataUrl) {
+    async function saveDBValue(key, val) {
       const db = await openDB();
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).put(dataUrl, key);
+        tx.objectStore(STORE_NAME).put(val, key);
         tx.oncomplete = resolve;
         tx.onerror = () => reject(tx.error);
       });
     }
 
-    async function loadBookPhotos() {
+    async function loadBookPhotosAndPositions() {
       const db = await openDB();
       return new Promise((resolve) => {
         const tx = db.transaction(STORE_NAME, 'readonly');
         const store = tx.objectStore(STORE_NAME);
-        let pending = PHOTO_KEYS.length;
-        PHOTO_KEYS.forEach((key) => {
+        const allKeys = [...PHOTO_KEYS, POS_KEY];
+        let pending = allKeys.length;
+        allKeys.forEach((key) => {
           const req = store.get(key);
           req.onsuccess = () => {
-            if (req.result) photoCache[key] = req.result;
+            if (req.result) {
+              if (key === POS_KEY) partBPos = req.result;
+              else photoCache[key] = req.result;
+            }
             if (--pending === 0) resolve();
           };
           req.onerror = () => { if (--pending === 0) resolve(); };
@@ -2390,7 +2424,6 @@
       });
     }
 
-    /* Optional relative-file fallback if image sits next to this HTML */
     function tryLoadRelativeBookImage() {
       if (PHOTO_KEYS.some((k) => Boolean(photoCache[k]))) return;
       const candidates = ['culture-festivals.png', 'culture-festivals.jpg', 'fun-unit-1.png', 'fun-unit-1.jpg'];
@@ -2467,9 +2500,7 @@
       const badge = document.getElementById('lockStatusBadge');
       if (!badge) return;
       const loaded = PHOTO_KEYS.some((k) => Boolean(photoCache[k]));
-      if (loaded) {
-        badge.lastChild.textContent = ' Image Loaded & Locked (Cannot Be Deleted)';
-      }
+      if (loaded) badge.lastChild.textContent = ' Image Loaded & Locked (Cannot Be Deleted)';
     }
 
     function pickBookPhoto(slotKey) {
@@ -2488,7 +2519,7 @@
         document.body.classList.add('use-book-art');
         renderAllBookCrops();
         updateLockStatusUI();
-        try { await saveBookPhoto(activePhotoSlot, ev.target.result); } catch (_) {}
+        try { await saveDBValue(activePhotoSlot, ev.target.result); } catch (_) {}
       };
       reader.readAsDataURL(file);
     });
@@ -2504,7 +2535,7 @@
       btn.lastChild.textContent = usingBook ? ' Art: Book / SVG' : ' Art: Animated SVG';
     }
 
-    /* Export a Standalone Permanent HTML Copy with the Image Baked In & Zero Delete Controls */
+    /* Export Standalone Permanent HTML Copy with Image & Circle Positions Baked In */
     function exportLockedHTML() {
       const hasAny = PHOTO_KEYS.some((k) => Boolean(photoCache[k]));
       if (!hasAny) {
@@ -2520,6 +2551,9 @@
         const el = clone.querySelector('#' + id);
         if (el) el.remove();
       });
+
+      const overlaySvg = clone.querySelector('#partBOverlaySvg');
+      if (overlaySvg) overlaySvg.classList.remove('aligning');
 
       const stormFx = clone.querySelector('#stormFx');
       if (stormFx) stormFx.querySelectorAll('.rain-drop').forEach((n) => n.remove());
@@ -2542,13 +2576,13 @@
       if (oldScript) oldScript.remove();
 
       const payload = {};
-      PHOTO_KEYS.forEach((k) => {
-        if (photoCache[k]) payload[k] = photoCache[k];
-      });
+      PHOTO_KEYS.forEach((k) => { if (photoCache[k]) payload[k] = photoCache[k]; });
 
       const dataScript = document.createElement('script');
       dataScript.id = 'lockedPhotosScript';
-      dataScript.textContent = 'window.LOCKED_BOOK_PHOTOS = ' + JSON.stringify(payload) + ';';
+      dataScript.textContent =
+        'window.LOCKED_BOOK_PHOTOS = ' + JSON.stringify(payload) + ';' +
+        'window.LOCKED_PARTB_POS = ' + JSON.stringify(partBPos) + ';';
       clone.querySelector('head').appendChild(dataScript);
 
       const htmlOut = '<!DOCTYPE html>\n' + clone.outerHTML;
@@ -2564,7 +2598,90 @@
     }
 
     /* =====================================================
-       2. HALLOWEEN WEATHER CONTROLLER
+       2. PART B CIRCLE ALIGNMENT & DRAG TOOL
+       ===================================================== */
+    let partBAlignMode = false;
+    let dragItem = null;
+
+    function applyPartBPositions() {
+      const svg = document.getElementById('partBOverlaySvg');
+      if (!svg) return;
+      Object.keys(partBPos).forEach((item) => {
+        const g = svg.querySelector(`.party-hotspot[data-item="${item}"]`);
+        if (!g) return;
+        const p = partBPos[item];
+        const hit = g.querySelector('.hit-area');
+        const ring = g.querySelector('.circle-ring');
+        const lbl = g.querySelector('.align-label');
+        if (hit)  { hit.setAttribute('cx', p.cx);  hit.setAttribute('cy', p.cy);  hit.setAttribute('rx', p.rx + 10); hit.setAttribute('ry', p.ry + 10); }
+        if (ring) { ring.setAttribute('cx', p.cx); ring.setAttribute('cy', p.cy); ring.setAttribute('rx', p.rx);      ring.setAttribute('ry', p.ry); }
+        if (lbl)  { lbl.setAttribute('x', p.cx);   lbl.setAttribute('y', p.cy + 5); }
+      });
+    }
+
+    function togglePartBAlignMode() {
+      partBAlignMode = !partBAlignMode;
+      const svg = document.getElementById('partBOverlaySvg');
+      const btn = document.getElementById('alignPartBBtn');
+      const rst = document.getElementById('resetAlignBtn');
+      if (!svg) return;
+      svg.classList.toggle('aligning', partBAlignMode);
+      btn.textContent = partBAlignMode ? 'Done Adjusting (Save)' : 'Adjust Circle Positions';
+      btn.classList.toggle('btn-green', partBAlignMode);
+      rst.style.display = partBAlignMode ? 'inline-flex' : 'none';
+      document.getElementById('partbStatus').innerHTML = partBAlignMode
+        ? '<b>Drag Mode ON:</b> Drag any orange circle onto the matching object, then click <b>Done Adjusting</b>!'
+        : 'Tap <b>1. Listen</b> above, then touch the matching Halloween item in the picture!';
+    }
+
+    async function resetPartBPositions() {
+      partBPos = JSON.parse(JSON.stringify(DEFAULT_PARTB_POS));
+      applyPartBPositions();
+      try { await saveDBValue(POS_KEY, partBPos); } catch (_) {}
+    }
+
+    function setupPartBInteractions() {
+      const svg = document.getElementById('partBOverlaySvg');
+      if (!svg) return;
+
+      function toSvgPoint(evt) {
+        const pt = svg.createSVGPoint();
+        pt.x = evt.clientX;
+        pt.y = evt.clientY;
+        return pt.matrixTransform(svg.getScreenCTM().inverse());
+      }
+
+      svg.querySelectorAll('.party-hotspot').forEach((g) => {
+        const item = g.dataset.item;
+        g.addEventListener('pointerdown', (e) => {
+          if (!partBAlignMode) {
+            checkPartBClick(item);
+            return;
+          }
+          e.preventDefault();
+          dragItem = item;
+          svg.setPointerCapture(e.pointerId);
+        });
+      });
+
+      svg.addEventListener('pointermove', (e) => {
+        if (!partBAlignMode || !dragItem) return;
+        const p = toSvgPoint(e);
+        partBPos[dragItem].cx = Math.round(Math.max(40, Math.min(760, p.x)));
+        partBPos[dragItem].cy = Math.round(Math.max(35, Math.min(465, p.y)));
+        applyPartBPositions();
+      });
+
+      svg.addEventListener('pointerup', async () => {
+        if (dragItem) {
+          dragItem = null;
+          try { await saveDBValue(POS_KEY, partBPos); } catch (_) {}
+        }
+      });
+    }
+
+    /* =====================================================
+       3. HALLOWEEN WEATHER CONTROLLER
        ===================================================== */
     function initRain() {
       const stormFx = document.getElementById('stormFx');
@@ -2627,7 +2744,7 @@
     }
 
     /* =====================================================
-       3. NATURAL HUMAN ENGLISH VOICES (YOUNG FEMALE & YOUNG MALE)
+       4. NATURAL HUMAN ENGLISH VOICES (YOUNG FEMALE & YOUNG MALE)
        ===================================================== */
     let allVoices = [];
     let selectedFemaleVoice = null;
@@ -2758,7 +2875,7 @@
     }
 
     /* =====================================================
-       4. UI & LESSON ACTIVITIES
+       5. UI & LESSON ACTIVITIES
        ===================================================== */
     function toggleCoachMode() {
       const isStudent = document.body.classList.toggle('student-mode');
@@ -2809,7 +2926,6 @@
       document.querySelectorAll('.vocab-card').forEach(c => c.classList.remove('is-hidden'));
     }
 
-    /* Part B: Listen and Circle */
     const PARTB_PROMPTS = [
       { target: 'bat',   audio: 'Number 1. Look! It is a bat! Circle the bat.',     gender: 'female' },
       { target: 'witch', audio: 'Number 2. Look! It is a witch! Circle the witch.', gender: 'male'   },
@@ -2851,7 +2967,6 @@
       selectPartBPrompt(0);
     }
 
-    /* Part C: Word Pointer */
     let wordTimer = null;
     function pointDialogue(btn, text, gender) {
       clearInterval(wordTimer);
@@ -2872,7 +2987,6 @@
       }
     }
 
-    /* Closure: Mystery Doors */
     const candyScores = { A: 0, B: 0 };
     function addCandy(team, delta) {
       candyScores[team] = Math.max(0, candyScores[team] + delta);
@@ -2972,13 +3086,16 @@
       initRain();
       startSkyCycle();
       populateVoiceDropdowns();
+      setupPartBInteractions();
       try {
         if (window.LOCKED_BOOK_PHOTOS) {
           Object.assign(photoCache, window.LOCKED_BOOK_PHOTOS);
+          if (window.LOCKED_PARTB_POS) partBPos = window.LOCKED_PARTB_POS;
         } else {
-          await loadBookPhotos();
+          await loadBookPhotosAndPositions();
           tryLoadRelativeBookImage();
         }
+        applyPartBPositions();
         renderAllBookCrops();
         updateLockStatusUI();
       } catch (_) {}
