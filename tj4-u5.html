@@ -368,7 +368,6 @@
       border-color: #c7d2fe;
     }
 
-    /* Inline Crisp UI Icon Helper */
     .ui-ico {
       width: 18px;
       height: 18px;
@@ -378,13 +377,13 @@
     }
 
     /* =====================================================
-       BOOK PHOTO UPLOAD & AUTO-CROP MANAGER
+       BOOK PHOTO LOCK & PERMANENT EXPORT MANAGER (NO DELETE)
        ===================================================== */
     .photo-manager {
       background: var(--glass-section);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
-      border: 2.5px dashed rgba(126, 34, 206, 0.58);
+      border: 2.5px solid rgba(22, 163, 74, 0.58);
       border-radius: 24px;
       padding: 18px 20px;
       margin-bottom: 18px;
@@ -423,7 +422,7 @@
     }
 
     .pm-slot:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.88); }
-    .pm-slot.loaded { border-color: #16a34a; background: rgba(220, 252, 231, 0.82); }
+    .pm-slot.loaded { border-color: #16a34a; background: rgba(220, 252, 231, 0.84); }
 
     .pm-thumb {
       width: 68px;
@@ -449,6 +448,20 @@
       text-shadow: none;
     }
 
+    .lock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dcfce7;
+      color: #166534;
+      border: 2px solid #16a34a;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.86rem;
+      text-shadow: none;
+    }
+
     /* Auto-Crop Book Photo Frame (1:1 Pixel-Exact Aspect Ratio) */
     .crop-frame {
       position: relative;
@@ -458,7 +471,6 @@
       border: 2.5px solid #ffffff;
       background: #ffffff;
       box-shadow: 0 6px 16px rgba(25, 10, 55, 0.14);
-      cursor: pointer;
     }
 
     .crop-frame img.cropped-img {
@@ -897,7 +909,6 @@
       height: auto;
       border: none;
       border-radius: 0;
-      cursor: default;
       box-shadow: none;
     }
 
@@ -938,7 +949,7 @@
     }
 
     /* =====================================================
-       4. PART C: LISTEN, LOOK, AND SAY (1:1 ASPECT, UNIFORM HEIGHT)
+       4. PART C: LISTEN, LOOK, AND SAY
        ===================================================== */
     .story-grid {
       display: grid;
@@ -1373,28 +1384,32 @@
           <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
           Teacher Plan: ON
         </button>
-        <button class="nav-pill" onclick="togglePhotoBar()">
-          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>
-          Book Photo Upload
+        <button class="nav-pill" id="uploadNavBtn" onclick="togglePhotoBar()">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Book Image Lock
         </button>
       </nav>
     </header>
 
-    <!-- BOOK PHOTO UPLOAD & AUTO-CROP MANAGER -->
+    <!-- PERMANENT BOOK PHOTO MANAGER (NO DELETE BUTTONS) -->
     <section class="photo-manager" id="photoManager">
       <div class="pm-head">
         <div>
           <strong style="font-family:'Fredoka',sans-serif; font-size:1.15rem; color:#3b0764;">
-            Upload Original Book Image (Auto-Crops Every Activity &amp; Saves in Browser)
+            Book Image Auto-Crop &amp; Permanent Lock (Cannot Be Deleted)
           </strong>
           <div style="font-size:0.9rem; font-weight:800; color:#2e1659;">
-            Upload your <b>double-page screenshot (pp. 42–43)</b> below to auto-crop Part A, Part B &amp; Part C—or keep using the animated SVGs!
+            Your saved Culture &amp; Festivals image auto-crops across Parts A, B &amp; C. Click <b>Download Fixed HTML Copy</b> to bake it permanently into a standalone file!
           </div>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="nav-pill" onclick="clearSavedBookPhotos()" style="font-size:0.84rem;">
-            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
-            Reset Photo
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <span class="lock-pill" id="lockStatusBadge">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Protected (No Delete)
+          </span>
+          <button class="btn-action btn-green" id="exportLockedBtn" onclick="exportLockedHTML()" style="font-size:0.86rem;">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Fixed HTML Copy
           </button>
           <button class="nav-pill" onclick="togglePhotoBar()" style="font-size:0.84rem;">
             <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -1413,7 +1428,7 @@
           </div>
           <div class="pm-label">
             <b>Full Book Spread (pp. 42–43)</b><br>
-            1-Click Auto-Crops All Parts A, B &amp; C!
+            Auto-Crops All Parts A, B &amp; C (Locked)
           </div>
         </div>
         <div class="pm-slot" id="slot-page42" onclick="pickBookPhoto('page42')">
@@ -1544,16 +1559,13 @@
         <article class="glass-card" style="text-align:center;">
           <div class="warmup-art-slot">
             <svg width="142" height="86" viewBox="0 0 150 90">
-              <!-- Witch Hat -->
               <ellipse cx="36" cy="56" rx="24" ry="6" fill="#31105e"/>
               <polygon points="22,55 36,16 50,55" fill="#6d28d9"/>
               <rect x="24" y="49" width="24" height="5" fill="#fb923c"/>
-              <!-- Little Ghost -->
               <path d="M62 72 Q62 24 80 24 Q98 24 98 72 Q91 79 86 72 Q80 79 74 72 Q68 79 62 72 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.5"/>
               <circle cx="75" cy="43" r="2.8" fill="#0f172a"/>
               <circle cx="85" cy="43" r="2.8" fill="#0f172a"/>
               <ellipse cx="80" cy="52" rx="4" ry="5" fill="#fb7185"/>
-              <!-- Little Bat -->
               <path d="M126 42 Q112 24 102 36 Q112 44 118 42 Q122 50 126 46 Q130 50 134 42 Q140 44 148 36 Q138 24 126 42 Z" fill="#312e81" stroke="#818cf8" stroke-width="1.5"/>
               <circle cx="123" cy="41" r="2" fill="#fde047"/>
               <circle cx="129" cy="41" r="2" fill="#fde047"/>
@@ -1566,22 +1578,20 @@
           <div class="reveal-box">Fun costumes! (witch, ghost, bat!)</div>
         </article>
 
-        <!-- Warmup Card 3: Trick-or-Treat Door / Book Arrival Crop -->
+        <!-- Warmup Card 3: Trick-or-Treat Door / Auto-Cropped Book Arrival -->
         <article class="glass-card" style="text-align:center;">
           <div class="warmup-art-slot">
             <div class="book-art-wrap" data-artgroup="warmup-door">
-              <div class="crop-frame" data-slot="right" data-spread-crop="0.566,0.198,0.745,0.525" data-single-crop="0.12,0.19,0.49,0.53" onclick="pickBookPhoto('bookSpread')">
+              <div class="crop-frame" data-slot="right" data-spread-crop="0.566,0.198,0.745,0.525" data-single-crop="0.12,0.19,0.49,0.53">
                 <img class="cropped-img" alt="Kids arriving in costumes" />
               </div>
             </div>
             <div class="svg-art-wrap has-book-fallback" data-artgroup="warmup-door">
               <svg width="115" height="86" viewBox="0 0 120 90">
-                <!-- Door -->
                 <rect x="18" y="8" width="48" height="74" rx="4" fill="#92400e" stroke="#fef3c7" stroke-width="2.5"/>
                 <rect x="24" y="16" width="16" height="22" rx="2" fill="#b45309"/>
                 <rect x="44" y="16" width="16" height="22" rx="2" fill="#b45309"/>
                 <circle cx="58" cy="48" r="4" fill="#fde047"/>
-                <!-- Candy Basket -->
                 <ellipse cx="90" cy="64" rx="20" ry="15" fill="#f97316" stroke="#c2410c" stroke-width="2.5"/>
                 <path d="M72 56 Q90 32 108 56" fill="none" stroke="#78350f" stroke-width="3.5"/>
                 <circle cx="83" cy="52" r="6" fill="#ef4444"/>
@@ -1881,7 +1891,6 @@
             <text x="387" y="135" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="34" font-weight="bold" fill="#ea580c">31</text>
 
             <path d="M0 30 Q200 72 400 26 Q600 72 800 30" fill="none" stroke="#ef4444" stroke-width="6" stroke-dasharray="18 10"/>
-            <!-- Crescent Moon & Symmetric Stars -->
             <path d="M294 46 A24 24 0 1 0 294 94 A18 18 0 1 1 294 46 Z" fill="#fde047"/>
             <polygon points="240,86 245,98 258,98 248,106 252,118 240,110 228,118 232,106 222,98 235,98" fill="#fde047"/>
             <polygon points="545,86 550,98 563,98 553,106 557,118 545,110 533,118 537,106 527,98 540,98" fill="#fde047"/>
@@ -1913,7 +1922,6 @@
               <path d="M27 44 Q35 50 43 44" stroke="#be123c" stroke-width="2.5" fill="none"/>
             </g>
 
-            <!-- Bat-Mask Kid (bottom right party detail) -->
             <g transform="translate(595, 260)">
               <path d="M12 65 L56 65 L64 114 L4 114 Z" fill="#312e81"/>
               <circle cx="34" cy="38" r="19" fill="#fed7aa"/>
@@ -2096,7 +2104,7 @@
           </div>
         </article>
 
-        <!-- 3. Thank you! (Crisp Vector Heart replaces raw emoji) -->
+        <!-- 3. Thank you! -->
         <article class="glass-card story-card sc-3">
           <div>
             <div class="scene-art-box">
@@ -2119,7 +2127,6 @@
                   <circle cx="134" cy="100" r="8" fill="#ef4444"/>
                   <circle cx="148" cy="98" r="8" fill="#fde047"/>
                   <circle cx="158" cy="104" r="7" fill="#22c55e"/>
-                  <!-- Crisp Vector Heart + Sparkle -->
                   <path class="svg-pulse" d="M180 68 C180 56 164 52 164 64 C164 74 180 84 180 84 C180 84 196 74 196 64 C196 52 180 56 180 68 Z" fill="#ec4899" stroke="#ffffff" stroke-width="2"/>
                   <polygon points="204,38 206,44 212,46 206,48 204,54 202,48 196,46 202,44" fill="#fde047"/>
                 </svg>
@@ -2222,7 +2229,6 @@
       </div>
 
       <div class="doors-grid">
-        <!-- Door 1: Pumpkin Door SVG -->
         <div class="door-card" onclick="openDoor(0, this)">
           <svg width="72" height="82" viewBox="0 0 76 86">
             <rect x="12" y="6" width="52" height="76" rx="6" fill="#92400e" stroke="#fde047" stroke-width="2.5"/>
@@ -2235,7 +2241,6 @@
           <div style="font-weight:800;">Tap to Knock!</div>
         </div>
 
-        <!-- Door 2: Ghost Door SVG -->
         <div class="door-card" onclick="openDoor(1, this)">
           <svg width="72" height="82" viewBox="0 0 76 86">
             <rect x="12" y="6" width="52" height="76" rx="6" fill="#4c1d95" stroke="#fde047" stroke-width="2.5"/>
@@ -2248,7 +2253,6 @@
           <div style="font-weight:800;">Tap to Knock!</div>
         </div>
 
-        <!-- Door 3: Witch Door SVG -->
         <div class="door-card" onclick="openDoor(2, this)">
           <svg width="72" height="82" viewBox="0 0 76 86">
             <rect x="12" y="6" width="52" height="76" rx="6" fill="#1e3a8a" stroke="#fde047" stroke-width="2.5"/>
@@ -2262,7 +2266,6 @@
           <div style="font-weight:800;">Tap to Knock!</div>
         </div>
 
-        <!-- Door 4: Candy Door SVG -->
         <div class="door-card" onclick="openDoor(3, this)">
           <svg width="72" height="82" viewBox="0 0 76 86">
             <rect x="12" y="6" width="52" height="76" rx="6" fill="#9d174d" stroke="#fde047" stroke-width="2.5"/>
@@ -2342,7 +2345,8 @@
 
   <script>
     /* =====================================================
-       1. BOOK PHOTO UPLOAD, INDEXEDDB & AUTO-CROPPER
+       1. BOOK PHOTO LOCK, INDEXEDDB, AUTO-CROPPER & PERMANENT EXPORT
+       (NO DELETE / RESET — PRESERVES EXISTING UPLOADED IMAGE)
        ===================================================== */
     const DB_NAME = 'FunUnit1HalloweenDB';
     const STORE_NAME = 'bookImages';
@@ -2386,14 +2390,25 @@
       });
     }
 
-    async function clearSavedBookPhotos() {
-      const db = await openDB();
-      const tx = db.transaction(STORE_NAME, 'readwrite');
-      tx.objectStore(STORE_NAME).clear();
-      tx.oncomplete = () => {
-        PHOTO_KEYS.forEach((k) => delete photoCache[k]);
-        location.reload();
-      };
+    /* Optional relative-file fallback if image sits next to this HTML */
+    function tryLoadRelativeBookImage() {
+      if (PHOTO_KEYS.some((k) => Boolean(photoCache[k]))) return;
+      const candidates = ['culture-festivals.png', 'culture-festivals.jpg', 'fun-unit-1.png', 'fun-unit-1.jpg'];
+      let idx = 0;
+      function tryNext() {
+        if (idx >= candidates.length) return;
+        const path = candidates[idx++];
+        const probe = new Image();
+        probe.onload = () => {
+          photoCache.bookSpread = path;
+          document.body.classList.add('use-book-art');
+          renderAllBookCrops();
+          updateLockStatusUI();
+        };
+        probe.onerror = tryNext;
+        probe.src = path;
+      }
+      tryNext();
     }
 
     function applyAutoCrop(frame, dataUrl, cropCoordsStr) {
@@ -2448,6 +2463,15 @@
       });
     }
 
+    function updateLockStatusUI() {
+      const badge = document.getElementById('lockStatusBadge');
+      if (!badge) return;
+      const loaded = PHOTO_KEYS.some((k) => Boolean(photoCache[k]));
+      if (loaded) {
+        badge.lastChild.textContent = ' Image Loaded & Locked (Cannot Be Deleted)';
+      }
+    }
+
     function pickBookPhoto(slotKey) {
       activePhotoSlot = slotKey;
       const input = document.getElementById('bookFileInput');
@@ -2463,13 +2487,15 @@
         photoCache[activePhotoSlot] = ev.target.result;
         document.body.classList.add('use-book-art');
         renderAllBookCrops();
+        updateLockStatusUI();
         try { await saveBookPhoto(activePhotoSlot, ev.target.result); } catch (_) {}
       };
       reader.readAsDataURL(file);
     });
 
     function togglePhotoBar() {
-      document.getElementById('photoManager').classList.toggle('hidden');
+      const pm = document.getElementById('photoManager');
+      if (pm) pm.classList.toggle('hidden');
     }
 
     function toggleArtMode() {
@@ -2478,12 +2504,71 @@
       btn.lastChild.textContent = usingBook ? ' Art: Book / SVG' : ' Art: Animated SVG';
     }
 
+    /* Export a Standalone Permanent HTML Copy with the Image Baked In & Zero Delete Controls */
+    function exportLockedHTML() {
+      const hasAny = PHOTO_KEYS.some((k) => Boolean(photoCache[k]));
+      if (!hasAny) {
+        alert('Please click "Full Book Spread (pp. 42-43)" to select your Culture & Festivals image first, then click Download Fixed HTML Copy!');
+        return;
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      const cloneBody = clone.querySelector('body');
+      if (cloneBody) cloneBody.className = 'use-book-art';
+
+      ['photoManager', 'uploadNavBtn', 'exportLockedBtn'].forEach((id) => {
+        const el = clone.querySelector('#' + id);
+        if (el) el.remove();
+      });
+
+      const stormFx = clone.querySelector('#stormFx');
+      if (stormFx) stormFx.querySelectorAll('.rain-drop').forEach((n) => n.remove());
+
+      const fSel = clone.querySelector('#femaleVoiceSelect');
+      const mSel = clone.querySelector('#maleVoiceSelect');
+      if (fSel) fSel.innerHTML = '';
+      if (mSel) mSel.innerHTML = '';
+
+      clone.querySelectorAll('.crop-frame').forEach((frame) => {
+        frame.classList.remove('has-img');
+        const img = frame.querySelector('img.cropped-img');
+        if (img) img.removeAttribute('src');
+      });
+      clone.querySelectorAll('.book-art-wrap').forEach((w) => w.classList.remove('ready'));
+      const fab = clone.querySelector('#floatingActions');
+      if (fab) fab.classList.remove('is-visible', 'is-idle');
+
+      const oldScript = clone.querySelector('#lockedPhotosScript');
+      if (oldScript) oldScript.remove();
+
+      const payload = {};
+      PHOTO_KEYS.forEach((k) => {
+        if (photoCache[k]) payload[k] = photoCache[k];
+      });
+
+      const dataScript = document.createElement('script');
+      dataScript.id = 'lockedPhotosScript';
+      dataScript.textContent = 'window.LOCKED_BOOK_PHOTOS = ' + JSON.stringify(payload) + ';';
+      clone.querySelector('head').appendChild(dataScript);
+
+      const htmlOut = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([htmlOut], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'tj4-u5-fixed.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
     /* =====================================================
        2. HALLOWEEN WEATHER CONTROLLER
        ===================================================== */
     function initRain() {
       const stormFx = document.getElementById('stormFx');
-      if (!stormFx) return;
+      if (!stormFx || stormFx.querySelector('.rain-drop')) return;
       for (let i = 0; i < 46; i++) {
         const drop = document.createElement('span');
         drop.className = 'rain-drop';
@@ -2553,7 +2638,8 @@
       const name = v.name || '';
       let score = 0;
 
-      if (lang === 'en-gb' || lang === 'en_gb' || lang === 'en-us' || lang === 'en_us') score += 200;
+      if (lang === 'en-gb' || lang === 'en_gb') score += 240;
+      else if (lang === 'en-us' || lang === 'en_us') score += 160;
       else if (lang.startsWith('en')) score += 40;
       else return -1;
 
@@ -2615,15 +2701,15 @@
 
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'en-US';
+      utter.lang = 'en-GB';
 
       if (gender === 'female') {
-        if (selectedFemaleVoice) utter.voice = selectedFemaleVoice;
+        if (selectedFemaleVoice) { utter.voice = selectedFemaleVoice; utter.lang = selectedFemaleVoice.lang; }
         const isChild = selectedFemaleVoice && /maisie/i.test(selectedFemaleVoice.name);
         utter.pitch = isChild ? 1.0 : 1.08;
         utter.rate  = 0.95;
       } else {
-        if (selectedMaleVoice) utter.voice = selectedMaleVoice;
+        if (selectedMaleVoice) { utter.voice = selectedMaleVoice; utter.lang = selectedMaleVoice.lang; }
         const isYoungNative = selectedMaleVoice && /alfie|ryan|thomas/i.test(selectedMaleVoice.name);
         utter.pitch = isYoungNative ? 1.04 : 1.08;
         utter.rate  = 0.95;
@@ -2723,7 +2809,7 @@
       document.querySelectorAll('.vocab-card').forEach(c => c.classList.remove('is-hidden'));
     }
 
-    /* Part B: Listen and Circle (Works on BOTH Book Photo & SVG Scene) */
+    /* Part B: Listen and Circle */
     const PARTB_PROMPTS = [
       { target: 'bat',   audio: 'Number 1. Look! It is a bat! Circle the bat.',     gender: 'female' },
       { target: 'witch', audio: 'Number 2. Look! It is a witch! Circle the witch.', gender: 'male'   },
@@ -2887,8 +2973,14 @@
       startSkyCycle();
       populateVoiceDropdowns();
       try {
-        await loadBookPhotos();
+        if (window.LOCKED_BOOK_PHOTOS) {
+          Object.assign(photoCache, window.LOCKED_BOOK_PHOTOS);
+        } else {
+          await loadBookPhotos();
+          tryLoadRelativeBookImage();
+        }
         renderAllBookCrops();
+        updateLockStatusUI();
       } catch (_) {}
     });
   </script>
