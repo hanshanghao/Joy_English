@@ -225,6 +225,34 @@
   `;
   document.body.appendChild(root);
 
+  // Keep clear of page scroll-to-top / floating-actions buttons
+  function avoidOverlap() {
+    var launch = document.getElementById('tt-launch');
+    var panel = document.getElementById('tt-panel');
+    if (!launch || !panel) return;
+    var floating = document.querySelector('.floating-actions');
+    var toTop = document.querySelector('.to-top, #toTop, #scrollTopBtn');
+    if (floating) {
+      launch.style.right = 'max(20px, env(safe-area-inset-right))';
+      launch.style.bottom = '160px';
+      panel.style.right = 'max(20px, env(safe-area-inset-right))';
+      panel.style.bottom = '232px';
+    } else if (toTop) {
+      launch.style.right = 'max(20px, env(safe-area-inset-right))';
+      launch.style.bottom = '92px';
+      panel.style.right = 'max(20px, env(safe-area-inset-right))';
+      panel.style.bottom = '164px';
+    } else {
+      launch.style.right = '';
+      launch.style.bottom = '';
+      panel.style.right = '';
+      panel.style.bottom = '';
+    }
+  }
+  avoidOverlap();
+  setTimeout(avoidOverlap, 0);
+  setTimeout(avoidOverlap, 800);
+
   /* ======================= ELEMENTS ======================= */
   var $ = function (s, c) { return (c || root).querySelector(s); };
   var launch = $("#tt-launch", root);
