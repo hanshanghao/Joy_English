@@ -8,18 +8,18 @@
   <style>
     :root {
       --glass-section: rgba(255, 255, 255, 0.24);
-      --glass-card: rgba(255, 255, 255, 0.38);
-      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-card: rgba(255, 255, 255, 0.42);
+      --glass-border: rgba(255, 255, 255, 0.80);
       --ink-main: #1a0b38;
       --ink-soft: #2e1659;
-      --text-halo: 0 1px 10px rgba(255, 255, 255, 0.96), 0 0 18px rgba(255, 255, 255, 0.85);
+      --text-halo: 0 1px 2px rgba(255, 255, 255, 0.96), 0 0 8px rgba(255, 255, 255, 0.82);
     }
 
     body.sky-storm,
     body.sky-moon {
-      --glass-section: rgba(255, 255, 255, 0.34);
-      --glass-card: rgba(255, 255, 255, 0.56);
-      --glass-border: rgba(255, 255, 255, 0.88);
+      --glass-section: rgba(255, 255, 255, 0.36);
+      --glass-card: rgba(255, 255, 255, 0.60);
+      --glass-border: rgba(255, 255, 255, 0.90);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -32,6 +32,8 @@
       overflow-x: hidden;
       background: #14082b;
       position: relative;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     body.student-mode .teacher-cue {
@@ -184,7 +186,7 @@
     }
 
     /* =====================================================
-       BACKGROUND ANIMATED FLYING OBJECTS (SVG SPRITES)
+       BACKGROUND ANIMATED FLYING OBJECTS (CRISP SVG SPRITES)
        ===================================================== */
     .flying-layer {
       position: fixed;
@@ -315,7 +317,7 @@
       background: linear-gradient(90deg, #b91c1c, #c2410c, #7e22ce, #0369a1, #be185d);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 5px rgba(255, 255, 255, 0.95));
+      filter: drop-shadow(0 2px 3px rgba(255, 255, 255, 0.95));
       margin-bottom: 8px;
     }
 
@@ -338,13 +340,16 @@
       font-family: 'Fredoka', sans-serif;
       text-decoration: none;
       color: #240b4c;
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.78);
       border: 2.5px solid #ffffff;
       padding: 8px 14px;
       border-radius: 999px;
       font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       box-shadow: 0 4px 10px rgba(25, 10, 55, 0.10);
       transition: transform 0.2s ease, background 0.2s ease;
     }
@@ -361,6 +366,15 @@
       background: linear-gradient(135deg, #1e1b4b, #4338ca);
       color: #fde047;
       border-color: #c7d2fe;
+    }
+
+    /* Inline Crisp UI Icon Helper */
+    .ui-ico {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
     }
 
     /* =====================================================
@@ -391,12 +405,12 @@
 
     .pm-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
     }
 
     .pm-slot {
-      background: rgba(255, 255, 255, 0.56);
+      background: rgba(255, 255, 255, 0.62);
       border: 2.5px solid #ffffff;
       border-radius: 18px;
       padding: 12px;
@@ -408,19 +422,18 @@
       gap: 12px;
     }
 
-    .pm-slot:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.84); }
-    .pm-slot.loaded { border-color: #16a34a; background: rgba(220, 252, 231, 0.78); }
+    .pm-slot:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.88); }
+    .pm-slot.loaded { border-color: #16a34a; background: rgba(220, 252, 231, 0.82); }
 
     .pm-thumb {
       width: 68px;
       height: 50px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.85);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      font-size: 1.5rem;
       flex-shrink: 0;
       border: 1.5px solid rgba(109, 40, 217, 0.25);
     }
@@ -436,15 +449,14 @@
       text-shadow: none;
     }
 
-    /* Auto-Crop Book Photo Frame */
+    /* Auto-Crop Book Photo Frame (1:1 Pixel-Exact Aspect Ratio) */
     .crop-frame {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 3;
       overflow: hidden;
-      border-radius: 16px;
+      border-radius: 14px;
       border: 2.5px solid #ffffff;
-      background: rgba(255, 255, 255, 0.45);
+      background: #ffffff;
       box-shadow: 0 6px 16px rgba(25, 10, 55, 0.14);
       cursor: pointer;
     }
@@ -454,20 +466,21 @@
       max-width: none;
       display: none;
       pointer-events: none;
+      image-rendering: -webkit-optimize-contrast;
     }
 
     .crop-frame.has-img img.cropped-img { display: block; }
 
     /* Dual-Mode Display (Book Photo vs Animated SVG Art) */
     .book-art-wrap { display: none; width: 100%; }
-    .svg-art-wrap  { display: block; width: 100%; }
+    .svg-art-wrap  { display: flex; align-items: center; justify-content: center; width: 100%; }
 
-    body.use-book-art .book-art-wrap.ready { display: block; }
+    body.use-book-art .book-art-wrap.ready { display: flex; align-items: center; justify-content: center; }
     body.use-book-art .svg-art-wrap.has-book-fallback { display: none; }
 
     /* Teacher Lesson Plan Cue */
     .teacher-cue {
-      background: rgba(255, 251, 235, 0.88);
+      background: rgba(255, 251, 235, 0.90);
       border: 2.5px solid #f59e0b;
       border-left: 8px solid #ea580c;
       border-radius: 20px;
@@ -481,6 +494,9 @@
       font-size: 1.06rem;
       color: #9a3412;
       margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
     }
 
     .cue-grid {
@@ -547,11 +563,14 @@
       font-weight: 700;
       color: #3b0764;
       text-shadow: var(--text-halo);
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .time-tag {
       font-family: 'Fredoka', sans-serif;
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.82);
       border: 2px solid #ffffff;
       color: #9a3412;
       padding: 5px 16px;
@@ -616,6 +635,20 @@
       gap: 16px;
     }
 
+    .warmup-art-slot {
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .warmup-art-slot .crop-frame {
+      height: 112px;
+      width: auto;
+      max-width: 100%;
+    }
+
     .btn-action {
       font-family: 'Fredoka', sans-serif;
       border: 2.5px solid #ffffff;
@@ -627,6 +660,9 @@
       cursor: pointer;
       font-size: 0.95rem;
       font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       box-shadow: 0 5px 14px rgba(219, 39, 119, 0.25);
       transition: transform 0.2s ease;
     }
@@ -641,7 +677,7 @@
     .reveal-box {
       display: none;
       margin-top: 12px;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.90);
       border: 2.5px dashed #7c3aed;
       border-radius: 14px;
       padding: 10px 14px;
@@ -660,7 +696,7 @@
     }
 
     /* =====================================================
-       2. PART A: VOCABULARY CARDS
+       2. PART A: VOCABULARY CARDS (FIXED HEIGHT, CRISP PIXELS)
        ===================================================== */
     .vocab-grid {
       display: grid;
@@ -702,20 +738,27 @@
 
     .vocab-art {
       width: 100%;
-      min-height: 155px;
+      height: 162px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(255, 255, 255, 0.48);
+      background: rgba(255, 255, 255, 0.56);
       border-radius: 18px;
-      border: 2px solid rgba(255, 255, 255, 0.85);
+      border: 2px solid rgba(255, 255, 255, 0.90);
       margin-bottom: 12px;
+      padding: 8px;
       cursor: pointer;
       overflow: hidden;
       transition: transform 0.2s ease;
     }
 
     .vocab-art:hover { transform: scale(1.03); }
+
+    .vocab-art .crop-frame {
+      height: 142px;
+      width: auto;
+      max-width: 100%;
+    }
 
     .vocab-word {
       font-family: 'Fredoka', sans-serif;
@@ -747,13 +790,13 @@
     }
 
     .vocab-card.is-hidden::after {
-      content: "❓ What's Missing?";
+      content: "? What's Missing?";
       position: absolute;
       top: 42%;
       left: 50%;
       transform: translate(-50%, -50%);
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       background: #fde047;
       color: #1e1b4b;
       padding: 8px 16px;
@@ -765,7 +808,7 @@
 
     .audio-btn-row {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       justify-content: center;
       flex-wrap: wrap;
       margin-top: 8px;
@@ -774,14 +817,17 @@
     .btn-mini-voice {
       font-family: 'Fredoka', sans-serif;
       border: 2px solid #ffffff;
-      background: rgba(255, 255, 255, 0.80);
+      background: rgba(255, 255, 255, 0.84);
       color: #3b0764;
       text-shadow: none;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
       cursor: pointer;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       transition: transform 0.16s ease, background 0.16s ease;
     }
 
@@ -796,7 +842,7 @@
       gap: 10px;
       align-items: center;
       justify-content: space-between;
-      background: rgba(255, 255, 255, 0.56);
+      background: rgba(255, 255, 255, 0.62);
       border: 2.5px solid #ffffff;
       border-radius: 20px;
       padding: 14px 16px;
@@ -806,12 +852,15 @@
     .prompt-q-btn {
       font-family: 'Fredoka', sans-serif;
       border: 2.5px solid #ffffff;
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       color: #31105e;
       padding: 8px 15px;
       border-radius: 999px;
       cursor: pointer;
       font-size: 0.96rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       transition: all 0.2s ease;
     }
 
@@ -844,10 +893,12 @@
     }
 
     .party-book-overlay .crop-frame {
-      margin-bottom: 0;
+      width: 100%;
+      height: auto;
       border: none;
       border-radius: 0;
       cursor: default;
+      box-shadow: none;
     }
 
     .party-overlay-svg {
@@ -887,7 +938,7 @@
     }
 
     /* =====================================================
-       4. PART C: LISTEN, LOOK, AND SAY
+       4. PART C: LISTEN, LOOK, AND SAY (1:1 ASPECT, UNIFORM HEIGHT)
        ===================================================== */
     .story-grid {
       display: grid;
@@ -909,18 +960,41 @@
 
     .scene-art-box {
       width: 100%;
-      aspect-ratio: 4 / 3;
+      height: 204px;
       border-radius: 16px;
       overflow: hidden;
       border: 2.5px solid #ffffff;
-      background: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.55);
       margin-bottom: 12px;
+      padding: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .scene-art-box .crop-frame { height: 100%; border: none; margin-bottom: 0; }
+    .scene-art-box .book-art-wrap {
+      height: 100%;
+      width: 100%;
+    }
+
+    .scene-art-box .crop-frame {
+      height: 188px;
+      width: auto;
+      max-width: 100%;
+      border-radius: 12px;
+    }
+
+    .scene-art-box .svg-art-wrap {
+      height: 100%;
+      width: 100%;
+    }
+
+    .scene-art-box .svg-art-wrap svg {
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      border-radius: 12px;
+    }
 
     .dialogue-pill {
       background: #ea580c;
@@ -961,7 +1035,7 @@
       font-size: 0.9rem;
       font-weight: 900;
       color: #3b0764;
-      background: rgba(255, 255, 255, 0.68);
+      background: rgba(255, 255, 255, 0.72);
       padding: 4px 10px;
       border-radius: 10px;
       display: inline-block;
@@ -977,7 +1051,7 @@
       gap: 12px;
       align-items: center;
       justify-content: space-between;
-      background: rgba(255, 255, 255, 0.56);
+      background: rgba(255, 255, 255, 0.62);
       border: 2.5px solid #ffffff;
       border-radius: 20px;
       padding: 12px 16px;
@@ -988,7 +1062,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       padding: 7px 14px;
       border-radius: 16px;
       border: 2px solid #ffffff;
@@ -1033,21 +1107,25 @@
       background: linear-gradient(180deg, #581c87, #3b0764);
       border: 3px solid #fde047;
       border-radius: 22px;
-      padding: 18px 14px;
+      padding: 16px 14px;
       text-align: center;
       color: #ffffff;
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
       transition: transform 0.22s ease;
       box-shadow: 0 10px 22px rgba(20, 10, 45, 0.24);
     }
 
     .door-card:hover { transform: translateY(-4px) scale(1.02); }
-    .door-card.opened { background: rgba(255, 255, 255, 0.88); color: #1a0b38; border-color: #16a34a; }
-    .door-title { font-family: 'Fredoka', sans-serif; font-size: 1.35rem; margin-bottom: 6px; }
+    .door-card.opened { background: rgba(255, 255, 255, 0.90); color: #1a0b38; border-color: #16a34a; }
+    .door-title { font-family: 'Fredoka', sans-serif; font-size: 1.35rem; }
 
     .quiz-panel {
       display: none;
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.90);
       border: 3px solid #ffffff;
       border-radius: 22px;
       padding: 18px;
@@ -1275,18 +1353,30 @@
 
     <!-- HERO HEADER -->
     <header class="hero">
-      <h1 class="hero-title">🎃 Fun Unit (1): Culture &amp; Festivals — Happy Halloween! 🦇</h1>
+      <h1 class="hero-title">Fun Unit (1): Culture &amp; Festivals — Happy Halloween!</h1>
       <p class="hero-sub">Pages 42–43 • Vocabulary, Interactive Listen &amp; Circle, Trick-or-Treat Dialogue &amp; Games</p>
       <nav class="quick-nav">
-        <a class="nav-pill" href="#warmup">🗓️ Warm-up (4m)</a>
-        <a class="nav-pill" href="#partA">🃏 A. Vocab (6m)</a>
-        <a class="nav-pill" href="#partB">⭕ B. Listen &amp; Circle (6m)</a>
-        <a class="nav-pill" href="#partC">🚪 C. Dialogue (6m)</a>
-        <a class="nav-pill" href="#closure">🍬 Closure Game (5m)</a>
-        <button class="nav-pill" id="skyModeBtn" onclick="cycleSkyMode()">🎃 Sky: Auto</button>
-        <button class="nav-pill" id="artModeBtn" onclick="toggleArtMode()">🖼️ Art: Book / SVG</button>
-        <button class="nav-pill coach-active" id="toggleCoachBtn" onclick="toggleCoachMode()">🎓 Teacher Plan: ON</button>
-        <button class="nav-pill" onclick="togglePhotoBar()">📸 Book Photo Upload</button>
+        <a class="nav-pill" href="#warmup">1. Warm-up (4m)</a>
+        <a class="nav-pill" href="#partA">2. Part A: Vocab (6m)</a>
+        <a class="nav-pill" href="#partB">3. Part B: Listen &amp; Circle (6m)</a>
+        <a class="nav-pill" href="#partC">4. Part C: Dialogue (6m)</a>
+        <a class="nav-pill" href="#closure">5. Closure Game (5m)</a>
+        <button class="nav-pill" id="skyModeBtn" onclick="cycleSkyMode()">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          Sky: Auto
+        </button>
+        <button class="nav-pill" id="artModeBtn" onclick="toggleArtMode()">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          Art: Book / SVG
+        </button>
+        <button class="nav-pill coach-active" id="toggleCoachBtn" onclick="toggleCoachMode()">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          Teacher Plan: ON
+        </button>
+        <button class="nav-pill" onclick="togglePhotoBar()">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>
+          Book Photo Upload
+        </button>
       </nav>
     </header>
 
@@ -1295,35 +1385,58 @@
       <div class="pm-head">
         <div>
           <strong style="font-family:'Fredoka',sans-serif; font-size:1.15rem; color:#3b0764;">
-            📸 Upload Original Book Image (Auto-Crops Every Activity &amp; Saves in Browser!)
+            Upload Original Book Image (Auto-Crops Every Activity &amp; Saves in Browser)
           </strong>
           <div style="font-size:0.9rem; font-weight:800; color:#2e1659;">
             Upload your <b>double-page screenshot (pp. 42–43)</b> below to auto-crop Part A, Part B &amp; Part C—or keep using the animated SVGs!
           </div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="nav-pill" onclick="clearSavedBookPhotos()" style="font-size:0.84rem;">🗑️ Reset Photo</button>
-          <button class="nav-pill" onclick="togglePhotoBar()" style="font-size:0.84rem;">✖ Hide</button>
+          <button class="nav-pill" onclick="clearSavedBookPhotos()" style="font-size:0.84rem;">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+            Reset Photo
+          </button>
+          <button class="nav-pill" onclick="togglePhotoBar()" style="font-size:0.84rem;">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            Hide
+          </button>
         </div>
       </div>
 
       <div class="pm-grid">
         <div class="pm-slot" id="slot-bookSpread" onclick="pickBookPhoto('bookSpread')">
-          <div class="pm-thumb" id="thumb-bookSpread">📖</div>
+          <div class="pm-thumb" id="thumb-bookSpread">
+            <svg width="32" height="26" viewBox="0 0 32 26" fill="none">
+              <rect x="2" y="3" width="13" height="20" rx="2" fill="#fde68a" stroke="#7c3aed" stroke-width="2"/>
+              <rect x="17" y="3" width="13" height="20" rx="2" fill="#ddd6fe" stroke="#7c3aed" stroke-width="2"/>
+            </svg>
+          </div>
           <div class="pm-label">
             <b>Full Book Spread (pp. 42–43)</b><br>
             1-Click Auto-Crops All Parts A, B &amp; C!
           </div>
         </div>
         <div class="pm-slot" id="slot-page42" onclick="pickBookPhoto('page42')">
-          <div class="pm-thumb" id="thumb-page42">📄</div>
+          <div class="pm-thumb" id="thumb-page42">
+            <svg width="24" height="28" viewBox="0 0 24 28" fill="none">
+              <rect x="3" y="2" width="18" height="24" rx="2" fill="#fde68a" stroke="#ea580c" stroke-width="2"/>
+              <line x1="7" y1="8" x2="17" y2="8" stroke="#ea580c" stroke-width="2"/>
+              <line x1="7" y1="14" x2="17" y2="14" stroke="#ea580c" stroke-width="2"/>
+            </svg>
+          </div>
           <div class="pm-label">
             <b>Optional: Page 42 Only</b><br>
             Overrides Part A &amp; Part B crops
           </div>
         </div>
         <div class="pm-slot" id="slot-page43" onclick="pickBookPhoto('page43')">
-          <div class="pm-thumb" id="thumb-page43">📄</div>
+          <div class="pm-thumb" id="thumb-page43">
+            <svg width="24" height="28" viewBox="0 0 24 28" fill="none">
+              <rect x="3" y="2" width="18" height="24" rx="2" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+              <line x1="7" y1="8" x2="17" y2="8" stroke="#0284c7" stroke-width="2"/>
+              <line x1="7" y1="14" x2="17" y2="14" stroke="#0284c7" stroke-width="2"/>
+            </svg>
+          </div>
           <div class="pm-label">
             <b>Optional: Page 43 Only</b><br>
             Overrides Part C Trick-or-Treat crops
@@ -1335,34 +1448,43 @@
 
     <!-- TEACHER LESSON PLAN OVERVIEW -->
     <aside class="teacher-cue">
-      <div class="cue-title">📋 Teacher Lesson Plan &amp; Natural Classroom Language Guide (27 Mins Total)</div>
+      <div class="cue-title">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+        Teacher Lesson Plan &amp; Natural Classroom Language Guide (27 Mins Total)
+      </div>
       <div class="cue-grid">
         <div>
-          <b>🎯 Lesson Objectives:</b><br>
+          <b>Lesson Objectives:</b><br>
           1. Recognize &amp; say 4 Halloween words: <i>bat, witch, ghost, candy</i>.<br>
           2. Use 4 festive expressions naturally: <i>"Trick or treat!", "This is for you.", "Thank you!", "Happy Halloween!"</i>
         </div>
         <div>
-          <b>🗣️ Natural Classroom Language:</b><br>
-          ❌ Avoid jargon like <i>"Let's do pre-questioning"</i> or <i>"Practice Listen and Circle"</i>.<br>
-          ✅ Say: <i>"Look! What holiday is in October?"</i> / <i>"Listen and touch the picture!"</i> / <i>"Knock, knock! Let's play!"</i>
+          <b>Natural Classroom Language:</b><br>
+          Avoid jargon like <i>"Let's do pre-questioning"</i> or <i>"Practice Listen and Circle"</i>.<br>
+          Say: <i>"Look! What holiday is in October?"</i> / <i>"Listen and touch the picture!"</i> / <i>"Knock, knock! Let's play!"</i>
         </div>
         <div>
-          <b>👀 Eye Contact &amp; Modeling:</b><br>
-          Tap <b>👆 Point &amp; Say</b> to highlight letters/words, look back at students' eyes, and lock in 1 fun body action per word &amp; dialogue!
+          <b>Eye Contact &amp; Modeling:</b><br>
+          Tap <b>Point &amp; Say</b> to highlight letters/words, look back at students' eyes, and lock in 1 fun body action per word &amp; dialogue!
         </div>
       </div>
 
       <div class="voice-picker-bar">
-        <span>🎙️ <b>GB Human Voices (Normal Friendly Pace):</b></span>
-        <label>👩 GB Female:
+        <span><b>Human Voices (Normal Friendly Pace):</b></span>
+        <label>Female:
           <select class="voice-select" id="femaleVoiceSelect" onchange="manualSelectVoice('female', this.value)"></select>
         </label>
-        <label>👨 GB Male:
+        <label>Male:
           <select class="voice-select" id="maleVoiceSelect" onchange="manualSelectVoice('male', this.value)"></select>
         </label>
-        <button class="btn-mini-voice" onclick="speakText('Happy Halloween! This is for you!', 'female')">🔊 Test Female</button>
-        <button class="btn-mini-voice" onclick="speakText('Trick or treat! Thank you!', 'male')">🔊 Test Male</button>
+        <button class="btn-mini-voice" onclick="speakText('Happy Halloween! This is for you!', 'female')">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          Test Female
+        </button>
+        <button class="btn-mini-voice" onclick="speakText('Trick or treat! Thank you!', 'male')">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          Test Male
+        </button>
       </div>
     </aside>
 
@@ -1371,12 +1493,12 @@
          ===================================================== -->
     <section class="lesson-section" id="warmup">
       <div class="section-head">
-        <h2 class="section-title">🗓️ 1. Warm-up: What Is Halloween?</h2>
-        <span class="time-tag">⏱️ 4 Minutes</span>
+        <h2 class="section-title">1. Warm-up: What Is Halloween?</h2>
+        <span class="time-tag">4 Minutes</span>
       </div>
 
       <div class="teacher-cue">
-        <div class="cue-title">🎙️ Teacher Script — Warm-up</div>
+        <div class="cue-title">Teacher Script — Warm-up</div>
         <div class="cue-grid">
           <div><b>Say:</b> "Good morning everyone! Look at the calendar—October 31st! Who knows what special day this is? ... Yes, Halloween! Let's check 3 fun clues!"</div>
           <div><b>Scaffold:</b> Let students guess freely first (give A/B choices if needed), then click each card to reveal the picture clue &amp; audio!</div>
@@ -1390,7 +1512,7 @@
         </div>
         <div style="text-align:left;">
           <div style="font-family:'Fredoka',sans-serif; font-size:1.75rem; color:#1a0b38;">
-            When <span class="g-be">is</span> Halloween? 🎃
+            When <span class="g-be">is</span> Halloween?
           </div>
           <div style="font-size:1.15rem; font-weight:900; color:#9a3412;">
             It<span class="g-s">'s</span> on October 31st! Everyone wears costumes &amp; shares candy!
@@ -1399,17 +1521,44 @@
       </div>
 
       <div class="grid-3">
+        <!-- Warmup Card 1: Glowing Pumpkin SVG -->
         <article class="glass-card" style="text-align:center;">
-          <div style="font-size:2.4rem; margin-bottom:6px;">🎃🕯️</div>
+          <div class="warmup-art-slot">
+            <svg width="96" height="86" viewBox="0 0 100 90">
+              <rect x="45" y="10" width="10" height="14" rx="3" fill="#15803d"/>
+              <ellipse cx="50" cy="52" rx="34" ry="27" fill="#f97316" stroke="#c2410c" stroke-width="3"/>
+              <ellipse cx="50" cy="52" rx="18" ry="27" fill="none" stroke="#ea580c" stroke-width="2"/>
+              <polygon points="33,44 40,33 46,44" fill="#fef08a"/>
+              <polygon points="54,44 61,33 67,44" fill="#fef08a"/>
+              <path d="M32 58 Q50 71 68 58 L62 64 L56 61 L50 67 L44 61 L38 64 Z" fill="#fef08a"/>
+            </svg>
+          </div>
           <h3 style="font-family:'Fredoka',sans-serif; font-size:1.3rem; margin-bottom:10px;">
             1. What do people put outside?
           </h3>
           <button class="btn-action" onclick="toggleReveal(this, 'A jack-o-lantern! Look at the glowing pumpkin!', 'female')">See &amp; Hear</button>
-          <div class="reveal-box"><span class="g-art">A</span> pumpkin lantern! 🎃</div>
+          <div class="reveal-box"><span class="g-art">A</span> pumpkin lantern!</div>
         </article>
 
+        <!-- Warmup Card 2: Costumes Trio SVG -->
         <article class="glass-card" style="text-align:center;">
-          <div style="font-size:2.4rem; margin-bottom:6px;">🧙‍♀️👻🦇</div>
+          <div class="warmup-art-slot">
+            <svg width="142" height="86" viewBox="0 0 150 90">
+              <!-- Witch Hat -->
+              <ellipse cx="36" cy="56" rx="24" ry="6" fill="#31105e"/>
+              <polygon points="22,55 36,16 50,55" fill="#6d28d9"/>
+              <rect x="24" y="49" width="24" height="5" fill="#fb923c"/>
+              <!-- Little Ghost -->
+              <path d="M62 72 Q62 24 80 24 Q98 24 98 72 Q91 79 86 72 Q80 79 74 72 Q68 79 62 72 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.5"/>
+              <circle cx="75" cy="43" r="2.8" fill="#0f172a"/>
+              <circle cx="85" cy="43" r="2.8" fill="#0f172a"/>
+              <ellipse cx="80" cy="52" rx="4" ry="5" fill="#fb7185"/>
+              <!-- Little Bat -->
+              <path d="M126 42 Q112 24 102 36 Q112 44 118 42 Q122 50 126 46 Q130 50 134 42 Q140 44 148 36 Q138 24 126 42 Z" fill="#312e81" stroke="#818cf8" stroke-width="1.5"/>
+              <circle cx="123" cy="41" r="2" fill="#fde047"/>
+              <circle cx="129" cy="41" r="2" fill="#fde047"/>
+            </svg>
+          </div>
           <h3 style="font-family:'Fredoka',sans-serif; font-size:1.3rem; margin-bottom:10px;">
             2. What do kids wear?
           </h3>
@@ -1417,18 +1566,35 @@
           <div class="reveal-box">Fun costumes! (witch, ghost, bat!)</div>
         </article>
 
+        <!-- Warmup Card 3: Trick-or-Treat Door / Book Arrival Crop -->
         <article class="glass-card" style="text-align:center;">
-          <div class="book-art-wrap" data-artgroup="warmup-door" style="margin-bottom:8px;">
-            <div class="crop-frame" data-slot="right" data-spread-crop="0.562,0.195,0.746,0.530" data-single-crop="0.12,0.19,0.49,0.53" onclick="pickBookPhoto('bookSpread')">
-              <img class="cropped-img" alt="Kids arriving in costumes" />
+          <div class="warmup-art-slot">
+            <div class="book-art-wrap" data-artgroup="warmup-door">
+              <div class="crop-frame" data-slot="right" data-spread-crop="0.566,0.198,0.745,0.525" data-single-crop="0.12,0.19,0.49,0.53" onclick="pickBookPhoto('bookSpread')">
+                <img class="cropped-img" alt="Kids arriving in costumes" />
+              </div>
+            </div>
+            <div class="svg-art-wrap has-book-fallback" data-artgroup="warmup-door">
+              <svg width="115" height="86" viewBox="0 0 120 90">
+                <!-- Door -->
+                <rect x="18" y="8" width="48" height="74" rx="4" fill="#92400e" stroke="#fef3c7" stroke-width="2.5"/>
+                <rect x="24" y="16" width="16" height="22" rx="2" fill="#b45309"/>
+                <rect x="44" y="16" width="16" height="22" rx="2" fill="#b45309"/>
+                <circle cx="58" cy="48" r="4" fill="#fde047"/>
+                <!-- Candy Basket -->
+                <ellipse cx="90" cy="64" rx="20" ry="15" fill="#f97316" stroke="#c2410c" stroke-width="2.5"/>
+                <path d="M72 56 Q90 32 108 56" fill="none" stroke="#78350f" stroke-width="3.5"/>
+                <circle cx="83" cy="52" r="6" fill="#ef4444"/>
+                <circle cx="95" cy="50" r="6" fill="#ec4899"/>
+                <circle cx="89" cy="46" r="5" fill="#fde047"/>
+              </svg>
             </div>
           </div>
-          <div class="svg-art-wrap has-book-fallback" data-artgroup="warmup-door" style="font-size:2.4rem; margin-bottom:6px;">🚪🍬🍭</div>
           <h3 style="font-family:'Fredoka',sans-serif; font-size:1.3rem; margin-bottom:10px;">
             3. What do kids say for candy?
           </h3>
           <button class="btn-action" onclick="toggleReveal(this, 'Trick or treat!', 'female')">See &amp; Hear</button>
-          <div class="reveal-box">"Trick or treat!" 🍬</div>
+          <div class="reveal-box">"Trick or treat!"</div>
         </article>
       </div>
     </section>
@@ -1438,23 +1604,23 @@
          ===================================================== -->
     <section class="lesson-section" id="partA">
       <div class="section-head">
-        <h2 class="section-title">🃏 2. Part A: Listen, Point, and Say (CD1 33)</h2>
-        <span class="time-tag">⏱️ 6 Minutes</span>
+        <h2 class="section-title">2. Part A: Listen, Point, and Say (CD1 33)</h2>
+        <span class="time-tag">6 Minutes</span>
       </div>
 
       <div class="teacher-cue">
-        <div class="cue-title">🎙️ Teacher Script — Part A (Connect Spoken Words + Written Letters + Actions!)</div>
+        <div class="cue-title">Teacher Script — Part A (Connect Spoken Words + Written Letters + Actions!)</div>
         <div class="cue-grid">
-          <div><b>1. Introduce &amp; Point:</b> Click <b>👆 Point &amp; Say</b> on each card. Point to the letters, look at students' eyes, and do the fun action together!</div>
-          <div><b>2. Mini-Game ("What's Missing?"):</b> Say <i>"Close your eyes! Sleep!"</i> -> Click <b>⚡ Hide 1 Card</b> -> Say <i>"Wake up! Look! What's missing?"</i></div>
+          <div><b>1. Introduce &amp; Point:</b> Click <b>Point &amp; Say</b> on each card. Point to the letters, look at students' eyes, and do the fun action together!</div>
+          <div><b>2. Mini-Game ("What's Missing?"):</b> Say <i>"Close your eyes! Sleep!"</i> -> Click <b>Hide 1 Card</b> -> Say <i>"Wake up! Look! What's missing?"</i></div>
         </div>
       </div>
 
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:16px;">
-        <p class="helper-note" style="margin:0;">👉 Tap <b>👆 Point &amp; Say</b> to highlight letters &amp; repeat with the action!</p>
+        <p class="helper-note" style="margin:0;">Tap <b>Point &amp; Say</b> to highlight letters &amp; repeat with the action!</p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn-action" onclick="hideRandomVocab()">⚡ Hide 1 Card (What's Missing?)</button>
-          <button class="btn-action btn-green" onclick="showAllVocab()">👀 Show All</button>
+          <button class="btn-action" onclick="hideRandomVocab()">Hide 1 Card (What's Missing?)</button>
+          <button class="btn-action btn-green" onclick="showAllVocab()">Show All</button>
         </div>
       </div>
 
@@ -1464,12 +1630,12 @@
           <span class="vocab-num">1</span>
           <div class="vocab-art" onclick="pointWord(this.closest('.vocab-card'), 'bat', 'female')">
             <div class="book-art-wrap" data-artgroup="v-bat">
-              <div class="crop-frame" data-slot="left" data-spread-crop="0.064,0.220,0.165,0.425" data-single-crop="0.12,0.22,0.33,0.43">
+              <div class="crop-frame" data-slot="left" data-spread-crop="0.068,0.234,0.157,0.376" data-single-crop="0.13,0.23,0.32,0.38">
                 <img class="cropped-img" alt="Book Bat" />
               </div>
             </div>
             <div class="svg-art-wrap has-book-fallback" data-artgroup="v-bat">
-              <svg width="135" height="105" viewBox="0 0 140 108">
+              <svg width="142" height="114" viewBox="0 0 140 108">
                 <g class="svg-wing-bat">
                   <path d="M70 52 Q36 10 8 38 Q24 58 38 50 Q50 70 70 58 Z" fill="#1e1b4b" stroke="#818cf8" stroke-width="2.5"/>
                   <path d="M70 52 Q104 10 132 38 Q116 58 102 50 Q90 70 70 58 Z" fill="#1e1b4b" stroke="#818cf8" stroke-width="2.5"/>
@@ -1490,11 +1656,17 @@
           <div class="vocab-word">
             <span class="letter-token">b</span><span class="letter-token">a</span><span class="letter-token">t</span>
           </div>
-          <div style="font-weight:900; color:#4338ca; font-size:0.95rem;">🦇 Flap wings like a bat!</div>
+          <div style="font-weight:900; color:#4338ca; font-size:0.95rem;">Action: Flap wings like a bat!</div>
           <div class="audio-btn-row">
-            <button class="btn-mini-voice" onclick="speakText('bat', 'female')">🔊 GB Girl</button>
-            <button class="btn-mini-voice" onclick="speakText('bat', 'male')">🔊 GB Boy</button>
-            <button class="btn-mini-voice" onclick="pointWord(this.closest('.vocab-card'), 'bat', 'female')">👆 Point &amp; Say</button>
+            <button class="btn-mini-voice" onclick="speakText('bat', 'female')">
+              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Girl
+            </button>
+            <button class="btn-mini-voice" onclick="speakText('bat', 'male')">
+              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Boy
+            </button>
+            <button class="btn-mini-voice" onclick="pointWord(this.closest('.vocab-card'), 'bat', 'female')">Point &amp; Say</button>
           </div>
         </article>
 
@@ -1503,12 +1675,12 @@
           <span class="vocab-num">2</span>
           <div class="vocab-art" onclick="pointWord(this.closest('.vocab-card'), 'witch', 'female')">
             <div class="book-art-wrap" data-artgroup="v-witch">
-              <div class="crop-frame" data-slot="left" data-spread-crop="0.165,0.220,0.264,0.425" data-single-crop="0.33,0.22,0.53,0.43">
+              <div class="crop-frame" data-slot="left" data-spread-crop="0.168,0.234,0.256,0.376" data-single-crop="0.33,0.23,0.52,0.38">
                 <img class="cropped-img" alt="Book Witch" />
               </div>
             </div>
             <div class="svg-art-wrap has-book-fallback" data-artgroup="v-witch">
-              <svg width="135" height="120" viewBox="0 0 140 124">
+              <svg width="138" height="124" viewBox="0 0 140 124">
                 <line x1="22" y1="30" x2="46" y2="106" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
                 <path d="M12 18 L34 22 L28 38 L10 34 Z" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>
                 <path class="svg-cape" d="M56 64 Q36 86 42 104 L98 104 Q102 82 86 64 Z" fill="#6d28d9"/>
@@ -1526,11 +1698,17 @@
           <div class="vocab-word">
             <span class="letter-token">w</span><span class="letter-token">i</span><span class="letter-token">t</span><span class="letter-token">c</span><span class="letter-token">h</span>
           </div>
-          <div style="font-weight:900; color:#7e22ce; font-size:0.95rem;">🧙‍♀️ Ride a pretend broom!</div>
+          <div style="font-weight:900; color:#7e22ce; font-size:0.95rem;">Action: Ride a pretend broom!</div>
           <div class="audio-btn-row">
-            <button class="btn-mini-voice" onclick="speakText('witch', 'female')">🔊 GB Girl</button>
-            <button class="btn-mini-voice" onclick="speakText('witch', 'male')">🔊 GB Boy</button>
-            <button class="btn-mini-voice" onclick="pointWord(this.closest('.vocab-card'), 'witch', 'female')">👆 Point &amp; Say</button>
+            <button class="btn-mini-voice" onclick="speakText('witch', 'female')">
+              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Girl
+            </button>
+            <button class="btn-mini-voice" onclick="speakText('witch', 'male')">
+              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Boy
+            </button>
+            <button class="btn-mini-voice" onclick="pointWord(this.closest('.vocab-card'), 'witch', 'female')">Point &amp; Say</button>
           </div>
         </article>
 
@@ -1539,12 +1717,12 @@
           <span class="vocab-num">3</span>
           <div class="vocab-art" onclick="pointWord(this.closest('.vocab-card'), 'ghost', 'male')">
             <div class="book-art-wrap" data-artgroup="v-ghost">
-              <div class="crop-frame" data-slot="left" data-spread-crop="0.264,0.220,0.365,0.425" data-single-crop="0.53,0.22,0.73,0.43">
+              <div class="crop-frame" data-slot="left" data-spread-crop="0.268,0.234,0.357,0.376" data-single-crop="0.53,0.23,0.72,0.38">
                 <img class="cropped-img" alt="Book Ghost" />
               </div>
             </div>
             <div class="svg-art-wrap has-book-fallback" data-artgroup="v-ghost">
-              <svg class="svg-ghost-bob" width="120" height="120" viewBox="0 0 120 120">
+              <svg class="svg-ghost-bob" width="122" height="122" viewBox="0 0 120 120">
                 <path d="M26 98 Q26 22 60 22 Q94 22 94 98 Q84 110 74 98 Q60 110 48 98 Q36 110 26 98 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="3"/>
                 <path d="M28 56 Q10 48 16 66 Q22 72 28 66" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.5"/>
                 <path d="M92 56 Q110 48 104 66 Q98 72 92 66" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.5"/>
@@ -1557,11 +1735,17 @@
           <div class="vocab-word">
             <span class="letter-token">g</span><span class="letter-token">h</span><span class="letter-token">o</span><span class="letter-token">s</span><span class="letter-token">t</span>
           </div>
-          <div style="font-weight:900; color:#0369a1; font-size:0.95rem;">👻 Float hands &amp; say "Boo!"</div>
+          <div style="font-weight:900; color:#0369a1; font-size:0.95rem;">Action: Float hands &amp; say "Boo!"</div>
           <div class="audio-btn-row">
-            <button class="btn-mini-voice" onclick="speakText('ghost', 'female')">🔊 GB Girl</button>
-            <button class="btn-mini-voice" onclick="speakText('ghost', 'male')">🔊 GB Boy</button>
-            <button class="btn-mini-voice" onclick="pointWord(this.closest('.vocab-card'), 'ghost', 'male')">👆 Point &amp; Say</button>
+            <button class="btn-mini-voice" onclick="speakText('ghost', 'female')">
+              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Girl
+            </button>
+            <button class="btn-mini-voice" onclick="speakText('ghost', 'male')">
+              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Boy
+            </button>
+            <button class="btn-mini-voice" onclick="pointWord(this.closest('.vocab-card'), 'ghost', 'male')">Point &amp; Say</button>
           </div>
         </article>
 
@@ -1570,12 +1754,12 @@
           <span class="vocab-num">4</span>
           <div class="vocab-art" onclick="pointWord(this.closest('.vocab-card'), 'candy', 'female')">
             <div class="book-art-wrap" data-artgroup="v-candy">
-              <div class="crop-frame" data-slot="left" data-spread-crop="0.365,0.220,0.466,0.425" data-single-crop="0.73,0.22,0.93,0.43">
+              <div class="crop-frame" data-slot="left" data-spread-crop="0.368,0.234,0.458,0.376" data-single-crop="0.73,0.23,0.92,0.38">
                 <img class="cropped-img" alt="Book Candy" />
               </div>
             </div>
             <div class="svg-art-wrap has-book-fallback" data-artgroup="v-candy">
-              <svg width="135" height="115" viewBox="0 0 140 118">
+              <svg width="138" height="118" viewBox="0 0 140 118">
                 <line x1="82" y1="68" x2="96" y2="106" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
                 <circle cx="76" cy="48" r="24" fill="#ef4444" stroke="#ffffff" stroke-width="2.5"/>
                 <path d="M76 48 m-14 0 a 14 14 0 1 0 28 0 a 9 9 0 1 0 -18 0" fill="none" stroke="#fef08a" stroke-width="3.5" stroke-linecap="round"/>
@@ -1597,11 +1781,17 @@
           <div class="vocab-word">
             <span class="letter-token">c</span><span class="letter-token">a</span><span class="letter-token">n</span><span class="letter-token">d</span><span class="letter-token">y</span>
           </div>
-          <div style="font-weight:900; color:#be123c; font-size:0.95rem;">🍬 Rub tummy: "Yum! Candy!"</div>
+          <div style="font-weight:900; color:#be123c; font-size:0.95rem;">Action: Rub tummy: "Yum! Candy!"</div>
           <div class="audio-btn-row">
-            <button class="btn-mini-voice" onclick="speakText('candy', 'female')">🔊 GB Girl</button>
-            <button class="btn-mini-voice" onclick="speakText('candy', 'male')">🔊 GB Boy</button>
-            <button class="btn-mini-voice" onclick="pointWord(this.closest('.vocab-card'), 'candy', 'female')">👆 Point &amp; Say</button>
+            <button class="btn-mini-voice" onclick="speakText('candy', 'female')">
+              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Girl
+            </button>
+            <button class="btn-mini-voice" onclick="speakText('candy', 'male')">
+              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Boy
+            </button>
+            <button class="btn-mini-voice" onclick="pointWord(this.closest('.vocab-card'), 'candy', 'female')">Point &amp; Say</button>
           </div>
         </article>
       </div>
@@ -1612,54 +1802,62 @@
          ===================================================== -->
     <section class="lesson-section" id="partB">
       <div class="section-head">
-        <h2 class="section-title">⭕ 3. Part B: On-Screen Fun Activity — Listen and Circle! (CD1 34)</h2>
-        <span class="time-tag">⏱️ 6 Minutes</span>
+        <h2 class="section-title">3. Part B: On-Screen Fun Activity — Listen and Circle! (CD1 34)</h2>
+        <span class="time-tag">6 Minutes</span>
       </div>
 
       <div class="teacher-cue">
-        <div class="cue-title">🎙️ Teacher Script — Interactive Part B</div>
+        <div class="cue-title">Teacher Script — Interactive Part B</div>
         <div class="cue-grid">
-          <div><b>How to Play:</b> Click <b>🎧 1</b> -> Everyone listens! Invite 1 student up to the screen to <b>touch &amp; circle</b> the matching Halloween item (works on both the original Book Image &amp; SVG scene!).</div>
+          <div><b>How to Play:</b> Click <b>1. Listen</b> -> Everyone listens! Invite 1 student up to the screen to <b>touch &amp; circle</b> the matching Halloween item (works on both the original Book Image &amp; SVG scene!).</div>
           <div><b>Say:</b> <i>"Look at the Halloween party! Listen carefully! Number 1... Where is the bat? Come touch it!"</i></div>
         </div>
       </div>
 
       <div class="partb-toolbar">
         <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-          <button class="prompt-q-btn active" id="pq-0" onclick="selectPartBPrompt(0)">🎧 1. Listen</button>
-          <button class="prompt-q-btn" id="pq-1" onclick="selectPartBPrompt(1)">🎧 2. Listen</button>
-          <button class="prompt-q-btn" id="pq-2" onclick="selectPartBPrompt(2)">🎧 3. Listen</button>
-          <button class="prompt-q-btn" id="pq-3" onclick="selectPartBPrompt(3)">🎧 4. Listen</button>
+          <button class="prompt-q-btn active" id="pq-0" onclick="selectPartBPrompt(0)">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3ZM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3Z"/></svg>
+            1. Listen
+          </button>
+          <button class="prompt-q-btn" id="pq-1" onclick="selectPartBPrompt(1)">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3ZM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3Z"/></svg>
+            2. Listen
+          </button>
+          <button class="prompt-q-btn" id="pq-2" onclick="selectPartBPrompt(2)">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3ZM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3Z"/></svg>
+            3. Listen
+          </button>
+          <button class="prompt-q-btn" id="pq-3" onclick="selectPartBPrompt(3)">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3ZM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3Z"/></svg>
+            4. Listen
+          </button>
         </div>
-        <button class="btn-action btn-green" onclick="resetPartBCircles()">🔄 Reset Circles</button>
+        <button class="btn-action btn-green" onclick="resetPartBCircles()">Reset Circles</button>
       </div>
 
       <div class="party-stage-wrap">
-        <!-- BOOK PHOTO VERSION (Auto-cropped from uploaded book image + clickable hotspots!) -->
+        <!-- BOOK PHOTO VERSION (Auto-cropped from uploaded book image + clickable hotspots) -->
         <div class="book-art-wrap party-book-overlay" data-artgroup="partb-scene">
-          <div class="crop-frame" data-slot="left" data-spread-crop="0.098,0.566,0.501,0.946" data-single-crop="0.19,0.566,1.0,0.946">
+          <div class="crop-frame" data-slot="left" data-spread-crop="0.102,0.562,0.500,0.938" data-single-crop="0.19,0.562,1.0,0.938">
             <img class="cropped-img" alt="Book Halloween Party Scene" />
           </div>
           <svg class="party-overlay-svg" viewBox="0 0 800 500" preserveAspectRatio="none">
-            <!-- Book Photo Hotspot 1: Candy bowl on desk -->
             <g class="party-hotspot" onclick="checkPartBClick('candy')">
-              <ellipse cx="236" cy="212" rx="64" ry="52" fill="transparent"/>
-              <ellipse class="circle-ring circle-candy" cx="236" cy="212" rx="54" ry="44"/>
+              <ellipse cx="228" cy="206" rx="64" ry="52" fill="transparent"/>
+              <ellipse class="circle-ring circle-candy" cx="228" cy="206" rx="54" ry="44"/>
             </g>
-            <!-- Book Photo Hotspot 2: Ghost center -->
             <g class="party-hotspot" onclick="checkPartBClick('ghost')">
-              <ellipse cx="364" cy="256" rx="86" ry="120" fill="transparent"/>
-              <ellipse class="circle-ring circle-ghost" cx="364" cy="256" rx="76" ry="110"/>
+              <ellipse cx="362" cy="256" rx="86" ry="120" fill="transparent"/>
+              <ellipse class="circle-ring circle-ghost" cx="362" cy="256" rx="76" ry="110"/>
             </g>
-            <!-- Book Photo Hotspot 3: Witch back right -->
             <g class="party-hotspot" onclick="checkPartBClick('witch')">
-              <ellipse cx="536" cy="196" rx="90" ry="125" fill="transparent"/>
-              <ellipse class="circle-ring circle-witch" cx="536" cy="196" rx="80" ry="115"/>
+              <ellipse cx="538" cy="192" rx="90" ry="125" fill="transparent"/>
+              <ellipse class="circle-ring circle-witch" cx="538" cy="192" rx="80" ry="115"/>
             </g>
-            <!-- Book Photo Hotspot 4: Bat top right -->
             <g class="party-hotspot" onclick="checkPartBClick('bat')">
-              <ellipse cx="696" cy="82" rx="88" ry="70" fill="transparent"/>
-              <ellipse class="circle-ring circle-bat" cx="696" cy="82" rx="78" ry="60"/>
+              <ellipse cx="688" cy="82" rx="88" ry="70" fill="transparent"/>
+              <ellipse class="circle-ring circle-bat" cx="688" cy="82" rx="78" ry="60"/>
             </g>
           </svg>
         </div>
@@ -1679,12 +1877,14 @@
             <rect x="220" y="58" width="350" height="165" rx="6" fill="#065f46" stroke="#92400e" stroke-width="7"/>
             <rect x="330" y="72" width="115" height="110" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
             <rect x="330" y="72" width="115" height="24" rx="4" fill="#f472b6"/>
-            <text x="387" y="90" text-anchor="middle" font-family="Fredoka" font-size="16" font-weight="bold" fill="#ffffff">10 • OCT</text>
-            <text x="387" y="135" text-anchor="middle" font-family="Fredoka" font-size="34" font-weight="bold" fill="#ea580c">31</text>
+            <text x="387" y="90" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="bold" fill="#ffffff">10 • OCT</text>
+            <text x="387" y="135" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="34" font-weight="bold" fill="#ea580c">31</text>
 
             <path d="M0 30 Q200 72 400 26 Q600 72 800 30" fill="none" stroke="#ef4444" stroke-width="6" stroke-dasharray="18 10"/>
-            <circle cx="290" cy="70" r="24" fill="#fde047"/>
-            <circle cx="300" cy="64" r="20" fill="#065f46"/>
+            <!-- Crescent Moon & Symmetric Stars -->
+            <path d="M294 46 A24 24 0 1 0 294 94 A18 18 0 1 1 294 46 Z" fill="#fde047"/>
+            <polygon points="240,86 245,98 258,98 248,106 252,118 240,110 228,118 232,106 222,98 235,98" fill="#fde047"/>
+            <polygon points="545,86 550,98 563,98 553,106 557,118 545,110 533,118 537,106 527,98 540,98" fill="#fde047"/>
 
             <rect x="25" y="295" width="180" height="22" rx="4" fill="#92400e"/>
             <rect x="38" y="317" width="16" height="80" fill="#78350f"/>
@@ -1711,6 +1911,18 @@
               <circle cx="29" cy="35" r="2.5" fill="#1e1b4b"/>
               <circle cx="41" cy="35" r="2.5" fill="#1e1b4b"/>
               <path d="M27 44 Q35 50 43 44" stroke="#be123c" stroke-width="2.5" fill="none"/>
+            </g>
+
+            <!-- Bat-Mask Kid (bottom right party detail) -->
+            <g transform="translate(595, 260)">
+              <path d="M12 65 L56 65 L64 114 L4 114 Z" fill="#312e81"/>
+              <circle cx="34" cy="38" r="19" fill="#fed7aa"/>
+              <path d="M14 34 Q34 14 54 34 L54 44 L14 44 Z" fill="#1e1b4b"/>
+              <polygon points="18,24 22,10 29,22" fill="#1e1b4b"/>
+              <polygon points="39,22 46,10 50,24" fill="#1e1b4b"/>
+              <circle cx="28" cy="37" r="3" fill="#ffffff"/>
+              <circle cx="40" cy="37" r="3" fill="#ffffff"/>
+              <path d="M26 48 Q34 54 42 48" stroke="#be123c" stroke-width="2.5" fill="none"/>
             </g>
 
             <g class="party-hotspot" onclick="checkPartBClick('bat')">
@@ -1768,7 +1980,7 @@
                 <circle cx="54" cy="26" r="9" fill="#22c55e" stroke="#fff" stroke-width="2"/>
                 <ellipse cx="26" cy="28" rx="9" ry="7" fill="#38bdf8" stroke="#fff" stroke-width="1.5"/>
                 <path d="M8 32 L64 32 L54 60 L18 60 Z" fill="#9333ea" stroke="#fde047" stroke-width="2.5"/>
-                <text x="36" y="51" text-anchor="middle" font-family="Fredoka" font-size="11" fill="#fde047">CANDY</text>
+                <text x="36" y="51" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" fill="#fde047">CANDY</text>
               </g>
               <ellipse class="circle-ring circle-candy" cx="160" cy="258" rx="46" ry="38"/>
             </g>
@@ -1777,7 +1989,7 @@
       </div>
 
       <div class="partb-status" id="partbStatus">
-        Tap <b>🎧 1. Listen</b> above, then touch the matching Halloween item in the picture!
+        Tap <b>1. Listen</b> above, then touch the matching Halloween item in the picture!
       </div>
     </section>
 
@@ -1786,15 +1998,15 @@
          ===================================================== -->
     <section class="lesson-section" id="partC">
       <div class="section-head">
-        <h2 class="section-title">🚪 4. Part C: Listen, Look, and Say (CD1 35)</h2>
-        <span class="time-tag">⏱️ 6 Minutes</span>
+        <h2 class="section-title">4. Part C: Listen, Look, and Say (CD1 35)</h2>
+        <span class="time-tag">6 Minutes</span>
       </div>
 
       <div class="teacher-cue">
-        <div class="cue-title">🎙️ Teacher Script — Part C (Voices + Word Pointing + Role Play!)</div>
+        <div class="cue-title">Teacher Script — Part C (Voices + Word Pointing + Role Play!)</div>
         <div class="cue-grid">
-          <div><b>1. Character Voices:</b> Tap 🔊 to model <b>young GB kids</b> (<i>"Trick or treat!", "Thank you!"</i>) and the <b>friendly young GB neighbor</b> (<i>"This is for you."</i>).</div>
-          <div><b>2. Point &amp; Swap Teams:</b> Use <b>👆 Point &amp; Read</b>, then split class into <b>Team Trick-or-Treaters</b> vs. <b>Team Neighbor</b>—and switch roles!</div>
+          <div><b>1. Character Voices:</b> Tap Listen to model <b>young kids</b> (<i>"Trick or treat!", "Thank you!"</i>) and the <b>friendly young neighbor</b> (<i>"This is for you."</i>).</div>
+          <div><b>2. Point &amp; Swap Teams:</b> Use <b>Point &amp; Read</b>, then split class into <b>Team Trick-or-Treaters</b> vs. <b>Team Neighbor</b>—and switch roles!</div>
         </div>
       </div>
 
@@ -1804,12 +2016,12 @@
           <div>
             <div class="scene-art-box">
               <div class="book-art-wrap" data-artgroup="c-1">
-                <div class="crop-frame" data-slot="right" data-spread-crop="0.758,0.195,0.942,0.530" data-single-crop="0.51,0.19,0.89,0.53">
+                <div class="crop-frame" data-slot="right" data-spread-crop="0.760,0.198,0.940,0.525" data-single-crop="0.51,0.19,0.89,0.53">
                   <img class="cropped-img" alt="Book Scene 1 Trick or treat" />
                 </div>
               </div>
-              <div class="svg-art-wrap has-book-fallback" data-artgroup="c-1" style="height:100%;">
-                <svg viewBox="0 0 240 175" width="100%" height="100%">
+              <div class="svg-art-wrap has-book-fallback" data-artgroup="c-1">
+                <svg viewBox="0 0 240 175" width="240" height="175">
                   <rect width="240" height="175" fill="#1e1b4b"/>
                   <rect x="30" y="18" width="110" height="157" fill="#fef3c7" stroke="#92400e" stroke-width="5"/>
                   <circle cx="80" cy="64" r="18" fill="#fed7aa"/>
@@ -1826,15 +2038,18 @@
                 </svg>
               </div>
             </div>
-            <span class="dialogue-pill">1 • Kids (Young GB)</span>
+            <span class="dialogue-pill">1 • Kids (Young)</span>
             <div class="dialogue-line">
               <span class="word-token">Trick</span> <span class="word-token">or</span> <span class="word-token">treat!</span>
             </div>
-            <div class="gesture-tag">🎃 Hold out basket &amp; smile big!</div>
+            <div class="gesture-tag">Action: Hold out basket &amp; smile big!</div>
           </div>
           <div class="audio-btn-row" style="justify-content:flex-start; margin-top:10px;">
-            <button class="btn-mini-voice" onclick="speakText('Trick or treat!', 'female')">🔊 Listen</button>
-            <button class="btn-mini-voice" onclick="pointDialogue(this, 'Trick or treat!', 'female')">👆 Point &amp; Read</button>
+            <button class="btn-mini-voice" onclick="speakText('Trick or treat!', 'female')">
+              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Listen
+            </button>
+            <button class="btn-mini-voice" onclick="pointDialogue(this, 'Trick or treat!', 'female')">Point &amp; Read</button>
           </div>
         </article>
 
@@ -1843,12 +2058,12 @@
           <div>
             <div class="scene-art-box">
               <div class="book-art-wrap" data-artgroup="c-2">
-                <div class="crop-frame" data-slot="right" data-spread-crop="0.562,0.585,0.742,0.855" data-single-crop="0.12,0.58,0.48,0.86">
+                <div class="crop-frame" data-slot="right" data-spread-crop="0.568,0.586,0.742,0.855" data-single-crop="0.12,0.58,0.48,0.86">
                   <img class="cropped-img" alt="Book Scene 2 This is for you" />
                 </div>
               </div>
-              <div class="svg-art-wrap has-book-fallback" data-artgroup="c-2" style="height:100%;">
-                <svg viewBox="0 0 240 175" width="100%" height="100%">
+              <div class="svg-art-wrap has-book-fallback" data-artgroup="c-2">
+                <svg viewBox="0 0 240 175" width="240" height="175">
                   <rect width="240" height="175" fill="#fef3c7"/>
                   <circle cx="72" cy="54" r="20" fill="#fed7aa"/>
                   <path d="M52 46 Q72 26 92 46" fill="#92400e"/>
@@ -1866,29 +2081,32 @@
                 </svg>
               </div>
             </div>
-            <span class="dialogue-pill" style="background:#0284c7;">2 • Neighbor (Young GB Male)</span>
+            <span class="dialogue-pill" style="background:#0284c7;">2 • Neighbor (Young Male)</span>
             <div class="dialogue-line">
               <span class="word-token">This</span> <span class="word-token g-be">is</span> <span class="word-token">for</span> <span class="word-token">you.</span>
             </div>
-            <div class="gesture-tag">🍬 Give candy with both hands!</div>
+            <div class="gesture-tag">Action: Give candy with both hands!</div>
           </div>
           <div class="audio-btn-row" style="justify-content:flex-start; margin-top:10px;">
-            <button class="btn-mini-voice" onclick="speakText('This is for you.', 'male')">🔊 Listen</button>
-            <button class="btn-mini-voice" onclick="pointDialogue(this, 'This is for you.', 'male')">👆 Point &amp; Read</button>
+            <button class="btn-mini-voice" onclick="speakText('This is for you.', 'male')">
+              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Listen
+            </button>
+            <button class="btn-mini-voice" onclick="pointDialogue(this, 'This is for you.', 'male')">Point &amp; Read</button>
           </div>
         </article>
 
-        <!-- 3. Thank you! -->
+        <!-- 3. Thank you! (Crisp Vector Heart replaces raw emoji) -->
         <article class="glass-card story-card sc-3">
           <div>
             <div class="scene-art-box">
               <div class="book-art-wrap" data-artgroup="c-3">
-                <div class="crop-frame" data-slot="right" data-spread-crop="0.568,0.650,0.746,0.922" data-single-crop="0.14,0.65,0.49,0.92">
+                <div class="crop-frame" data-slot="right" data-spread-crop="0.570,0.650,0.745,0.916" data-single-crop="0.14,0.65,0.49,0.92">
                   <img class="cropped-img" alt="Book Scene 3 Thank you" />
                 </div>
               </div>
-              <div class="svg-art-wrap has-book-fallback" data-artgroup="c-3" style="height:100%;">
-                <svg viewBox="0 0 240 175" width="100%" height="100%">
+              <div class="svg-art-wrap has-book-fallback" data-artgroup="c-3">
+                <svg viewBox="0 0 240 175" width="240" height="175">
                   <rect width="240" height="175" fill="#fdf2f8"/>
                   <circle cx="82" cy="72" r="18" fill="#fed7aa"/>
                   <ellipse cx="82" cy="54" rx="26" ry="6" fill="#3b0764"/>
@@ -1901,19 +2119,24 @@
                   <circle cx="134" cy="100" r="8" fill="#ef4444"/>
                   <circle cx="148" cy="98" r="8" fill="#fde047"/>
                   <circle cx="158" cy="104" r="7" fill="#22c55e"/>
-                  <text x="168" y="64" font-size="26">💖</text>
+                  <!-- Crisp Vector Heart + Sparkle -->
+                  <path class="svg-pulse" d="M180 68 C180 56 164 52 164 64 C164 74 180 84 180 84 C180 84 196 74 196 64 C196 52 180 56 180 68 Z" fill="#ec4899" stroke="#ffffff" stroke-width="2"/>
+                  <polygon points="204,38 206,44 212,46 206,48 204,54 202,48 196,46 202,44" fill="#fde047"/>
                 </svg>
               </div>
             </div>
-            <span class="dialogue-pill" style="background:#db2777;">3 • Kids (Young GB Girl)</span>
+            <span class="dialogue-pill" style="background:#db2777;">3 • Kids (Young Girl)</span>
             <div class="dialogue-line">
               <span class="word-token">Thank</span> <span class="word-token">you!</span>
             </div>
-            <div class="gesture-tag">💖 Hug basket &amp; bow happily!</div>
+            <div class="gesture-tag">Action: Hug basket &amp; bow happily!</div>
           </div>
           <div class="audio-btn-row" style="justify-content:flex-start; margin-top:10px;">
-            <button class="btn-mini-voice" onclick="speakText('Thank you!', 'female')">🔊 Listen</button>
-            <button class="btn-mini-voice" onclick="pointDialogue(this, 'Thank you!', 'female')">👆 Point &amp; Read</button>
+            <button class="btn-mini-voice" onclick="speakText('Thank you!', 'female')">
+              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Listen
+            </button>
+            <button class="btn-mini-voice" onclick="pointDialogue(this, 'Thank you!', 'female')">Point &amp; Read</button>
           </div>
         </article>
 
@@ -1922,12 +2145,12 @@
           <div>
             <div class="scene-art-box">
               <div class="book-art-wrap" data-artgroup="c-4">
-                <div class="crop-frame" data-slot="right" data-spread-crop="0.758,0.585,0.942,0.922" data-single-crop="0.51,0.58,0.89,0.92">
+                <div class="crop-frame" data-slot="right" data-spread-crop="0.760,0.586,0.940,0.916" data-single-crop="0.51,0.58,0.89,0.92">
                   <img class="cropped-img" alt="Book Scene 4 Happy Halloween" />
                 </div>
               </div>
-              <div class="svg-art-wrap has-book-fallback" data-artgroup="c-4" style="height:100%;">
-                <svg viewBox="0 0 240 175" width="100%" height="100%">
+              <div class="svg-art-wrap has-book-fallback" data-artgroup="c-4">
+                <svg viewBox="0 0 240 175" width="240" height="175">
                   <rect width="240" height="175" fill="#1e1b4b"/>
                   <polygon points="35,28 39,38 50,38 41,44 44,54 35,48 26,54 29,44 20,38 31,38" fill="#fde047"/>
                   <polygon points="200,24 204,34 215,34 206,40 209,50 200,44 191,50 194,40 185,34 196,34" fill="#fde047"/>
@@ -1947,72 +2170,107 @@
             <div class="dialogue-line">
               <span class="word-token">Happy</span> <span class="word-token">Halloween!</span>
             </div>
-            <div class="gesture-tag">👋 Big two-hand wave!</div>
+            <div class="gesture-tag">Action: Big two-hand wave!</div>
           </div>
           <div class="audio-btn-row" style="justify-content:flex-start; margin-top:10px;">
-            <button class="btn-mini-voice" onclick="speakText('Happy Halloween!', 'male')">🔊 GB Boy</button>
-            <button class="btn-mini-voice" onclick="pointDialogue(this, 'Happy Halloween!', 'female')">👆 Point &amp; Read</button>
+            <button class="btn-mini-voice" onclick="speakText('Happy Halloween!', 'male')">
+              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Boy
+            </button>
+            <button class="btn-mini-voice" onclick="pointDialogue(this, 'Happy Halloween!', 'female')">Point &amp; Read</button>
           </div>
         </article>
       </div>
     </section>
 
     <!-- =====================================================
-         5. CLOSURE FUN ACTIVITY: KNOCK & WIN CANDY
+         5. CLOSURE FUN ACTIVITY: KNOCK & WIN CANDY (SVG DOORS)
          ===================================================== -->
     <section class="lesson-section" id="closure">
       <div class="section-head">
-        <h2 class="section-title">🍬 5. Closure Fun Game: Knock &amp; Win Candy!</h2>
-        <span class="time-tag">⏱️ 5 Minutes</span>
+        <h2 class="section-title">5. Closure Fun Game: Knock &amp; Win Candy!</h2>
+        <span class="time-tag">5 Minutes</span>
       </div>
 
       <div class="teacher-cue">
-        <div class="cue-title">🎙️ Teacher Script — Closure Team Game (Question First ➡ Number Last!)</div>
+        <div class="cue-title">Teacher Script — Closure Team Game (Question First, Number Last!)</div>
         <div class="cue-grid">
-          <div><b>1. Group &amp; Number:</b> Divide into <b>Team Pumpkin 🎃</b> &amp; <b>Team Bat 🦇</b>. Give students numbers 1–4.</div>
-          <div><b>2. Run Each Door:</b> Tap a door -> Everyone listens &amp; thinks -> Tap <b>🎲 Call Number</b> -> That student answers &amp; wins candy!</div>
+          <div><b>1. Group &amp; Number:</b> Divide into <b>Team Pumpkin</b> &amp; <b>Team Bat</b>. Give students numbers 1–4.</div>
+          <div><b>2. Run Each Door:</b> Tap a door -> Everyone listens &amp; thinks -> Tap <b>Call Number</b> -> That student answers &amp; wins candy!</div>
         </div>
       </div>
 
       <div class="score-bar">
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
           <div class="team-box">
-            <span>🎃 Team Pumpkin:</span>
+            <span>Team Pumpkin:</span>
             <button class="btn-score" onclick="addCandy('A', -1)">-</button>
             <span class="score-val" id="candyA">0</span>
             <button class="btn-score" onclick="addCandy('A', 1)">+</button>
           </div>
           <div class="team-box">
-            <span>🦇 Team Bat:</span>
+            <span>Team Bat:</span>
             <button class="btn-score" onclick="addCandy('B', -1)">-</button>
             <span class="score-val" id="candyB">0</span>
             <button class="btn-score" onclick="addCandy('B', 1)">+</button>
           </div>
         </div>
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-          <button class="btn-action" onclick="callClosureNum()">🎲 Call Number (1–4)</button>
+          <button class="btn-action" onclick="callClosureNum()">Call Number (1–4)</button>
           <div class="num-pill" id="closureNumPill">Number: ?</div>
         </div>
       </div>
 
       <div class="doors-grid">
+        <!-- Door 1: Pumpkin Door SVG -->
         <div class="door-card" onclick="openDoor(0, this)">
-          <div style="font-size:2.6rem;">🚪🎃</div>
+          <svg width="72" height="82" viewBox="0 0 76 86">
+            <rect x="12" y="6" width="52" height="76" rx="6" fill="#92400e" stroke="#fde047" stroke-width="2.5"/>
+            <rect x="20" y="14" width="36" height="24" rx="3" fill="#b45309"/>
+            <ellipse cx="38" cy="26" rx="11" ry="9" fill="#f97316"/>
+            <circle cx="56" cy="48" r="4" fill="#fde047"/>
+            <rect x="20" y="48" width="28" height="26" rx="3" fill="#78350f"/>
+          </svg>
           <div class="door-title">Door 1</div>
           <div style="font-weight:800;">Tap to Knock!</div>
         </div>
+
+        <!-- Door 2: Ghost Door SVG -->
         <div class="door-card" onclick="openDoor(1, this)">
-          <div style="font-size:2.6rem;">🚪👻</div>
+          <svg width="72" height="82" viewBox="0 0 76 86">
+            <rect x="12" y="6" width="52" height="76" rx="6" fill="#4c1d95" stroke="#fde047" stroke-width="2.5"/>
+            <rect x="20" y="14" width="36" height="24" rx="3" fill="#6d28d9"/>
+            <path d="M30 34 Q30 18 38 18 Q46 18 46 34 Q42 37 38 34 Q34 37 30 34 Z" fill="#e0f2fe"/>
+            <circle cx="56" cy="48" r="4" fill="#fde047"/>
+            <rect x="20" y="48" width="28" height="26" rx="3" fill="#3b0764"/>
+          </svg>
           <div class="door-title">Door 2</div>
           <div style="font-weight:800;">Tap to Knock!</div>
         </div>
+
+        <!-- Door 3: Witch Door SVG -->
         <div class="door-card" onclick="openDoor(2, this)">
-          <div style="font-size:2.6rem;">🚪🧙‍♀️</div>
+          <svg width="72" height="82" viewBox="0 0 76 86">
+            <rect x="12" y="6" width="52" height="76" rx="6" fill="#1e3a8a" stroke="#fde047" stroke-width="2.5"/>
+            <rect x="20" y="14" width="36" height="24" rx="3" fill="#1d4ed8"/>
+            <ellipse cx="38" cy="31" rx="13" ry="3.5" fill="#31105e"/>
+            <polygon points="31,31 38,16 45,31" fill="#a855f7"/>
+            <circle cx="56" cy="48" r="4" fill="#fde047"/>
+            <rect x="20" y="48" width="28" height="26" rx="3" fill="#1e1b4b"/>
+          </svg>
           <div class="door-title">Door 3</div>
           <div style="font-weight:800;">Tap to Knock!</div>
         </div>
+
+        <!-- Door 4: Candy Door SVG -->
         <div class="door-card" onclick="openDoor(3, this)">
-          <div style="font-size:2.6rem;">🚪🍬</div>
+          <svg width="72" height="82" viewBox="0 0 76 86">
+            <rect x="12" y="6" width="52" height="76" rx="6" fill="#9d174d" stroke="#fde047" stroke-width="2.5"/>
+            <rect x="20" y="14" width="36" height="24" rx="3" fill="#be185d"/>
+            <circle cx="38" cy="25" r="8" fill="#fde047" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="56" cy="48" r="4" fill="#fde047"/>
+            <rect x="20" y="48" width="28" height="26" rx="3" fill="#831843"/>
+          </svg>
           <div class="door-title">Door 4</div>
           <div style="font-weight:800;">Tap to Knock!</div>
         </div>
@@ -2020,7 +2278,7 @@
 
       <div class="quiz-panel" id="doorQuizPanel">
         <div id="doorPromptTitle" style="font-family:'Fredoka',sans-serif; font-size:1.45rem; color:#3b0764; margin-bottom:8px;"></div>
-        <button class="btn-action btn-green" id="doorReplayBtn" style="margin-bottom:8px;">🔊 Listen Again (Whole Class)</button>
+        <button class="btn-action btn-green" id="doorReplayBtn" style="margin-bottom:8px;">Listen Again (Whole Class)</button>
         <div class="quiz-choices" id="doorChoices"></div>
         <div id="doorFeedback" style="font-family:'Fredoka',sans-serif; font-size:1.22rem; margin-top:14px; min-height:28px;"></div>
       </div>
@@ -2029,8 +2287,8 @@
     <!-- GRAMMAR & PHRASE WRAP-UP -->
     <section class="lesson-section" id="grammar">
       <div class="section-head">
-        <h2 class="section-title">✨ Quick Language Spotlight</h2>
-        <span class="time-tag">📚 Clear &amp; Bold</span>
+        <h2 class="section-title">Quick Language Spotlight</h2>
+        <span class="time-tag">Clear &amp; Bold</span>
       </div>
       <div class="grid-3">
         <div class="glass-card">
@@ -2039,25 +2297,25 @@
           </h3>
           <p style="font-weight:900; font-size:1.08rem; line-height:1.7;">
             • <span class="g-art">a</span> bat &nbsp;• <span class="g-art">a</span> witch &nbsp;• <span class="g-art">a</span> ghost<br>
-            • candy 🍬 (uncountable—no "a"!)
+            • candy (uncountable—no "a"!)
           </p>
         </div>
         <div class="glass-card">
           <h3 style="font-family:'Fredoka',sans-serif; font-size:1.3rem; margin-bottom:8px;">
-            🎁 Polite Sharing
+            Polite Sharing
           </h3>
           <p style="font-weight:900; font-size:1.08rem; line-height:1.7;">
             • "This <span class="g-be">is</span> for you."<br>
-            • "Thank you!" 💖
+            • "Thank you!"
           </p>
         </div>
         <div class="glass-card">
           <h3 style="font-family:'Fredoka',sans-serif; font-size:1.3rem; margin-bottom:8px;">
-            🎃 Festive Cheer
+            Festive Cheer
           </h3>
           <p style="font-weight:900; font-size:1.08rem; line-height:1.7;">
             • "Trick or treat!"<br>
-            • "Happy Halloween!" 🌟
+            • "Happy Halloween!"
           </p>
         </div>
       </div>
@@ -2179,7 +2437,7 @@
       });
 
       document.querySelectorAll('.crop-frame').forEach((frame) => {
-        const side = frame.dataset.slot; // 'left' (page 42) or 'right' (page 43)
+        const side = frame.dataset.slot;
         if (side === 'left' && photoCache.page42) {
           applyAutoCrop(frame, photoCache.page42, frame.dataset.singleCrop);
         } else if (side === 'right' && photoCache.page43) {
@@ -2217,7 +2475,7 @@
     function toggleArtMode() {
       const usingBook = document.body.classList.toggle('use-book-art');
       const btn = document.getElementById('artModeBtn');
-      btn.textContent = usingBook ? '🖼️ Art: Book / SVG' : '🎨 Art: Animated SVG';
+      btn.lastChild.textContent = usingBook ? ' Art: Book / SVG' : ' Art: Animated SVG';
     }
 
     /* =====================================================
@@ -2263,39 +2521,39 @@
         skyAuto = false;
         clearInterval(skyTimer);
         applySkyPhase('storm');
-        btn.textContent = '⛈️ Sky: Storm';
+        btn.lastChild.textContent = ' Sky: Storm';
         btn.classList.add('sky-btn-active');
       } else if (document.body.classList.contains('sky-storm')) {
         applySkyPhase('moon');
-        btn.textContent = '🌕 Sky: Moon';
+        btn.lastChild.textContent = ' Sky: Moon';
         btn.classList.add('sky-btn-active');
       } else if (document.body.classList.contains('sky-moon')) {
         applySkyPhase('twilight');
-        btn.textContent = '🌅 Sky: Sunset';
+        btn.lastChild.textContent = ' Sky: Sunset';
         btn.classList.remove('sky-btn-active');
       } else {
         skyAuto = true;
         skyIdx = 0;
         applySkyPhase('twilight');
         startSkyCycle();
-        btn.textContent = '🎃 Sky: Auto';
+        btn.lastChild.textContent = ' Sky: Auto';
         btn.classList.remove('sky-btn-active');
       }
     }
 
     /* =====================================================
-       3. NATURAL HUMAN EN-GB VOICES (YOUNG FEMALE & YOUNG MALE)
+       3. NATURAL HUMAN ENGLISH VOICES (YOUNG FEMALE & YOUNG MALE)
        ===================================================== */
     let allVoices = [];
     let selectedFemaleVoice = null;
     let selectedMaleVoice = null;
 
-    function scoreGBVoice(v, gender) {
+    function scoreVoice(v, gender) {
       const lang = (v.lang || '').toLowerCase();
       const name = v.name || '';
       let score = 0;
 
-      if (lang === 'en-gb' || lang === 'en_gb') score += 200;
+      if (lang === 'en-gb' || lang === 'en_gb' || lang === 'en-us' || lang === 'en_us') score += 200;
       else if (lang.startsWith('en')) score += 40;
       else return -1;
 
@@ -2323,8 +2581,8 @@
       const enVoices = allVoices.filter(v => /^en/i.test(v.lang));
       if (!enVoices.length) return;
 
-      const femaleSorted = [...enVoices].sort((a, b) => scoreGBVoice(b, 'female') - scoreGBVoice(a, 'female'));
-      const maleSorted   = [...enVoices].sort((a, b) => scoreGBVoice(b, 'male') - scoreGBVoice(a, 'male'));
+      const femaleSorted = [...enVoices].sort((a, b) => scoreVoice(b, 'female') - scoreVoice(a, 'female'));
+      const maleSorted   = [...enVoices].sort((a, b) => scoreVoice(b, 'male') - scoreVoice(a, 'male'));
 
       if (!selectedFemaleVoice) selectedFemaleVoice = femaleSorted[0];
       if (!selectedMaleVoice)   selectedMaleVoice   = maleSorted[0];
@@ -2357,7 +2615,7 @@
 
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'en-GB';
+      utter.lang = 'en-US';
 
       if (gender === 'female') {
         if (selectedFemaleVoice) utter.voice = selectedFemaleVoice;
@@ -2420,10 +2678,10 @@
       const isStudent = document.body.classList.toggle('student-mode');
       const btn = document.getElementById('toggleCoachBtn');
       if (isStudent) {
-        btn.textContent = '🎓 Teacher Plan: OFF';
+        btn.lastChild.textContent = ' Teacher Plan: OFF';
         btn.classList.remove('coach-active');
       } else {
-        btn.textContent = '🎓 Teacher Plan: ON';
+        btn.lastChild.textContent = ' Teacher Plan: ON';
         btn.classList.add('coach-active');
       }
     }
@@ -2480,7 +2738,7 @@
       const p = PARTB_PROMPTS[idx];
       speakText(p.audio, p.gender);
       document.getElementById('partbStatus').innerHTML =
-        `🎧 Question <b>#${idx + 1}</b> playing! Touch the matching picture to circle it!`;
+        `Question <b>#${idx + 1}</b> playing! Touch the matching picture to circle it!`;
     }
 
     function checkPartBClick(clickedItem) {
@@ -2493,11 +2751,11 @@
         document.getElementById('pq-' + activePartBIdx).classList.add('done');
         const phrase = clickedItem === 'candy' ? 'Awesome! Candy!' : `Awesome! It is a ${clickedItem}!`;
         speakText(phrase, 'female');
-        statusEl.innerHTML = `🎉 <b>Awesome!</b> You circled <b>${clickedItem}</b>!`;
+        statusEl.innerHTML = `Awesome! You circled <b>${clickedItem}</b>!`;
       } else {
         playFX('oops');
         speakText('Try again! Listen carefully.', 'male');
-        statusEl.innerHTML = `🤔 That's the <b>${clickedItem}</b>! Listen to Question <b>#${activePartBIdx + 1}</b> and try again!`;
+        statusEl.innerHTML = `That's the <b>${clickedItem}</b>! Listen to Question <b>#${activePartBIdx + 1}</b> and try again!`;
       }
     }
 
@@ -2545,7 +2803,7 @@
 
     const DOOR_CHALLENGES = [
       {
-        title: '🎃 Door 1: Listen! What do the kids say?',
+        title: 'Door 1: Listen! What do the kids say?',
         audio: 'Trick or treat!',
         gender: 'female',
         options: [
@@ -2555,7 +2813,7 @@
         ]
       },
       {
-        title: '👻 Door 2: Listen! What is it?',
+        title: 'Door 2: Listen! What is it?',
         audio: 'Boo! It is a ghost!',
         gender: 'male',
         options: [
@@ -2565,7 +2823,7 @@
         ]
       },
       {
-        title: '🧙‍♀️ Door 3: The neighbor shares candy! What does he say?',
+        title: 'Door 3: The neighbor shares candy! What does he say?',
         audio: 'This is for you.',
         gender: 'male',
         options: [
@@ -2575,7 +2833,7 @@
         ]
       },
       {
-        title: '🍬 Door 4: You got lots of candy! What do you say?',
+        title: 'Door 4: You got lots of candy! What do you say?',
         audio: 'Thank you! Happy Halloween!',
         gender: 'female',
         options: [
@@ -2595,7 +2853,7 @@
 
       document.getElementById('doorPromptTitle').textContent = data.title;
       document.getElementById('doorReplayBtn').onclick = () => speakText(data.audio, data.gender);
-      document.getElementById('doorFeedback').textContent = '1️⃣ Everyone listen & think! ➡ 2️⃣ Call a Number!';
+      document.getElementById('doorFeedback').textContent = '1. Everyone listen & think!  ->  2. Call a Number!';
 
       const choicesBox = document.getElementById('doorChoices');
       choicesBox.innerHTML = '';
@@ -2609,12 +2867,12 @@
           if (opt.ok) {
             b.classList.add('correct');
             playFX('ding');
-            fb.innerHTML = '🎉 <b>Correct!</b> Give +1 candy to the winning team!';
+            fb.innerHTML = '<b>Correct!</b> Give +1 candy to the winning team!';
             speakText('Great job! Happy Halloween!', 'female');
           } else {
             b.classList.add('wrong');
             playFX('oops');
-            fb.innerHTML = '🤔 <b>Almost!</b> Listen again and try another choice!';
+            fb.innerHTML = '<b>Almost!</b> Listen again and try another choice!';
           }
         };
         choicesBox.appendChild(b);
