@@ -350,6 +350,27 @@ footer{border-top:1.5px solid rgba(255,255,255,.9);margin-top:40px;padding:34px 
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* ============ SCROLL TO TOP ============ */
+.to-top{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:90;
+  width:56px;height:56px;border-radius:50%;border:3px solid rgba(255,255,255,.92);cursor:pointer;
+  display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,#ff6b00 0%,#ff2d95 28%,#7c5cff 58%,#00c2d1 100%);
+  box-shadow:0 12px 30px rgba(124,92,255,.38),0 0 0 4px rgba(255,255,255,.35),0 0 24px rgba(255,95,162,.25);
+  opacity:0;transform:translateY(18px) scale(.88);pointer-events:none;
+  transition:opacity .35s ease,transform .35s ease,box-shadow .25s ease,filter .25s ease;
+  -webkit-tap-highlight-color:transparent;isolation:isolate}
+.to-top::before{content:"";position:absolute;inset:-3px;border-radius:50%;padding:3px;
+  background:conic-gradient(from 0deg,#ffb703,#ff2d95,#7c5cff,#00d4ff,#2ee6a6,#ffb703);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;opacity:.95;pointer-events:none}
+.to-top.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.to-top.show.idle{opacity:.26;filter:saturate(.65) brightness(.98)}
+.to-top:hover,.to-top:focus-visible,.to-top:active{opacity:1 !important;filter:none !important;transform:translateY(-4px) scale(1.08);
+  box-shadow:0 18px 40px rgba(255,95,162,.48),0 0 0 5px rgba(255,255,255,.55),0 0 30px rgba(0,210,255,.28)}
+.to-top:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.to-top svg{width:26px;height:26px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.22));pointer-events:none}
+@media (max-width:480px){.to-top{width:50px;height:50px}.to-top svg{width:23px;height:23px}}
 </style>
 </head>
 <body>
@@ -959,6 +980,39 @@ document.querySelectorAll('[data-magnet]').forEach(b=>{
 });
 </script>
 
+
+<button class="to-top" id="toTop" type="button" aria-label="Scroll to top" title="Scroll to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>
+  </svg>
+</button>
+<script>
+(function(){
+  const btn=document.getElementById('toTop');
+  if(!btn) return;
+  const SHOW_AFTER=220, IDLE_AFTER=2600;
+  let idleTimer=null;
+  function isShown(){return btn.classList.contains('show');}
+  function hide(){clearTimeout(idleTimer);btn.classList.remove('show','idle');}
+  function wake(){
+    if(!isShown()) return;
+    clearTimeout(idleTimer);
+    btn.classList.remove('idle');
+    idleTimer=setTimeout(function(){ if(isShown()) btn.classList.add('idle'); }, IDLE_AFTER);
+  }
+  function onScroll(){
+    if(window.scrollY>SHOW_AFTER){ if(!isShown()) btn.classList.add('show'); wake(); }
+    else hide();
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll,{passive:true});
+  ['pointerdown','touchstart','mouseenter','mousemove','focusin'].forEach(function(t){
+    btn.addEventListener(t,wake,{passive:true});
+  });
+  btn.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); wake(); });
+  onScroll();
+})();
+</script>
 <!-- Floating teaching tools: Geometry Box · Dice · Timer (shared by every lesson) -->
 <script src="https://hanshanghao.github.io/Joy_English/teaching-tools.js" defer></script>
 </body>
