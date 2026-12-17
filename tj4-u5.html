@@ -1,0 +1,2929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fun Unit (1): Culture &amp; Festivals — Merry Christmas! (15-Minute Lesson)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --glass-section: rgba(255, 255, 255, 0.24);
+      --glass-card: rgba(255, 255, 255, 0.42);
+      --glass-border: rgba(255, 255, 255, 0.82);
+      --ink-main: #180b36;
+      --ink-soft: #2b1654;
+      --text-halo: 0 1px 2px rgba(255, 255, 255, 0.96), 0 0 8px rgba(255, 255, 255, 0.84);
+    }
+
+    body.sky-night,
+    body.sky-storm,
+    body.sky-heavy-snow {
+      --glass-section: rgba(255, 255, 255, 0.34);
+      --glass-card: rgba(255, 255, 255, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.90);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', 'Segoe UI', sans-serif;
+      color: var(--ink-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: #0c1738;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body.student-mode .teacher-cue { display: none !important; }
+
+    /* =====================================================
+       5 CHANGING SKIES: DAY, EVENING, NIGHT, RAINY STORM, HEAVY SNOW
+       ===================================================== */
+    .sky-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 2.6s ease-in-out;
+    }
+
+    .sky-day-bg {
+      background: linear-gradient(155deg, #60a5fa 0%, #bae6fd 42%, #e0f2fe 74%, #fef9c3 100%);
+      background-size: 220% 220%;
+      animation: skyDrift 24s ease-in-out infinite;
+      opacity: 1;
+    }
+
+    .sky-evening-bg {
+      background: linear-gradient(140deg, #fb923c 0%, #f472b6 36%, #a855f7 72%, #fde68a 100%);
+      background-size: 320% 320%;
+      animation: skyDrift 26s ease-in-out infinite;
+      opacity: 0;
+    }
+
+    .sky-night-bg {
+      background: linear-gradient(155deg, #060b24 0%, #101f4c 42%, #1d2b64 74%, #2c1654 100%);
+      background-size: 220% 220%;
+      animation: skyDrift 20s ease-in-out infinite;
+      opacity: 0;
+    }
+
+    .sky-storm-bg {
+      background: linear-gradient(160deg, #050817 0%, #111936 42%, #1b2845 72%, #24123b 100%);
+      background-size: 220% 220%;
+      animation: skyDrift 15s ease-in-out infinite;
+      opacity: 0;
+    }
+
+    .sky-snow-bg {
+      background: linear-gradient(160deg, #162e4d 0%, #274c77 45%, #4a779d 78%, #8bb4d6 100%);
+      background-size: 220% 220%;
+      animation: skyDrift 18s ease-in-out infinite;
+      opacity: 0;
+    }
+
+    body.sky-evening    .sky-day-bg     { opacity: 0; }
+    body.sky-evening    .sky-evening-bg { opacity: 1; }
+    body.sky-night      .sky-day-bg     { opacity: 0; }
+    body.sky-night      .sky-night-bg   { opacity: 1; }
+    body.sky-storm      .sky-day-bg     { opacity: 0; }
+    body.sky-storm      .sky-storm-bg   { opacity: 1; }
+    body.sky-heavy-snow .sky-day-bg     { opacity: 0; }
+    body.sky-heavy-snow .sky-snow-bg    { opacity: 1; }
+
+    @keyframes skyDrift {
+      0%   { background-position: 0% 30%; }
+      50%  { background-position: 100% 70%; }
+      100% { background-position: 0% 30%; }
+    }
+
+    /* =====================================================
+       WEATHER EFFECTS: SUN, MOON, AURORA, RAIN+LIGHTNING, HEAVY SNOW
+       ===================================================== */
+    .day-sun-fx {
+      position: fixed;
+      top: 5%;
+      right: 7%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 1;
+      transition: opacity 2s ease, transform 2.4s ease;
+    }
+    body.sky-evening .day-sun-fx { opacity: 0.78; transform: translateY(38px); }
+    body.sky-night .day-sun-fx,
+    body.sky-storm .day-sun-fx,
+    body.sky-heavy-snow .day-sun-fx { opacity: 0; }
+
+    .night-moon-fx {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 2.2s ease;
+    }
+    body.sky-night .night-moon-fx { opacity: 1; }
+
+    .aurora-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 25% 15%, rgba(74, 222, 128, 0.32), transparent 55%),
+                  radial-gradient(ellipse at 78% 18%, rgba(56, 189, 248, 0.32), transparent 55%);
+      animation: auroraPulse 7s ease-in-out infinite;
+    }
+
+    @keyframes auroraPulse {
+      0%, 100% { transform: scale(1); opacity: 0.55; }
+      50%      { transform: scale(1.08); opacity: 0.95; }
+    }
+
+    .snow-fx {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 2s ease;
+    }
+    body.sky-night      .snow-fx { opacity: 0.25; }
+    body.sky-heavy-snow .snow-fx { opacity: 1; }
+
+    .snowflake {
+      position: absolute;
+      top: -36px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 45%, rgba(224, 242, 254, 0.25) 100%);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.95);
+      animation: snowFall linear infinite;
+    }
+
+    @keyframes snowFall {
+      0%   { transform: translate(0, -5vh); opacity: 0; }
+      10%  { opacity: 0.95; }
+      90%  { opacity: 0.95; }
+      100% { transform: translate(42px, 112vh); opacity: 0; }
+    }
+
+    .storm-fx {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 1.8s ease;
+    }
+    body.sky-storm .storm-fx { opacity: 1; }
+
+    .lightning-flash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 18%, rgba(224, 242, 254, 0.85), rgba(147, 197, 253, 0.28) 55%, transparent 82%);
+      opacity: 0;
+      animation: skyFlash 5.5s infinite;
+    }
+
+    @keyframes skyFlash {
+      0%, 38%, 42%, 45%, 78%, 82%, 100% { opacity: 0; }
+      39%   { opacity: 0.88; }
+      40.5% { opacity: 0.16; }
+      43%   { opacity: 0.96; }
+      79.5% { opacity: 0.68; }
+    }
+
+    .bolt {
+      position: absolute;
+      top: -8px;
+      width: 105px;
+      height: 245px;
+      opacity: 0;
+      filter: drop-shadow(0 0 18px #fde047) drop-shadow(0 0 32px #38bdf8);
+    }
+
+    .bolt-1 { left: 11%; animation: boltStrike 5.5s infinite; }
+    .bolt-2 { left: 76%; width: 115px; animation: boltStrike 5.5s infinite 2.2s; }
+    .bolt-3 { left: 46%; width: 88px; animation: boltStrike 7s infinite 3.5s; }
+
+    @keyframes boltStrike {
+      0%, 38%, 44%, 100% { opacity: 0; transform: scaleY(0.85); }
+      39%   { opacity: 1; transform: scaleY(1.06); }
+      40.5% { opacity: 0.2; }
+      42.5% { opacity: 0.95; transform: scaleY(1); }
+    }
+
+    .rain-drop {
+      position: absolute;
+      top: -80px;
+      width: 2.5px;
+      height: 38px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(186, 230, 253, 0.92));
+      border-radius: 99px;
+      transform: rotate(14deg);
+      animation: rainFall linear infinite;
+    }
+
+    @keyframes rainFall {
+      0%   { transform: translate(0, -10vh) rotate(14deg); opacity: 0; }
+      10%  { opacity: 0.92; }
+      90%  { opacity: 0.92; }
+      100% { transform: translate(-18vw, 115vh) rotate(14deg); opacity: 0; }
+    }
+
+    /* =====================================================
+       FLYING CHRISTMAS OBJECTS & SANTA FLYING CART
+       ===================================================== */
+    .flying-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .sleigh-fly {
+      position: absolute;
+      left: -260px;
+      top: 8%;
+      animation: sleighAcross 18s linear infinite;
+      filter: drop-shadow(0 10px 18px rgba(15, 10, 40, 0.30));
+    }
+
+    .sleigh-fly-2 {
+      position: absolute;
+      right: -250px;
+      top: 66%;
+      animation: sleighAcrossLeft 24s linear infinite 6s;
+      filter: drop-shadow(0 10px 18px rgba(15, 10, 40, 0.28));
+    }
+
+    @keyframes sleighAcross {
+      0%   { transform: translate(-18vw, 6vh) rotate(-4deg); opacity: 0; }
+      8%   { opacity: 1; }
+      35%  { transform: translate(34vw, -4vh) rotate(3deg); }
+      70%  { transform: translate(78vw, 4vh) rotate(-3deg); }
+      92%  { opacity: 1; }
+      100% { transform: translate(120vw, -3vh) rotate(4deg); opacity: 0; }
+    }
+
+    @keyframes sleighAcrossLeft {
+      0%   { transform: translate(18vw, 4vh) rotate(4deg); opacity: 0; }
+      8%   { opacity: 1; }
+      38%  { transform: translate(-36vw, -5vh) rotate(-3deg); }
+      75%  { transform: translate(-84vw, 4vh) rotate(3deg); }
+      92%  { opacity: 1; }
+      100% { transform: translate(-124vw, -2vh) rotate(-4deg); opacity: 0; }
+    }
+
+    .fly-item {
+      position: absolute;
+      bottom: -110px;
+      user-select: none;
+      filter: drop-shadow(0 8px 14px rgba(15, 10, 40, 0.22));
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(0) translateX(0) rotate(0deg) scale(0.92); opacity: 0; }
+      12%  { opacity: 0.95; }
+      50%  { transform: translateY(-55vh) translateX(34px) rotate(10deg) scale(1.06); }
+      88%  { opacity: 0.95; }
+      100% { transform: translateY(-116vh) translateX(-24px) rotate(-10deg) scale(0.95); opacity: 0; }
+    }
+
+    .svg-swing { transform-box: fill-box; transform-origin: top center; animation: bellSwing 1.4s ease-in-out infinite; }
+    .svg-pulse { transform-box: fill-box; transform-origin: center; animation: starPulse 1.5s ease-in-out infinite; }
+
+    @keyframes bellSwing {
+      0%, 100% { transform: rotate(-10deg); }
+      50%      { transform: rotate(10deg); }
+    }
+
+    @keyframes starPulse {
+      0%, 100% { transform: scale(0.88); opacity: 0.84; }
+      50%      { transform: scale(1.16); opacity: 1; }
+    }
+
+    /* =====================================================
+       MAIN LAYOUT & TRANSPARENT GLASS CARDS
+       ===================================================== */
+    .page-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 20px 16px 86px;
+    }
+
+    .hero {
+      background: var(--glass-section);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border: 3px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(15, 10, 45, 0.16);
+      margin-bottom: 18px;
+      transition: background 2s ease, border-color 2s ease;
+    }
+
+    .hero-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+      font-weight: 700;
+      background: linear-gradient(90deg, #b91c1c, #047857, #c2410c, #be185d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 3px rgba(255, 255, 255, 0.96));
+      margin-bottom: 6px;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--ink-main);
+      text-shadow: var(--text-halo);
+      margin-bottom: 12px;
+    }
+
+    .timer-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.74);
+      border: 2.5px solid #ffffff;
+      border-radius: 20px;
+      padding: 10px 16px;
+      margin: 0 auto 14px;
+      max-width: 820px;
+      box-shadow: 0 5px 14px rgba(15, 10, 45, 0.10);
+    }
+
+    .timer-clock {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.65rem;
+      color: #b91c1c;
+      min-width: 78px;
+    }
+
+    .timer-progress-wrap {
+      flex: 1 1 180px;
+      height: 12px;
+      background: rgba(203, 213, 225, 0.75);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1.5px solid #ffffff;
+    }
+
+    .timer-progress-bar {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #16a34a, #f59e0b, #dc2626);
+      transition: width 0.5s linear;
+    }
+
+    .timer-phase-badge {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.92rem;
+      background: #dcfce7;
+      color: #166534;
+      border: 1.5px solid #16a34a;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .nav-pill {
+      font-family: 'Fredoka', sans-serif;
+      text-decoration: none;
+      color: #180b36;
+      background: rgba(255, 255, 255, 0.80);
+      border: 2.5px solid #ffffff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.91rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 10px rgba(15, 10, 45, 0.10);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-pill:hover { transform: translateY(-2px) scale(1.04); background: #ffffff; }
+    .nav-pill.coach-active { background: linear-gradient(135deg, #dc2626, #16a34a); color: #ffffff; }
+    .nav-pill.sky-btn-active { background: linear-gradient(135deg, #0b1638, #1d4ed8); color: #fde047; }
+
+    .ui-ico { width: 18px; height: 18px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+
+    /* =====================================================
+       BOOK PHOTO LOCK & EXPORT MANAGER (CANNOT BE DELETED)
+       ===================================================== */
+    .photo-manager {
+      background: var(--glass-section);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 2.5px solid rgba(22, 163, 74, 0.62);
+      border-radius: 22px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      text-shadow: var(--text-halo);
+    }
+
+    .photo-manager.hidden { display: none; }
+
+    .pm-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .pm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .pm-slot {
+      background: rgba(255, 255, 255, 0.68);
+      border: 2.5px solid #ffffff;
+      border-radius: 16px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .pm-slot:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.90); }
+    .pm-slot.loaded { border-color: #16a34a; background: rgba(220, 252, 231, 0.86); }
+
+    .pm-thumb {
+      width: 64px;
+      height: 46px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(22, 163, 74, 0.30);
+    }
+
+    .pm-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    .pm-label {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.86rem;
+      color: #180b36;
+      text-align: left;
+      line-height: 1.3;
+      text-shadow: none;
+    }
+
+    .lock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dcfce7;
+      color: #166534;
+      border: 2px solid #16a34a;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.84rem;
+      text-shadow: none;
+    }
+
+    .crop-frame {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 2.5px solid #ffffff;
+      background: #ffffff;
+      box-shadow: 0 6px 16px rgba(15, 10, 45, 0.14);
+    }
+
+    .crop-frame img.cropped-img {
+      position: absolute;
+      max-width: none;
+      display: none;
+      pointer-events: none;
+      image-rendering: -webkit-optimize-contrast;
+    }
+
+    .crop-frame.has-img img.cropped-img { display: block; }
+
+    .book-art-wrap { display: none; width: 100%; }
+    .svg-art-wrap  { display: flex; align-items: center; justify-content: center; width: 100%; }
+
+    body.use-book-art .book-art-wrap.ready { display: flex; align-items: center; justify-content: center; }
+    body.use-book-art .book-art-wrap.festival-book-panel.ready { display: block; }
+    body.use-book-art .svg-art-wrap.has-book-fallback { display: none; }
+
+    /* Teacher Cue Boxes */
+    .teacher-cue {
+      background: rgba(255, 251, 235, 0.90);
+      border: 2.5px solid #f59e0b;
+      border-left: 8px solid #dc2626;
+      border-radius: 18px;
+      padding: 13px 17px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(180, 83, 9, 0.12);
+    }
+
+    .cue-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.04rem;
+      color: #991b1b;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .cue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      font-size: 0.93rem;
+      line-height: 1.48;
+      color: #3b1d0a;
+      font-weight: 800;
+    }
+
+    .voice-picker-bar {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 2px dashed rgba(217, 119, 6, 0.35);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #431407;
+    }
+
+    .voice-select {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 10px;
+      border: 2px solid #f59e0b;
+      background: #ffffff;
+      color: #1e1b4b;
+      max-width: 230px;
+    }
+
+    /* Transparent Lesson Sections */
+    .lesson-section {
+      background: var(--glass-section);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border: 3px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 30px rgba(15, 10, 45, 0.12);
+      transition: background 2s ease, border-color 2s ease;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 3px dashed rgba(220, 38, 38, 0.42);
+    }
+
+    .section-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.42rem, 2.7vw, 1.82rem);
+      font-weight: 700;
+      color: #7f1d1d;
+      text-shadow: var(--text-halo);
+    }
+
+    .section-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .time-tag {
+      font-family: 'Fredoka', sans-serif;
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid #ffffff;
+      color: #166534;
+      padding: 5px 15px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    /* Section Card Audio ON / OFF Toggle Button */
+    .btn-sec-audio {
+      font-family: 'Fredoka', sans-serif;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 2.5px solid #ffffff;
+      background: linear-gradient(135deg, #16a34a, #059669);
+      color: #ffffff;
+      text-shadow: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.24);
+      transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-sec-audio:hover { transform: scale(1.05); }
+    .btn-sec-audio .ico-off { display: none; }
+
+    .btn-sec-audio.is-muted {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      box-shadow: 0 4px 10px rgba(220, 38, 38, 0.26);
+    }
+
+    .btn-sec-audio.is-muted .ico-on  { display: none; }
+    .btn-sec-audio.is-muted .ico-off { display: inline-block; }
+
+    .helper-note {
+      font-weight: 900;
+      font-size: 1.06rem;
+      color: var(--ink-main);
+      text-shadow: var(--text-halo);
+      margin-bottom: 14px;
+    }
+
+    .glass-card {
+      background: var(--glass-card);
+      border: 2.5px solid rgba(255, 255, 255, 0.88);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 8px 20px rgba(15, 10, 45, 0.10);
+      text-shadow: var(--text-halo);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 2s ease;
+    }
+
+    .glass-card:hover { transform: translateY(-2px); border-color: #ffffff; }
+
+    .g-art { color: #be123c; font-weight: 900; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+    .g-be  { color: #047857; font-weight: 900; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+    .g-s   { color: #6d28d9; font-weight: 900; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+
+    .btn-action {
+      font-family: 'Fredoka', sans-serif;
+      border: 2.5px solid #ffffff;
+      background: linear-gradient(135deg, #dc2626, #ea580c);
+      color: #ffffff;
+      text-shadow: none;
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+      transition: transform 0.18s ease;
+    }
+
+    .btn-action:hover { transform: scale(1.05); }
+    .btn-green { background: linear-gradient(135deg, #16a34a, #059669); box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25); }
+
+    /* =====================================================
+       STAGE 1: WARM-UP (2 MINS)
+       ===================================================== */
+    .calendar-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .cal-badge {
+      background: #ffffff;
+      border: 3px solid #dc2626;
+      border-radius: 18px;
+      width: 94px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.22);
+      text-shadow: none;
+    }
+
+    .cal-top { background: #dc2626; color: #ffffff; font-family: 'Fredoka', sans-serif; font-size: 0.88rem; padding: 4px; }
+    .cal-num { font-family: 'Fredoka', sans-serif; font-size: 2rem; color: #1e1b4b; padding: 6px; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .reveal-box {
+      display: none;
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.90);
+      border: 2.5px dashed #16a34a;
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.12rem;
+      color: #180b36;
+      text-shadow: none;
+      animation: popIn 0.25s ease;
+    }
+    .reveal-box.visible { display: block; }
+
+    @keyframes popIn {
+      from { transform: scale(0.92); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    /* =====================================================
+       STAGE 2: PART A VOCABULARY (4 MINS)
+       ===================================================== */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .vocab-card {
+      text-align: center;
+      border-top: 6px solid;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .vc-1 { border-top-color: #0284c7; }
+    .vc-2 { border-top-color: #16a34a; }
+    .vc-3 { border-top-color: #db2777; }
+    .vc-4 { border-top-color: #eab308; }
+
+    .vocab-num {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 4;
+      width: 30px;
+      height: 30px;
+      line-height: 30px;
+      border-radius: 50%;
+      background: #dc2626;
+      color: #ffffff;
+      text-shadow: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+    }
+
+    .vocab-art {
+      width: 100%;
+      height: 156px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.60);
+      border-radius: 16px;
+      border: 2px solid #ffffff;
+      margin-bottom: 10px;
+      padding: 6px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .vocab-art .crop-frame {
+      height: 140px;
+      width: auto;
+      max-width: 100%;
+    }
+
+    .vocab-word {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.56rem;
+      font-weight: 700;
+      color: #180b36;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .vocab-card.is-hidden .vocab-art,
+    .vocab-card.is-hidden .vocab-word {
+      filter: blur(16px);
+      opacity: 0.18;
+      transition: all 0.3s ease;
+    }
+
+    .vocab-card.is-hidden::after {
+      content: "? What's Missing?";
+      position: absolute;
+      top: 42%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.26rem;
+      background: #fde047;
+      color: #1e1b4b;
+      padding: 8px 14px;
+      border-radius: 14px;
+      border: 3px solid #dc2626;
+      text-shadow: none;
+    }
+
+    .word-token {
+      display: inline-block;
+      padding: 1px 4px;
+      border-radius: 8px;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+
+    .word-token.word-active {
+      background: #fde047;
+      transform: scale(1.12);
+      box-shadow: 0 3px 8px rgba(234, 179, 8, 0.5);
+    }
+
+    .audio-btn-row {
+      display: flex;
+      gap: 7px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .btn-mini-voice {
+      font-family: 'Fredoka', sans-serif;
+      border: 2px solid #ffffff;
+      background: rgba(255, 255, 255, 0.86);
+      color: #180b36;
+      text-shadow: none;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-mini-voice:hover { transform: scale(1.06); background: #ffffff; }
+
+    /* =====================================================
+       STAGE 3: LISTEN & CIRCLE IN FESTIVAL PHOTO (5 MINS)
+       ===================================================== */
+    .partb-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.65);
+      border: 2.5px solid #ffffff;
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .prompt-q-btn {
+      font-family: 'Fredoka', sans-serif;
+      border: 2.5px solid #ffffff;
+      background: rgba(255, 255, 255, 0.90);
+      color: #180b36;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.94rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .prompt-q-btn.active {
+      background: linear-gradient(135deg, #dc2626, #f59e0b);
+      color: #ffffff;
+      transform: scale(1.05);
+    }
+
+    .prompt-q-btn.done { background: #dcfce7; border-color: #16a34a; color: #166534; }
+
+    .festival-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+
+    .festival-box {
+      position: relative;
+      border-radius: 20px;
+      border: 3.5px solid #ffffff;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 24px rgba(15, 10, 45, 0.20);
+    }
+
+    .festival-book-panel { position: relative; width: 100%; }
+
+    .festival-book-panel .crop-frame {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .festival-overlay-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    .festival-svg-fallback { display: block; width: 100%; height: auto; }
+
+    .fest-hotspot { cursor: pointer; transition: filter 0.2s ease; }
+    .fest-hotspot:hover { filter: drop-shadow(0 0 10px #fde047); }
+
+    .circle-ring {
+      fill: none;
+      stroke: #16a34a;
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-dasharray: 960;
+      stroke-dashoffset: 960;
+      opacity: 0;
+      pointer-events: none;
+      filter: drop-shadow(0 0 6px #ffffff);
+    }
+
+    .circle-ring.circled { opacity: 1; animation: drawRing 0.55s ease forwards; }
+
+    @keyframes drawRing { to { stroke-dashoffset: 0; } }
+
+    .align-label { display: none; pointer-events: none; font-family: 'Fredoka', sans-serif; font-weight: 700; }
+    .festival-overlay-svg.aligning .fest-hotspot { cursor: grab; }
+    .festival-overlay-svg.aligning .fest-hotspot:active { cursor: grabbing; }
+    .festival-overlay-svg.aligning .circle-ring {
+      opacity: 0.95 !important;
+      stroke-dashoffset: 0 !important;
+      stroke: #f59e0b;
+      stroke-dasharray: 12 8;
+      animation: none !important;
+    }
+    .festival-overlay-svg.aligning .align-label { display: block; }
+
+    .fest-status {
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.22rem;
+      color: #180b36;
+      text-shadow: var(--text-halo);
+      margin-top: 12px;
+      min-height: 30px;
+    }
+
+    /* =====================================================
+       STAGE 4: SING ALONG & GIFT BOX CLOSURE GAME (4 MINS)
+       ===================================================== */
+    .song-card {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .song-lyric-line {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.38rem;
+      color: #180b36;
+      padding: 7px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .song-lyric-line:hover { background: rgba(255, 255, 255, 0.78); }
+    .song-lyric-line.singing {
+      background: #fef08a;
+      color: #991b1b;
+      transform: scale(1.03);
+      box-shadow: 0 4px 12px rgba(234, 179, 8, 0.4);
+    }
+
+    .score-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.65);
+      border: 2.5px solid #ffffff;
+      border-radius: 18px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .team-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.90);
+      padding: 6px 14px;
+      border-radius: 14px;
+      border: 2px solid #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.02rem;
+      text-shadow: none;
+    }
+
+    .score-val { font-size: 1.45rem; color: #dc2626; min-width: 24px; text-align: center; }
+
+    .btn-score {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: #166534;
+      color: #ffffff;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .num-pill {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.12rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #dc2626, #ea580c);
+      color: #ffffff;
+      text-shadow: none;
+      min-width: 124px;
+      text-align: center;
+    }
+
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .gift-box-card {
+      background: linear-gradient(180deg, #dc2626, #991b1b);
+      border: 3px solid #fde047;
+      border-radius: 20px;
+      padding: 16px 12px;
+      text-align: center;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.22s ease;
+      box-shadow: 0 8px 20px rgba(15, 10, 45, 0.22);
+    }
+
+    .gift-box-card:hover { transform: translateY(-4px) scale(1.02); }
+    .gift-box-card.opened { background: rgba(255, 255, 255, 0.90); color: #180b36; border-color: #16a34a; }
+
+    .quiz-panel {
+      display: none;
+      background: rgba(255, 255, 255, 0.90);
+      border: 3px solid #ffffff;
+      border-radius: 20px;
+      padding: 16px;
+      text-align: center;
+      animation: popIn 0.25s ease;
+      text-shadow: none;
+    }
+    .quiz-panel.visible { display: block; }
+
+    .quiz-choices {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .quiz-opt {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.12rem;
+      padding: 10px 20px;
+      border-radius: 14px;
+      border: 3px solid #16a34a;
+      background: #ffffff;
+      color: #180b36;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .quiz-opt:hover { transform: scale(1.05); background: #fef9c3; }
+    .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .quiz-opt.wrong   { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+    /* =====================================================
+       FLOATING QUICK ACTIONS (HOME + SCROLL TO TOP)
+       ===================================================== */
+    .floating-actions {
+      position: fixed;
+      right: max(18px, env(safe-area-inset-right));
+      bottom: max(18px, env(safe-area-inset-bottom));
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(18px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .floating-actions.is-visible { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    .floating-actions.is-visible.is-idle { opacity: 0.25; }
+    .floating-actions.is-visible.is-idle:hover,
+    .floating-actions.is-visible.is-idle:focus-within { opacity: 1; }
+
+    .fab {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border: 2.5px solid rgba(255, 255, 255, 0.88);
+      border-radius: 50%;
+      color: #fff;
+      cursor: pointer;
+      text-decoration: none;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 26px rgba(15, 10, 45, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.3s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .fab:hover { transform: translateY(-3px) scale(1.06); }
+    .fab svg { width: 26px; height: 26px; pointer-events: none; }
+    .fab-home { background: linear-gradient(135deg, #dc2626, #16a34a); }
+    .fab-top  { background: linear-gradient(135deg, #06b6d4, #3b82f6); }
+  </style>
+</head>
+<body class="use-book-art">
+
+  <!-- 5 Changing Skies: Day -> Evening -> Night -> Rainy Storm -> Heavy Winter Snow -->
+  <div class="sky-layer sky-day-bg" aria-hidden="true"></div>
+  <div class="sky-layer sky-evening-bg" aria-hidden="true"></div>
+  <div class="sky-layer sky-night-bg" aria-hidden="true"></div>
+  <div class="sky-layer sky-storm-bg" aria-hidden="true"></div>
+  <div class="sky-layer sky-snow-bg" aria-hidden="true"></div>
+
+  <!-- Day / Evening Sun -->
+  <div class="day-sun-fx" aria-hidden="true">
+    <svg class="svg-pulse" width="110" height="110" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="32" fill="#fde047" stroke="#facc15" stroke-width="4"/>
+      <circle cx="60" cy="60" r="46" fill="rgba(253, 224, 71, 0.28)"/>
+    </svg>
+  </div>
+
+  <!-- Starry Night Moon & Aurora -->
+  <div class="night-moon-fx" aria-hidden="true">
+    <div class="aurora-glow"></div>
+    <svg style="position:absolute; top:6%; right:7%; filter:drop-shadow(0 0 28px #fef08a);" width="115" height="115" viewBox="0 0 120 120">
+      <path d="M74 18 A42 42 0 1 0 102 82 A34 34 0 1 1 74 18 Z" fill="#fef08a"/>
+    </svg>
+  </div>
+
+  <!-- Heavy Winter Snowfall FX -->
+  <div class="snow-fx" id="snowFx" aria-hidden="true"></div>
+
+  <!-- Rainy Storm + Sky Lightning FX -->
+  <div class="storm-fx" id="stormFx" aria-hidden="true">
+    <div class="lightning-flash"></div>
+    <svg class="bolt bolt-1" viewBox="0 0 100 220" fill="none">
+      <polygon points="58,0 20,96 52,96 28,215 88,82 54,82" fill="#fef08a" stroke="#38bdf8" stroke-width="3"/>
+    </svg>
+    <svg class="bolt bolt-2" viewBox="0 0 100 220" fill="none">
+      <polygon points="45,0 12,104 46,104 20,218 82,88 50,88" fill="#fef9c3" stroke="#7dd3fc" stroke-width="3"/>
+    </svg>
+    <svg class="bolt bolt-3" viewBox="0 0 100 220" fill="none">
+      <polygon points="55,0 24,88 52,88 32,200 84,74 52,74" fill="#e0f2fe" stroke="#fde047" stroke-width="3"/>
+    </svg>
+  </div>
+
+  <!-- Flying Christmas Objects & Santa Flying Cart Behind Transparent Cards -->
+  <div class="flying-layer" aria-hidden="true">
+    <div class="sleigh-fly">
+      <svg width="240" height="86" viewBox="0 0 250 90">
+        <ellipse cx="192" cy="54" rx="19" ry="11" fill="#92400e"/>
+        <circle cx="212" cy="40" r="9.5" fill="#92400e"/>
+        <circle cx="221" cy="41" r="3.8" fill="#ef4444"/>
+        <path d="M209 30 L205 16 M209 24 L216 19 M215 30 L221 17" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="180" y1="64" x2="172" y2="77" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="202" y1="64" x2="210" y2="77" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="126" y1="50" x2="205" y2="44" stroke="#fde047" stroke-width="2" stroke-dasharray="4 3"/>
+        <path d="M36 74 Q88 80 138 70" stroke="#fde047" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+        <rect x="46" y="34" width="20" height="18" rx="3" fill="#22c55e" stroke="#ffffff" stroke-width="1.5"/>
+        <rect x="54" y="34" width="4" height="18" fill="#fde047"/>
+        <path d="M40 48 L124 48 Q128 68 106 68 L50 68 Q36 68 40 48 Z" fill="#dc2626" stroke="#fde047" stroke-width="2.5"/>
+        <circle cx="84" cy="34" r="11.5" fill="#fed7aa"/>
+        <path d="M73 36 Q84 53 95 36 Z" fill="#ffffff"/>
+        <polygon points="73,27 84,8 95,27" fill="#dc2626"/>
+        <rect x="72" y="24" width="24" height="5" rx="2.5" fill="#ffffff"/>
+        <circle cx="84" cy="8" r="4" fill="#ffffff"/>
+        <polygon class="svg-pulse" points="16,44 19,50 25,52 19,54 16,60 13,54 7,52 13,50" fill="#fde047"/>
+      </svg>
+    </div>
+
+    <div class="sleigh-fly-2">
+      <svg width="150" height="66" viewBox="0 0 160 70">
+        <path d="M32 56 Q80 62 126 54" stroke="#fde047" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M38 34 L118 34 Q122 52 104 52 L48 52 Q36 52 38 34 Z" fill="#16a34a" stroke="#fde047" stroke-width="2"/>
+        <rect x="56" y="18" width="18" height="16" rx="3" fill="#ec4899" stroke="#fff" stroke-width="1.5"/>
+        <rect x="82" y="14" width="20" height="20" rx="3" fill="#38bdf8" stroke="#fff" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <div class="fly-item" style="left: 8%; animation-duration: 16s; animation-delay: 0s;">
+      <svg class="svg-swing" width="58" height="66" viewBox="0 0 60 68">
+        <path d="M30 12 C18 12 14 28 10 46 L50 46 C46 28 42 12 30 12 Z" fill="#fbbf24" stroke="#b45309" stroke-width="2.5"/>
+        <circle cx="30" cy="50" r="6" fill="#d97706"/>
+        <ellipse cx="30" cy="10" rx="10" ry="5" fill="#dc2626"/>
+      </svg>
+    </div>
+
+    <div class="fly-item" style="left: 24%; animation-duration: 14s; animation-delay: 2s;">
+      <svg class="svg-pulse" width="54" height="54" viewBox="0 0 60 60">
+        <polygon points="30,4 37,22 56,22 41,34 46,53 30,42 14,53 19,34 4,22 23,22" fill="#fde047" stroke="#f59e0b" stroke-width="2.5"/>
+      </svg>
+    </div>
+
+    <div class="fly-item" style="left: 68%; animation-duration: 18s; animation-delay: 1s;">
+      <svg width="58" height="66" viewBox="0 0 60 68">
+        <path d="M18 14 L40 14 L40 44 Q40 58 24 58 L14 58 Q6 58 6 48 Q6 40 18 40 Z" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+        <rect x="15" y="8" width="28" height="10" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <polygon points="29,24 31,29 36,29 32,32 33,37 29,34 25,37 26,32 22,29 27,29" fill="#fde047"/>
+      </svg>
+    </div>
+
+    <div class="fly-item" style="left: 86%; animation-duration: 15s; animation-delay: 3.5s;">
+      <svg width="48" height="64" viewBox="0 0 50 68">
+        <path d="M32 26 A10 10 0 0 0 12 26 L12 58" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+        <path d="M32 26 A10 10 0 0 0 12 26 L12 58" fill="none" stroke="#ef4444" stroke-width="9" stroke-dasharray="8 8" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="fly-item" style="left: 46%; animation-duration: 19s; animation-delay: 4s;">
+      <svg width="52" height="56" viewBox="0 0 56 60">
+        <rect x="8" y="18" width="40" height="34" rx="5" fill="#ec4899" stroke="#ffffff" stroke-width="2"/>
+        <rect x="24" y="18" width="8" height="34" fill="#fde047"/>
+        <rect x="8" y="31" width="40" height="8" fill="#fde047"/>
+        <ellipse cx="22" cy="14" rx="8" ry="5" fill="#fde047"/>
+        <ellipse cx="34" cy="14" rx="8" ry="5" fill="#fde047"/>
+      </svg>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+
+    <!-- HERO + 15-MINUTE TEACHING TIMER -->
+    <header class="hero">
+      <h1 class="hero-title">Fun Unit (1): Culture &amp; Festivals — Merry Christmas!</h1>
+      <p class="hero-sub">Pages 42–43 • 15-Minute Interactive Lesson • Changing Weather &amp; Christmas Flyers</p>
+
+      <div class="timer-strip">
+        <span class="timer-clock" id="timerDisplay">15:00</span>
+        <div class="timer-progress-wrap">
+          <div class="timer-progress-bar" id="timerBar"></div>
+        </div>
+        <span class="timer-phase-badge" id="timerPhase">Ready: 15-Min Lesson</span>
+        <button class="btn-action btn-green" id="timerStartBtn" onclick="toggleDemoTimer()">Start 15:00</button>
+        <button class="nav-pill" onclick="resetDemoTimer()" style="padding:6px 12px;">Reset</button>
+      </div>
+
+      <nav class="quick-nav">
+        <a class="nav-pill" href="#stage1">1. Warm-up (2m)</a>
+        <a class="nav-pill" href="#stage2">2. Part A: Vocab (4m)</a>
+        <a class="nav-pill" href="#stage3">3. Listen &amp; Circle (5m)</a>
+        <a class="nav-pill" href="#stage4">4. Sing &amp; Game (4m)</a>
+        <button class="nav-pill" id="skyModeBtn" onclick="cycleSkyMode()">Sky: Auto</button>
+        <button class="nav-pill" id="artModeBtn" onclick="toggleArtMode()">Art: Book / SVG</button>
+        <button class="nav-pill coach-active" id="toggleCoachBtn" onclick="toggleCoachMode()">Teacher Plan: ON</button>
+        <button class="nav-pill" id="uploadNavBtn" onclick="togglePhotoBar()">Book Image Lock</button>
+      </nav>
+    </header>
+
+    <!-- NON-DELETABLE BOOK PHOTO LOCK & EXPORT -->
+    <section class="photo-manager" id="photoManager">
+      <div class="pm-head">
+        <div>
+          <strong style="font-family:'Fredoka',sans-serif; font-size:1.12rem; color:#166534;">
+            Book Image Auto-Crop &amp; Permanent Lock (Cannot Be Deleted)
+          </strong>
+          <div style="font-size:0.88rem; font-weight:800; color:#180b36;">
+            Select your <b>Merry Christmas (pp. 42–43)</b> screenshot once—all vocab cards, festival circles &amp; song tree auto-crop automatically!
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <span class="lock-pill" id="lockStatusBadge">Protected (No Delete)</span>
+          <button class="btn-action btn-green" id="exportLockedBtn" onclick="exportLockedHTML()" style="font-size:0.84rem;">Download Fixed HTML Copy</button>
+          <button class="nav-pill" onclick="togglePhotoBar()" style="font-size:0.82rem;">Hide</button>
+        </div>
+      </div>
+
+      <div class="pm-grid">
+        <div class="pm-slot" id="slot-bookSpread" onclick="pickBookPhoto()">
+          <div class="pm-thumb" id="thumb-bookSpread">
+            <svg width="32" height="24" viewBox="0 0 32 24" fill="none">
+              <rect x="2" y="2" width="13" height="20" rx="2" fill="#bae6fd" stroke="#16a34a" stroke-width="2"/>
+              <rect x="17" y="2" width="13" height="20" rx="2" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="pm-label">
+            <b>Christmas Book Spread (pp. 42–43)</b><br>
+            1-Click Auto-Crops Parts A, B &amp; C (Locked)
+          </div>
+        </div>
+      </div>
+      <input type="file" id="bookFileInput" accept="image/*" style="display:none;" />
+    </section>
+
+    <!-- TEACHER LESSON PLAN OVERVIEW & FRIENDLY VOICE PICKER -->
+    <aside class="teacher-cue">
+      <div class="cue-title">15-Minute Lesson Plan &amp; Friendly Voice Controls</div>
+      <div class="cue-grid">
+        <div><b>1. Warm-up (2m):</b> Activate prior knowledge with December 25th &amp; 3 clue cards. Keep classroom language natural!</div>
+        <div><b>2. Part A Vocab (4m):</b> Point to words + actions (<i>Santa Claus, bell, Christmas tree, Christmas stocking</i>) + <i>What's Missing?</i></div>
+        <div><b>3. Listen &amp; Circle (5m) + Sing &amp; Game (4m):</b> Practice <i>"Ho, ho, ho! Merry Christmas!"</i>, circle the 4 objects in the festival photo, sing <i>We Wish You a Merry Christmas</i>, &amp; open the 4 gift boxes!</div>
+      </div>
+      <div class="voice-picker-bar">
+        <span><b>Friendly Voices:</b></span>
+        <label>Female: <select class="voice-select" id="femaleVoiceSelect" onchange="manualSelectVoice('female', this.value)"></select></label>
+        <label>Male: <select class="voice-select" id="maleVoiceSelect" onchange="manualSelectVoice('male', this.value)"></select></label>
+        <button class="btn-mini-voice" onclick="speakText('Merry Christmas! It is a bell!', 'female')">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          Test Female
+        </button>
+        <button class="btn-mini-voice" onclick="speakText('Ho, ho, ho! Merry Christmas!', 'male')">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          Test Male
+        </button>
+      </div>
+    </aside>
+
+    <!-- =====================================================
+         STAGE 1: WARM-UP (2 MINUTES)
+         ===================================================== -->
+    <section class="lesson-section" id="stage1">
+      <div class="section-head">
+        <h2 class="section-title">1. Warm-up: When Is Christmas?</h2>
+        <div class="section-meta">
+          <span class="time-tag">0:00 – 2:00 (2 Mins)</span>
+          <button type="button" class="btn-sec-audio" data-section="stage1" onclick="toggleSectionAudio('stage1', this)" title="Toggle Audio ON/OFF" aria-label="Toggle Audio ON/OFF for Warm-up" aria-pressed="false">
+            <svg class="ui-ico ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg class="ui-ico ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+            <span class="sec-audio-lbl">Audio ON</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="teacher-cue">
+        <div class="cue-title">Teacher Script — Warm-up</div>
+        <div class="cue-grid">
+          <div><b>Say:</b> <i>"Good morning everyone! Look at the calendar—December 25th! What holiday is it?"</i></div>
+          <div><b>Guide:</b> Let students guess freely first, then tap each card to reveal the clue &amp; voice!</div>
+        </div>
+      </div>
+
+      <div class="calendar-banner glass-card">
+        <div class="cal-badge">
+          <div class="cal-top">DECEMBER</div>
+          <div class="cal-num">25</div>
+        </div>
+        <div style="text-align:left;">
+          <div style="font-family:'Fredoka',sans-serif; font-size:1.7rem; color:#180b36;">
+            When <span class="g-be">is</span> Christmas?
+          </div>
+          <div style="font-size:1.12rem; font-weight:900; color:#991b1b; margin-bottom:6px;">
+            It<span class="g-s">'s</span> on December 25th! Families decorate trees, ring bells &amp; share gifts!
+          </div>
+          <button class="btn-mini-voice" onclick="speakText('When is Christmas? It is on December 25th!', 'female', null, 'stage1')">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            Listen
+          </button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="glass-card" style="text-align:center;">
+          <svg width="80" height="72" viewBox="0 0 80 72" style="margin-bottom:6px;">
+            <circle cx="40" cy="42" r="18" fill="#fed7aa"/>
+            <path d="M22 44 Q40 68 58 44 Z" fill="#ffffff"/>
+            <polygon points="21,30 40,6 59,30" fill="#dc2626"/>
+            <rect x="20" y="27" width="40" height="7" rx="3.5" fill="#ffffff"/>
+            <circle cx="40" cy="7" r="4.5" fill="#ffffff"/>
+          </svg>
+          <h3 style="font-family:'Fredoka',sans-serif; font-size:1.22rem; margin-bottom:8px;">1. Who brings Christmas gifts?</h3>
+          <button class="btn-action" onclick="toggleReveal(this, 'Santa Claus! Ho, ho, ho!', 'male', 'stage1')">See &amp; Hear</button>
+          <div class="reveal-box">Santa Claus! ("Ho, ho, ho!")</div>
+        </article>
+
+        <article class="glass-card" style="text-align:center;">
+          <svg width="80" height="72" viewBox="0 0 80 72" style="margin-bottom:6px;">
+            <rect x="35" y="56" width="10" height="12" fill="#78350f"/>
+            <polygon points="40,10 14,58 66,58" fill="#16a34a" stroke="#15803d" stroke-width="2"/>
+            <polygon points="40,2 43,9 50,9 44,13 46,20 40,16 34,20 36,13 30,9 37,9" fill="#fde047"/>
+            <circle cx="34" cy="38" r="3.5" fill="#ef4444"/>
+            <circle cx="47" cy="45" r="3.5" fill="#fde047"/>
+          </svg>
+          <h3 style="font-family:'Fredoka',sans-serif; font-size:1.22rem; margin-bottom:8px;">2. What do we decorate?</h3>
+          <button class="btn-action" onclick="toggleReveal(this, 'A Christmas tree with bells and stockings!', 'female', 'stage1')">See &amp; Hear</button>
+          <div class="reveal-box"><span class="g-art">A</span> Christmas tree!</div>
+        </article>
+
+        <article class="glass-card" style="text-align:center;">
+          <svg width="80" height="72" viewBox="0 0 80 72" style="margin-bottom:6px;">
+            <rect x="18" y="24" width="44" height="36" rx="5" fill="#ec4899" stroke="#ffffff" stroke-width="2"/>
+            <rect x="36" y="24" width="8" height="36" fill="#fde047"/>
+            <rect x="18" y="38" width="44" height="8" fill="#fde047"/>
+            <ellipse cx="32" cy="18" rx="9" ry="5" fill="#fde047"/>
+            <ellipse cx="48" cy="18" rx="9" ry="5" fill="#fde047"/>
+          </svg>
+          <h3 style="font-family:'Fredoka',sans-serif; font-size:1.22rem; margin-bottom:8px;">3. What do we say?</h3>
+          <button class="btn-action" onclick="toggleReveal(this, 'Merry Christmas!', 'female', 'stage1')">See &amp; Hear</button>
+          <div class="reveal-box">"Merry Christmas!"</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         STAGE 2: PART A VOCABULARY (4 MINUTES)
+         ===================================================== -->
+    <section class="lesson-section" id="stage2">
+      <div class="section-head">
+        <h2 class="section-title">2. Part A: Listen, Point, and Say (CD1 33)</h2>
+        <div class="section-meta">
+          <span class="time-tag">2:00 – 6:00 (4 Mins)</span>
+          <button type="button" class="btn-sec-audio" data-section="stage2" onclick="toggleSectionAudio('stage2', this)" title="Toggle Audio ON/OFF" aria-label="Toggle Audio ON/OFF for Part A Vocabulary" aria-pressed="false">
+            <svg class="ui-ico ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg class="ui-ico ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+            <span class="sec-audio-lbl">Audio ON</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="teacher-cue">
+        <div class="cue-title">Teacher Script — Part A Vocabulary + What's Missing?</div>
+        <div class="cue-grid">
+          <div><b>1. Point &amp; Say:</b> Click <b>Point &amp; Say</b>, point to the words, look back at students, and act out each word!</div>
+          <div><b>2. Mini-Game:</b> Say <i>"Close your eyes!"</i> -> Tap <b>Hide 1 Card</b> -> Say <i>"Open your eyes! What's missing?"</i></div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+        <p class="helper-note" style="margin:0;">Tap <b>Point &amp; Say</b> to highlight words &amp; repeat with the action!</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-action" onclick="hideRandomVocab()">Hide 1 Card (What's Missing?)</button>
+          <button class="btn-action btn-green" onclick="showAllVocab()">Show All</button>
+        </div>
+      </div>
+
+      <div class="vocab-grid">
+        <!-- 1. Santa Claus -->
+        <article class="glass-card vocab-card vc-1">
+          <span class="vocab-num">1</span>
+          <div class="vocab-art" onclick="pointWords(this.closest('.vocab-card'), 'Santa Claus', 'male', 'stage2')">
+            <div class="book-art-wrap" data-artgroup="v-santa">
+              <div class="crop-frame" data-spread-crop="0.018,0.194,0.118,0.430">
+                <img class="cropped-img" alt="Santa Claus" />
+              </div>
+            </div>
+            <div class="svg-art-wrap has-book-fallback" data-artgroup="v-santa">
+              <svg width="110" height="120" viewBox="0 0 110 120">
+                <rect x="20" y="66" width="70" height="46" rx="14" fill="#dc2626"/>
+                <rect x="20" y="88" width="70" height="10" fill="#1e293b"/>
+                <rect x="47" y="86" width="16" height="14" rx="3" fill="#fbbf24"/>
+                <circle cx="55" cy="48" r="22" fill="#fed7aa"/>
+                <path d="M33 50 Q55 82 77 50 Z" fill="#ffffff"/>
+                <circle cx="48" cy="44" r="2.5" fill="#1e1b4b"/>
+                <circle cx="62" cy="44" r="2.5" fill="#1e1b4b"/>
+                <circle cx="55" cy="50" r="4" fill="#f87171"/>
+                <polygon points="32,34 55,6 78,34" fill="#dc2626"/>
+                <rect x="30" y="30" width="50" height="9" rx="4.5" fill="#ffffff"/>
+                <circle cx="55" cy="8" r="6" fill="#ffffff"/>
+              </svg>
+            </div>
+          </div>
+          <div class="vocab-word">
+            <span class="word-token">Santa</span> <span class="word-token">Claus</span>
+          </div>
+          <div style="font-weight:900; color:#0369a1; font-size:0.92rem;">Action: Pat big belly "Ho, ho, ho!"</div>
+          <div class="audio-btn-row">
+            <button class="btn-mini-voice" onclick="speakText('Santa Claus', 'female', null, 'stage2')">
+              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Female
+            </button>
+            <button class="btn-mini-voice" onclick="speakText('Santa Claus', 'male', null, 'stage2')">
+              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Male
+            </button>
+            <button class="btn-mini-voice" onclick="pointWords(this.closest('.vocab-card'), 'Santa Claus', 'male', 'stage2')">Point &amp; Say</button>
+          </div>
+        </article>
+
+        <!-- 2. bell -->
+        <article class="glass-card vocab-card vc-2">
+          <span class="vocab-num">2</span>
+          <div class="vocab-art" onclick="pointWords(this.closest('.vocab-card'), 'bell', 'female', 'stage2')">
+            <div class="book-art-wrap" data-artgroup="v-bell">
+              <div class="crop-frame" data-spread-crop="0.122,0.232,0.218,0.470">
+                <img class="cropped-img" alt="bell" />
+              </div>
+            </div>
+            <div class="svg-art-wrap has-book-fallback" data-artgroup="v-bell">
+              <svg class="svg-swing" width="104" height="114" viewBox="0 0 110 120">
+                <path d="M55 24 C32 24 26 52 18 82 L92 82 C84 52 78 24 55 24 Z" fill="#fbbf24" stroke="#b45309" stroke-width="3"/>
+                <circle cx="55" cy="90" r="10" fill="#d97706"/>
+                <polygon points="36,16 55,26 36,36" fill="#dc2626"/>
+                <polygon points="74,16 55,26 74,36" fill="#dc2626"/>
+                <circle cx="55" cy="26" r="6" fill="#ef4444"/>
+              </svg>
+            </div>
+          </div>
+          <div class="vocab-word"><span class="word-token">bell</span></div>
+          <div style="font-weight:900; color:#15803d; font-size:0.92rem;">Action: Ring a bell "Ding, dong!"</div>
+          <div class="audio-btn-row">
+            <button class="btn-mini-voice" onclick="speakText('bell', 'female', null, 'stage2')">
+              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Female
+            </button>
+            <button class="btn-mini-voice" onclick="speakText('bell', 'male', null, 'stage2')">
+              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Male
+            </button>
+            <button class="btn-mini-voice" onclick="pointWords(this.closest('.vocab-card'), 'bell', 'female', 'stage2')">Point &amp; Say</button>
+          </div>
+        </article>
+
+        <!-- 3. Christmas tree -->
+        <article class="glass-card vocab-card vc-3">
+          <span class="vocab-num">3</span>
+          <div class="vocab-art" onclick="pointWords(this.closest('.vocab-card'), 'Christmas tree', 'female', 'stage2')">
+            <div class="book-art-wrap" data-artgroup="v-tree">
+              <div class="crop-frame" data-spread-crop="0.222,0.205,0.320,0.432">
+                <img class="cropped-img" alt="Christmas tree" />
+              </div>
+            </div>
+            <div class="svg-art-wrap has-book-fallback" data-artgroup="v-tree">
+              <svg width="104" height="122" viewBox="0 0 110 126">
+                <rect x="46" y="96" width="18" height="22" rx="3" fill="#78350f"/>
+                <polygon points="55,14 18,98 92,98" fill="#16a34a" stroke="#15803d" stroke-width="2.5"/>
+                <polygon points="55,4 59,13 69,13 61,19 64,28 55,22 46,28 49,19 41,13 51,13" fill="#fde047"/>
+                <circle cx="44" cy="54" r="5" fill="#ef4444"/>
+                <circle cx="66" cy="64" r="5" fill="#38bdf8"/>
+                <circle cx="40" cy="80" r="5" fill="#fde047"/>
+                <circle cx="70" cy="84" r="5" fill="#f472b6"/>
+              </svg>
+            </div>
+          </div>
+          <div class="vocab-word">
+            <span class="word-token">Christmas</span> <span class="word-token">tree</span>
+          </div>
+          <div style="font-weight:900; color:#be185d; font-size:0.92rem;">Action: Make a tall triangle tree!</div>
+          <div class="audio-btn-row">
+            <button class="btn-mini-voice" onclick="speakText('Christmas tree', 'female', null, 'stage2')">
+              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Female
+            </button>
+            <button class="btn-mini-voice" onclick="speakText('Christmas tree', 'male', null, 'stage2')">
+              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Male
+            </button>
+            <button class="btn-mini-voice" onclick="pointWords(this.closest('.vocab-card'), 'Christmas tree', 'female', 'stage2')">Point &amp; Say</button>
+          </div>
+        </article>
+
+        <!-- 4. Christmas stocking -->
+        <article class="glass-card vocab-card vc-4">
+          <span class="vocab-num">4</span>
+          <div class="vocab-art" onclick="pointWords(this.closest('.vocab-card'), 'Christmas stocking', 'male', 'stage2')">
+            <div class="book-art-wrap" data-artgroup="v-stocking">
+              <div class="crop-frame" data-spread-crop="0.324,0.220,0.425,0.452">
+                <img class="cropped-img" alt="Christmas stocking" />
+              </div>
+            </div>
+            <div class="svg-art-wrap has-book-fallback" data-artgroup="v-stocking">
+              <svg width="104" height="118" viewBox="0 0 110 120">
+                <path d="M40 28 L76 28 L76 76 Q76 102 48 102 L30 102 Q16 102 16 84 Q16 68 40 68 Z" fill="#2563eb" stroke="#1d4ed8" stroke-width="2.5"/>
+                <rect x="35" y="16" width="46" height="18" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                <polygon points="58,46 61,54 70,54 63,59 65,67 58,62 51,67 53,59 46,54 55,54" fill="#fde047"/>
+                <polygon points="36,76 38,82 44,82 39,86 41,92 36,88 31,92 33,86 28,82 34,82" fill="#fde047"/>
+              </svg>
+            </div>
+          </div>
+          <div class="vocab-word">
+            <span class="word-token">Christmas</span> <span class="word-token">stocking</span>
+          </div>
+          <div style="font-weight:900; color:#b45309; font-size:0.92rem;">Action: Hang a stocking on the tree!</div>
+          <div class="audio-btn-row">
+            <button class="btn-mini-voice" onclick="speakText('Christmas stocking', 'female', null, 'stage2')">
+              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Female
+            </button>
+            <button class="btn-mini-voice" onclick="speakText('Christmas stocking', 'male', null, 'stage2')">
+              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Male
+            </button>
+            <button class="btn-mini-voice" onclick="pointWords(this.closest('.vocab-card'), 'Christmas stocking', 'male', 'stage2')">Point &amp; Say</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         STAGE 3: LISTEN & CIRCLE IN FESTIVAL PHOTO (5 MINUTES)
+         ===================================================== -->
+    <section class="lesson-section" id="stage3">
+      <div class="section-head">
+        <h2 class="section-title">3. Part B &amp; C: Listen &amp; Circle in the Festival Photo!</h2>
+        <div class="section-meta">
+          <span class="time-tag">6:00 – 11:00 (5 Mins)</span>
+          <button type="button" class="btn-sec-audio" data-section="stage3" onclick="toggleSectionAudio('stage3', this)" title="Toggle Audio ON/OFF" aria-label="Toggle Audio ON/OFF for Listen and Circle" aria-pressed="false">
+            <svg class="ui-ico ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg class="ui-ico ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+            <span class="sec-audio-lbl">Audio ON</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="teacher-cue">
+        <div class="cue-title">
+          Teacher Script — Festival Activity (Part B "Ho, ho, ho!" + Listen &amp; Circle)
+          <button class="btn-action" id="alignFestBtn" onclick="toggleAlignMode()" style="font-size:0.80rem; padding:4px 11px;">Adjust Circle Positions</button>
+          <button class="btn-action btn-green" id="resetAlignBtn" onclick="resetFestPositions()" style="display:none; font-size:0.80rem; padding:4px 11px;">Reset Positions</button>
+        </div>
+        <div class="cue-grid">
+          <div><b>1. Part B Dialogue:</b> Point to Santa waving in the snow &amp; practice <i>"Ho, ho, ho... Merry Christmas!"</i> together!</div>
+          <div><b>2. Listen &amp; Circle:</b> Tap <b>1–4 Listen</b> -> Students touch the matching item directly on the festival photos (<i>Santa Claus, bell, Christmas tree, Christmas stocking</i>)!</div>
+        </div>
+      </div>
+
+      <div class="partb-toolbar">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <button class="prompt-q-btn active" id="fq-0" onclick="selectFestPrompt(0)">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            1. Listen
+          </button>
+          <button class="prompt-q-btn" id="fq-1" onclick="selectFestPrompt(1)">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            2. Listen
+          </button>
+          <button class="prompt-q-btn" id="fq-2" onclick="selectFestPrompt(2)">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            3. Listen
+          </button>
+          <button class="prompt-q-btn" id="fq-3" onclick="selectFestPrompt(3)">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            4. Listen
+          </button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-action" onclick="speakText('Ho, ho, ho! Merry Christmas!', 'male', null, 'stage3')">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            Ho, ho, ho! Merry Christmas!
+          </button>
+          <button class="btn-action btn-green" onclick="resetFestCircles()">Reset Circles</button>
+        </div>
+      </div>
+
+      <div class="festival-grid">
+        <!-- LEFT FESTIVAL SCENE (Part B: Santa Claus & Reindeer) -->
+        <div class="festival-box">
+          <div class="book-art-wrap festival-book-panel" data-artgroup="fest-left">
+            <div class="crop-frame" data-spread-crop="0.000,0.535,0.502,0.995">
+              <img class="cropped-img" alt="Santa Claus Festival Scene" />
+            </div>
+            <svg class="festival-overlay-svg" id="festLeftSvg" viewBox="0 0 500 320" preserveAspectRatio="none">
+              <g class="fest-hotspot" data-item="santa">
+                <ellipse class="hit-area" cx="132" cy="178" rx="115" ry="132" fill="transparent"/>
+                <ellipse class="circle-ring circle-santa" cx="132" cy="178" rx="108" ry="125"/>
+                <text class="align-label" x="132" y="183" text-anchor="middle" fill="#b91c1c" font-size="20" stroke="#fff" stroke-width="5" paint-order="stroke">Santa Claus</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="svg-art-wrap has-book-fallback" data-artgroup="fest-left">
+            <svg class="festival-svg-fallback" viewBox="0 0 500 320">
+              <rect width="500" height="320" fill="#1e3a8a"/>
+              <path d="M0 240 Q250 205 500 245 L500 320 L0 320 Z" fill="#f8fafc"/>
+              <circle cx="290" cy="48" r="16" fill="#fef08a"/>
+              <circle cx="300" cy="42" r="14" fill="#1e3a8a"/>
+              <ellipse cx="380" cy="215" rx="28" ry="18" fill="#92400e"/>
+              <circle cx="408" cy="190" r="13" fill="#92400e"/>
+              <path d="M398 175 L392 158 M412 175 L418 158" stroke="#fde68a" stroke-width="3"/>
+              <g class="fest-hotspot" onclick="checkFestClick('santa')">
+                <ellipse cx="135" cy="185" rx="105" ry="120" fill="transparent"/>
+                <ellipse cx="135" cy="240" rx="85" ry="70" fill="#dc2626"/>
+                <circle cx="135" cy="145" r="44" fill="#fed7aa"/>
+                <path d="M90 150 Q135 215 180 150 Z" fill="#ffffff"/>
+                <polygon points="88,118 135,62 182,118" fill="#dc2626"/>
+                <rect x="84" y="110" width="102" height="16" rx="8" fill="#ffffff"/>
+                <circle cx="120" cy="138" r="4" fill="#1e1b4b"/>
+                <circle cx="150" cy="138" r="4" fill="#1e1b4b"/>
+                <circle cx="135" cy="150" r="7" fill="#f87171"/>
+                <ellipse class="circle-ring circle-santa" cx="135" cy="175" rx="102" ry="118"/>
+              </g>
+              <rect x="210" y="255" width="230" height="44" rx="22" fill="#fef08a"/>
+              <text x="325" y="282" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" fill="#1e1b4b">Ho, ho, ho... Merry Christmas!</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- RIGHT FESTIVAL SCENE (Part C: Christmas Tree, Bell, Christmas Stocking) -->
+        <div class="festival-box">
+          <div class="book-art-wrap festival-book-panel" data-artgroup="fest-right">
+            <div class="crop-frame" data-spread-crop="0.515,0.115,0.995,0.995">
+              <img class="cropped-img" alt="Christmas Tree Celebration Scene" />
+            </div>
+            <svg class="festival-overlay-svg" id="festRightSvg" viewBox="0 0 500 600" preserveAspectRatio="none">
+              <g class="fest-hotspot" data-item="tree">
+                <ellipse class="hit-area" cx="271" cy="249" rx="135" ry="152" fill="transparent"/>
+                <ellipse class="circle-ring circle-tree" cx="271" cy="249" rx="128" ry="145"/>
+                <text class="align-label" x="271" y="254" text-anchor="middle" fill="#15803d" font-size="20" stroke="#fff" stroke-width="5" paint-order="stroke">Christmas tree</text>
+              </g>
+              <g class="fest-hotspot" data-item="bell">
+                <ellipse class="hit-area" cx="458" cy="230" rx="48" ry="50" fill="transparent"/>
+                <ellipse class="circle-ring circle-bell" cx="458" cy="230" rx="42" ry="44"/>
+                <text class="align-label" x="458" y="234" text-anchor="middle" fill="#b45309" font-size="18" stroke="#fff" stroke-width="5" paint-order="stroke">bell</text>
+              </g>
+              <g class="fest-hotspot" data-item="stocking">
+                <ellipse class="hit-area" cx="385" cy="295" rx="44" ry="48" fill="transparent"/>
+                <ellipse class="circle-ring circle-stocking" cx="385" cy="295" rx="38" ry="42"/>
+                <text class="align-label" x="385" y="299" text-anchor="middle" fill="#1d4ed8" font-size="17" stroke="#fff" stroke-width="5" paint-order="stroke">stocking</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="svg-art-wrap has-book-fallback" data-artgroup="fest-right">
+            <svg class="festival-svg-fallback" viewBox="0 0 500 540">
+              <rect width="500" height="540" fill="#fef3c7"/>
+              <g class="fest-hotspot" onclick="checkFestClick('tree')">
+                <rect x="215" y="420" width="55" height="80" fill="#78350f"/>
+                <polygon points="242,60 80,425 405,425" fill="#84cc16" stroke="#4d7c0f" stroke-width="4"/>
+                <polygon points="242,18 255,46 286,46 261,64 270,92 242,74 214,92 223,64 198,46 229,46" fill="#fde047"/>
+                <ellipse class="circle-ring circle-tree" cx="242" cy="240" rx="135" ry="155"/>
+              </g>
+              <g class="fest-hotspot" onclick="checkFestClick('bell')">
+                <ellipse cx="445" cy="252" rx="44" ry="48" fill="transparent"/>
+                <path d="M445 215 C424 215 418 242 412 272 L478 272 C472 242 466 215 445 215 Z" fill="#fbbf24" stroke="#b45309" stroke-width="3"/>
+                <circle cx="445" cy="278" r="8" fill="#d97706"/>
+                <ellipse class="circle-ring circle-bell" cx="445" cy="248" rx="44" ry="48"/>
+              </g>
+              <g class="fest-hotspot" onclick="checkFestClick('stocking')">
+                <ellipse cx="385" cy="316" rx="40" ry="46" fill="transparent"/>
+                <path d="M372 288 L404 288 L404 328 Q404 348 380 348 L366 348 Q354 348 354 334 Q354 320 372 320 Z" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+                <rect x="368" y="280" width="38" height="12" rx="4" fill="#dc2626"/>
+                <ellipse class="circle-ring circle-stocking" cx="382" cy="314" rx="40" ry="44"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="fest-status" id="festStatus">
+        Tap <b>1. Listen</b> above, then touch the matching item in the festival photo!
+      </div>
+    </section>
+
+    <!-- =====================================================
+         STAGE 4: SING ALONG & CLOSURE GIFT GAME (4 MINUTES)
+         ===================================================== -->
+    <section class="lesson-section" id="stage4">
+      <div class="section-head">
+        <h2 class="section-title">4. Part C Sing Along &amp; Gift Box Game (CD1 35–36)</h2>
+        <div class="section-meta">
+          <span class="time-tag">11:00 – 15:00 (4 Mins)</span>
+          <button type="button" class="btn-sec-audio" data-section="stage4" onclick="toggleSectionAudio('stage4', this)" title="Toggle Audio ON/OFF" aria-label="Toggle Audio ON/OFF for Sing Along and Gift Game" aria-pressed="false">
+            <svg class="ui-ico ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg class="ui-ico ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+            <span class="sec-audio-lbl">Audio ON</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="teacher-cue">
+        <div class="cue-title">Teacher Script — Sing Along + Closure Team Game</div>
+        <div class="cue-grid">
+          <div><b>Part A — Sing Along (2m):</b> Click <b>Play Song &amp; Sing Along</b>, point to each glowing line, and wave hands happily!</div>
+          <div><b>Part B — Gift Box Game (2m):</b> Divide into <b>Team Santa</b> &amp; <b>Team Reindeer</b> (Numbers 1–4). Tap a gift -> Everyone listens -> Call a Number -> Win stars!</div>
+        </div>
+      </div>
+
+      <div class="song-card glass-card">
+        <div>
+          <h3 style="font-family:'Fredoka',sans-serif; font-size:1.52rem; color:#b91c1c; margin-bottom:10px;">
+            We Wish You a Merry Christmas
+          </h3>
+          <div class="song-lyric-line" id="lyric-0" onclick="speakText('We wish you a merry Christmas.', 'female', null, 'stage4')">
+            We wish you a merry Christmas.
+          </div>
+          <div class="song-lyric-line" id="lyric-1" onclick="speakText('We wish you a merry Christmas.', 'male', null, 'stage4')">
+            We wish you a merry Christmas.
+          </div>
+          <div class="song-lyric-line" id="lyric-2" onclick="speakText('We wish you a merry Christmas, and a happy New Year!', 'female', null, 'stage4')">
+            We wish you a merry Christmas,<br>And a happy New Year!
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+            <button class="btn-action" onclick="playSongAndLyrics()">
+              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Play Song &amp; Sing Along
+            </button>
+            <button class="btn-action btn-green" onclick="speakText('We wish you a merry Christmas! We wish you a merry Christmas! And a happy New Year!', 'female', null, 'stage4')">
+              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Read Full Song
+            </button>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:center;">
+          <div class="book-art-wrap" data-artgroup="song-crop" style="max-width:320px;">
+            <div class="crop-frame" data-spread-crop="0.615,0.250,0.920,0.680">
+              <img class="cropped-img" alt="We Wish You a Merry Christmas Song Tree" />
+            </div>
+          </div>
+          <div class="svg-art-wrap has-book-fallback" data-artgroup="song-crop">
+            <svg width="240" height="200" viewBox="0 0 240 200">
+              <polygon points="120,20 35,178 205,178" fill="#84cc16" stroke="#4d7c0f" stroke-width="4"/>
+              <polygon points="120,4 128,22 148,22 132,34 138,52 120,41 102,52 108,34 92,22 112,22" fill="#fde047"/>
+              <text x="120" y="92" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" font-weight="bold" fill="#b91c1c" stroke="#fff" stroke-width="4" paint-order="stroke">We Wish You</text>
+              <text x="120" y="116" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" font-weight="bold" fill="#b91c1c" stroke="#fff" stroke-width="4" paint-order="stroke">a Merry Christmas</text>
+              <text x="120" y="152" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" font-weight="bold" fill="#1e1b4b">And a happy New Year!</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Closure Present Box Team Game -->
+      <div class="score-bar">
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <div class="team-box">
+            <span>Team Santa:</span>
+            <button class="btn-score" onclick="addGiftScore('A', -1)">-</button>
+            <span class="score-val" id="scoreA">0</span>
+            <button class="btn-score" onclick="addGiftScore('A', 1)">+</button>
+          </div>
+          <div class="team-box">
+            <span>Team Reindeer:</span>
+            <button class="btn-score" onclick="addGiftScore('B', -1)">-</button>
+            <span class="score-val" id="scoreB">0</span>
+            <button class="btn-score" onclick="addGiftScore('B', 1)">+</button>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <button class="btn-action" onclick="callGiftNum()">Call Number (1–4)</button>
+          <div class="num-pill" id="giftNumPill">Number: ?</div>
+        </div>
+      </div>
+
+      <div class="gifts-grid">
+        <div class="gift-box-card" onclick="openGiftBox(0, this)">
+          <svg width="64" height="64" viewBox="0 0 64 64">
+            <rect x="10" y="20" width="44" height="36" rx="5" fill="#0284c7" stroke="#fde047" stroke-width="2.5"/>
+            <rect x="28" y="20" width="8" height="36" fill="#fde047"/>
+            <rect x="10" y="34" width="44" height="8" fill="#fde047"/>
+            <ellipse cx="24" cy="14" rx="9" ry="5" fill="#fde047"/>
+            <ellipse cx="40" cy="14" rx="9" ry="5" fill="#fde047"/>
+          </svg>
+          <div style="font-family:'Fredoka',sans-serif; font-size:1.28rem;">Gift Box 1</div>
+          <div style="font-weight:800;">Tap to Open!</div>
+        </div>
+
+        <div class="gift-box-card" style="background:linear-gradient(180deg,#16a34a,#166534);" onclick="openGiftBox(1, this)">
+          <svg width="64" height="64" viewBox="0 0 64 64">
+            <rect x="10" y="20" width="44" height="36" rx="5" fill="#9333ea" stroke="#fde047" stroke-width="2.5"/>
+            <rect x="28" y="20" width="8" height="36" fill="#fde047"/>
+            <rect x="10" y="34" width="44" height="8" fill="#fde047"/>
+            <ellipse cx="24" cy="14" rx="9" ry="5" fill="#fde047"/>
+            <ellipse cx="40" cy="14" rx="9" ry="5" fill="#fde047"/>
+          </svg>
+          <div style="font-family:'Fredoka',sans-serif; font-size:1.28rem;">Gift Box 2</div>
+          <div style="font-weight:800;">Tap to Open!</div>
+        </div>
+
+        <div class="gift-box-card" style="background:linear-gradient(180deg,#db2777,#9d174d);" onclick="openGiftBox(2, this)">
+          <svg width="64" height="64" viewBox="0 0 64 64">
+            <rect x="10" y="20" width="44" height="36" rx="5" fill="#38bdf8" stroke="#fde047" stroke-width="2.5"/>
+            <rect x="28" y="20" width="8" height="36" fill="#fde047"/>
+            <rect x="10" y="34" width="44" height="8" fill="#fde047"/>
+            <ellipse cx="24" cy="14" rx="9" ry="5" fill="#fde047"/>
+            <ellipse cx="40" cy="14" rx="9" ry="5" fill="#fde047"/>
+          </svg>
+          <div style="font-family:'Fredoka',sans-serif; font-size:1.28rem;">Gift Box 3</div>
+          <div style="font-weight:800;">Tap to Open!</div>
+        </div>
+
+        <div class="gift-box-card" style="background:linear-gradient(180deg,#ca8a04,#854d0e);" onclick="openGiftBox(3, this)">
+          <svg width="64" height="64" viewBox="0 0 64 64">
+            <rect x="10" y="20" width="44" height="36" rx="5" fill="#ec4899" stroke="#fde047" stroke-width="2.5"/>
+            <rect x="28" y="20" width="8" height="36" fill="#fde047"/>
+            <rect x="10" y="34" width="44" height="8" fill="#fde047"/>
+            <ellipse cx="24" cy="14" rx="9" ry="5" fill="#fde047"/>
+            <ellipse cx="40" cy="14" rx="9" ry="5" fill="#fde047"/>
+          </svg>
+          <div style="font-family:'Fredoka',sans-serif; font-size:1.28rem;">Gift Box 4</div>
+          <div style="font-weight:800;">Tap to Open!</div>
+        </div>
+      </div>
+
+      <div class="quiz-panel" id="giftQuizPanel">
+        <div id="giftPromptTitle" style="font-family:'Fredoka',sans-serif; font-size:1.38rem; color:#7f1d1d; margin-bottom:8px;"></div>
+        <button class="btn-action btn-green" id="giftReplayBtn" style="margin-bottom:8px;">
+          <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          Listen Again (Whole Class)
+        </button>
+        <div class="quiz-choices" id="giftChoices"></div>
+        <div id="giftFeedback" style="font-family:'Fredoka',sans-serif; font-size:1.18rem; margin-top:12px; min-height:26px;"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Quick Actions: Home + Scroll-to-Top -->
+  <div class="floating-actions" id="floatingActions" aria-label="Quick navigation">
+    <a class="fab fab-home" href="https://hanshanghao.github.io/Joy_English/" title="Back to Joy English home" aria-label="Back to Joy English home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5 12 3l9 7.5"/>
+        <path d="M5 9.5V21h14V9.5"/>
+        <path d="M9.5 21v-6h5v6"/>
+      </svg>
+    </a>
+    <button class="fab fab-top" id="scrollTopBtn" type="button" title="Scroll to top" aria-label="Scroll to top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5"/>
+        <path d="m5 12 7-7 7 7"/>
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    /* =====================================================
+       0. PER-SECTION AUDIO ON / OFF CONTROLLER
+       ===================================================== */
+    const sectionAudioMuted = { stage1: false, stage2: false, stage3: false, stage4: false };
+    let activeSongTimers = [];
+    let activeSongCtx = null;
+
+    function stopSongPlayback() {
+      activeSongTimers.forEach((id) => clearTimeout(id));
+      activeSongTimers = [];
+      if (activeSongCtx) {
+        try { activeSongCtx.close(); } catch (_) {}
+        activeSongCtx = null;
+      }
+      document.querySelectorAll('.song-lyric-line.singing').forEach((l) => l.classList.remove('singing'));
+    }
+
+    function toggleSectionAudio(sectionId, btn) {
+      const muted = !sectionAudioMuted[sectionId];
+      sectionAudioMuted[sectionId] = muted;
+      btn.classList.toggle('is-muted', muted);
+      btn.setAttribute('aria-pressed', String(muted));
+      const lbl = btn.querySelector('.sec-audio-lbl');
+      if (lbl) lbl.textContent = muted ? 'Audio OFF' : 'Audio ON';
+
+      if (muted) {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        if (sectionId === 'stage4') stopSongPlayback();
+      }
+    }
+
+    function isSectionAudioMuted(sectionId) {
+      if (sectionId && sectionAudioMuted[sectionId]) return true;
+      try {
+        if (typeof event !== 'undefined' && event && event.target && event.target.closest) {
+          const sec = event.target.closest('.lesson-section');
+          if (sec && sectionAudioMuted[sec.id]) return true;
+        }
+      } catch (_) {}
+      return false;
+    }
+
+    /* =====================================================
+       1. 15-MINUTE TEACHING TIMER
+       ===================================================== */
+    const TOTAL_SECONDS = 900; // 15 Minutes
+    let demoSeconds = TOTAL_SECONDS;
+    let demoTimerId = null;
+
+    function renderTimer() {
+      const m = String(Math.floor(demoSeconds / 60)).padStart(2, '0');
+      const s = String(demoSeconds % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+      document.getElementById('timerBar').style.width = ((demoSeconds / TOTAL_SECONDS) * 100) + '%';
+
+      const phase = document.getElementById('timerPhase');
+      if (demoSeconds === TOTAL_SECONDS) phase.textContent = 'Ready: 15-Min Lesson';
+      else if (demoSeconds > 780)        phase.textContent = 'Stage 1: Warm-up (2m)';
+      else if (demoSeconds > 540)        phase.textContent = 'Stage 2: Part A Vocab (4m)';
+      else if (demoSeconds > 240)        phase.textContent = 'Stage 3: Listen & Circle (5m)';
+      else if (demoSeconds > 0)          phase.textContent = 'Stage 4: Sing & Gift Game (4m)';
+      else                               phase.textContent = 'Lesson Complete! Merry Christmas!';
+    }
+
+    function toggleDemoTimer() {
+      const btn = document.getElementById('timerStartBtn');
+      if (demoTimerId) {
+        clearInterval(demoTimerId);
+        demoTimerId = null;
+        btn.textContent = 'Resume';
+      } else {
+        if (demoSeconds <= 0) demoSeconds = TOTAL_SECONDS;
+        btn.textContent = 'Pause';
+        demoTimerId = setInterval(() => {
+          demoSeconds--;
+          renderTimer();
+          if (demoSeconds <= 0) {
+            clearInterval(demoTimerId);
+            demoTimerId = null;
+            btn.textContent = 'Start 15:00';
+            playFX('ding');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetDemoTimer() {
+      clearInterval(demoTimerId);
+      demoTimerId = null;
+      demoSeconds = TOTAL_SECONDS;
+      document.getElementById('timerStartBtn').textContent = 'Start 15:00';
+      renderTimer();
+    }
+
+    /* =====================================================
+       2. BOOK PHOTO LOCK, INDEXEDDB, AUTO-CROPPER & EXPORT
+       ===================================================== */
+    const DB_NAME = 'FunUnit1ChristmasDB';
+    const STORE_NAME = 'bookImages';
+    const PHOTO_KEY = 'bookSpread';
+    const POS_KEY = 'festPositions15m';
+    const photoCache = {};
+
+    const DEFAULT_FEST_POS = {
+      santa:    { cx: 132, cy: 178, rx: 108, ry: 125 },
+      tree:     { cx: 271, cy: 249, rx: 128, ry: 145 },
+      bell:     { cx: 458, cy: 230, rx: 42,  ry: 44  },
+      stocking: { cx: 385, cy: 295, rx: 38,  ry: 42  }
+    };
+    let festPos = JSON.parse(JSON.stringify(DEFAULT_FEST_POS));
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => req.result.createObjectStore(STORE_NAME);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveDBValue(key, val) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(val, key);
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function loadDBData() {
+      const db = await openDB();
+      return new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const store = tx.objectStore(STORE_NAME);
+        let pending = 2;
+        [PHOTO_KEY, POS_KEY].forEach((k) => {
+          const req = store.get(k);
+          req.onsuccess = () => {
+            if (req.result) {
+              if (k === POS_KEY) festPos = req.result;
+              else photoCache[k] = req.result;
+            }
+            if (--pending === 0) resolve();
+          };
+          req.onerror = () => { if (--pending === 0) resolve(); };
+        });
+      });
+    }
+
+    function tryLoadRelativeBookImage() {
+      if (photoCache[PHOTO_KEY]) return;
+      const candidates = ['christmas-unit.png', 'christmas-unit.jpg', 'fun-unit-1-christmas.png', 'fun-unit-1-christmas.jpg'];
+      let idx = 0;
+      function tryNext() {
+        if (idx >= candidates.length) return;
+        const path = candidates[idx++];
+        const probe = new Image();
+        probe.onload = () => {
+          photoCache[PHOTO_KEY] = path;
+          document.body.classList.add('use-book-art');
+          renderAllCrops();
+          updateLockUI();
+        };
+        probe.onerror = tryNext;
+        probe.src = path;
+      }
+      tryNext();
+    }
+
+    function applyAutoCrop(frame, dataUrl, coordsStr) {
+      const img = frame.querySelector('img.cropped-img');
+      if (!img || !coordsStr) return;
+      const [x1, y1, x2, y2] = coordsStr.split(',').map(Number);
+      const cropW = x2 - x1;
+      const cropH = y2 - y1;
+
+      img.onload = () => {
+        const naturalRatio = img.naturalWidth / img.naturalHeight;
+        const boxAspect = (cropW * naturalRatio) / cropH;
+        frame.style.aspectRatio = boxAspect.toFixed(4);
+        img.style.width = (100 / cropW) + '%';
+        img.style.height = (100 / cropH) + '%';
+        img.style.left = (-x1 / cropW * 100) + '%';
+        img.style.top = (-y1 / cropH * 100) + '%';
+        frame.classList.add('has-img');
+        const bookWrap = frame.closest('.book-art-wrap');
+        if (bookWrap) {
+          bookWrap.classList.add('ready');
+          const group = bookWrap.dataset.artgroup;
+          if (group) {
+            const svgWrap = document.querySelector(`.svg-art-wrap[data-artgroup="${group}"]`);
+            if (svgWrap) svgWrap.classList.add('has-book-fallback');
+          }
+        }
+      };
+      img.src = dataUrl;
+    }
+
+    function renderAllCrops() {
+      const dataUrl = photoCache[PHOTO_KEY];
+      if (!dataUrl) return;
+      const slot = document.getElementById('slot-bookSpread');
+      const thumb = document.getElementById('thumb-bookSpread');
+      if (slot && thumb) {
+        slot.classList.add('loaded');
+        thumb.innerHTML = `<img src="${dataUrl}" alt="Christmas Spread" />`;
+      }
+      document.querySelectorAll('.crop-frame').forEach((frame) => {
+        applyAutoCrop(frame, dataUrl, frame.dataset.spreadCrop);
+      });
+    }
+
+    function updateLockUI() {
+      const badge = document.getElementById('lockStatusBadge');
+      if (badge && photoCache[PHOTO_KEY]) {
+        badge.textContent = 'Image Loaded & Locked (Cannot Be Deleted)';
+      }
+    }
+
+    function pickBookPhoto() {
+      const input = document.getElementById('bookFileInput');
+      input.value = '';
+      input.click();
+    }
+
+    document.getElementById('bookFileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        photoCache[PHOTO_KEY] = ev.target.result;
+        document.body.classList.add('use-book-art');
+        renderAllCrops();
+        updateLockUI();
+        try { await saveDBValue(PHOTO_KEY, ev.target.result); } catch (_) {}
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function togglePhotoBar() {
+      const pm = document.getElementById('photoManager');
+      if (pm) pm.classList.toggle('hidden');
+    }
+
+    function toggleArtMode() {
+      const usingBook = document.body.classList.toggle('use-book-art');
+      document.getElementById('artModeBtn').textContent = usingBook ? 'Art: Book / SVG' : 'Art: Animated SVG';
+    }
+
+    function exportLockedHTML() {
+      if (!photoCache[PHOTO_KEY]) {
+        alert('Please select the Merry Christmas (pp. 42-43) screenshot first, then click Download Fixed HTML Copy!');
+        return;
+      }
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector('body').className = 'use-book-art';
+
+      ['photoManager', 'uploadNavBtn', 'exportLockedBtn'].forEach((id) => {
+        const el = clone.querySelector('#' + id);
+        if (el) el.remove();
+      });
+
+      // Reset section audio toggle buttons to Audio ON in exported file
+      clone.querySelectorAll('.btn-sec-audio').forEach((b) => {
+        b.classList.remove('is-muted');
+        b.setAttribute('aria-pressed', 'false');
+        const l = b.querySelector('.sec-audio-lbl');
+        if (l) l.textContent = 'Audio ON';
+      });
+
+      clone.querySelectorAll('.festival-overlay-svg').forEach((s) => s.classList.remove('aligning'));
+      const snowFx = clone.querySelector('#snowFx');
+      if (snowFx) snowFx.querySelectorAll('.snowflake').forEach((n) => n.remove());
+      const stormFx = clone.querySelector('#stormFx');
+      if (stormFx) stormFx.querySelectorAll('.rain-drop').forEach((n) => n.remove());
+      ['femaleVoiceSelect', 'maleVoiceSelect'].forEach((id) => {
+        const sel = clone.querySelector('#' + id);
+        if (sel) sel.innerHTML = '';
+      });
+      clone.querySelectorAll('.crop-frame').forEach((f) => {
+        f.classList.remove('has-img');
+        const im = f.querySelector('img.cropped-img');
+        if (im) im.removeAttribute('src');
+      });
+      clone.querySelectorAll('.book-art-wrap').forEach((w) => w.classList.remove('ready'));
+      const fab = clone.querySelector('#floatingActions');
+      if (fab) fab.classList.remove('is-visible', 'is-idle');
+
+      const oldScript = clone.querySelector('#lockedPhotosScript');
+      if (oldScript) oldScript.remove();
+
+      const dataScript = document.createElement('script');
+      dataScript.id = 'lockedPhotosScript';
+      dataScript.textContent =
+        'window.LOCKED_BOOK_IMAGE = ' + JSON.stringify(photoCache[PHOTO_KEY]) + ';' +
+        'window.LOCKED_FEST_POS = ' + JSON.stringify(festPos) + ';';
+      clone.querySelector('head').appendChild(dataScript);
+
+      const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'tj-christmas-15min-fixed.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    /* =====================================================
+       3. 5-PHASE WEATHER: DAY -> EVENING -> NIGHT -> RAINY STORM -> HEAVY SNOW
+       ===================================================== */
+    function initWeatherFX() {
+      const snowFx = document.getElementById('snowFx');
+      if (snowFx && !snowFx.querySelector('.snowflake')) {
+        for (let i = 0; i < 72; i++) {
+          const flake = document.createElement('span');
+          flake.className = 'snowflake';
+          const size = (4 + Math.random() * 9).toFixed(1) + 'px';
+          flake.style.width = size;
+          flake.style.height = size;
+          flake.style.left = (Math.random() * 100) + '%';
+          flake.style.animationDuration = (3.8 + Math.random() * 5.8).toFixed(2) + 's';
+          flake.style.animationDelay = (Math.random() * 5).toFixed(2) + 's';
+          snowFx.appendChild(flake);
+        }
+      }
+
+      const stormFx = document.getElementById('stormFx');
+      if (stormFx && !stormFx.querySelector('.rain-drop')) {
+        for (let i = 0; i < 50; i++) {
+          const drop = document.createElement('span');
+          drop.className = 'rain-drop';
+          drop.style.left = (Math.random() * 110) + '%';
+          drop.style.animationDuration = (0.58 + Math.random() * 0.48).toFixed(2) + 's';
+          drop.style.animationDelay = (Math.random() * 2).toFixed(2) + 's';
+          drop.style.height = (28 + Math.random() * 26) + 'px';
+          stormFx.appendChild(drop);
+        }
+      }
+    }
+
+    const SKY_PHASES = ['day', 'evening', 'night', 'storm', 'heavy-snow'];
+    let skyIdx = 0;
+    let skyAuto = true;
+    let skyTimer = null;
+
+    function applySky(phase) {
+      document.body.classList.remove('sky-evening', 'sky-night', 'sky-storm', 'sky-heavy-snow');
+      if (phase === 'evening')    document.body.classList.add('sky-evening');
+      if (phase === 'night')      document.body.classList.add('sky-night');
+      if (phase === 'storm')      document.body.classList.add('sky-storm');
+      if (phase === 'heavy-snow') document.body.classList.add('sky-heavy-snow');
+    }
+
+    function startSkyCycle() {
+      clearInterval(skyTimer);
+      skyTimer = setInterval(() => {
+        if (!skyAuto) return;
+        skyIdx = (skyIdx + 1) % SKY_PHASES.length;
+        applySky(SKY_PHASES[skyIdx]);
+      }, 11000);
+    }
+
+    function cycleSkyMode() {
+      const btn = document.getElementById('skyModeBtn');
+      if (skyAuto) {
+        skyAuto = false;
+        clearInterval(skyTimer);
+        applySky('day');
+        btn.textContent = 'Sky: Day';
+        btn.classList.remove('sky-btn-active');
+      } else if (!document.body.classList.contains('sky-evening') &&
+                 !document.body.classList.contains('sky-night') &&
+                 !document.body.classList.contains('sky-storm') &&
+                 !document.body.classList.contains('sky-heavy-snow')) {
+        applySky('evening');
+        btn.textContent = 'Sky: Evening';
+        btn.classList.remove('sky-btn-active');
+      } else if (document.body.classList.contains('sky-evening')) {
+        applySky('night');
+        btn.textContent = 'Sky: Night';
+        btn.classList.add('sky-btn-active');
+      } else if (document.body.classList.contains('sky-night')) {
+        applySky('storm');
+        btn.textContent = 'Sky: Rainy Storm';
+        btn.classList.add('sky-btn-active');
+      } else if (document.body.classList.contains('sky-storm')) {
+        applySky('heavy-snow');
+        btn.textContent = 'Sky: Heavy Snow';
+        btn.classList.add('sky-btn-active');
+      } else {
+        skyAuto = true;
+        skyIdx = 0;
+        applySky('day');
+        startSkyCycle();
+        btn.textContent = 'Sky: Auto';
+        btn.classList.remove('sky-btn-active');
+      }
+    }
+
+    /* =====================================================
+       4. FESTIVAL LISTEN & CIRCLE + DRAG ALIGNMENT
+       ===================================================== */
+    let festAlignMode = false;
+    let activeDrag = null;
+
+    function applyFestPositions() {
+      ['festLeftSvg', 'festRightSvg'].forEach((svgId) => {
+        const svg = document.getElementById(svgId);
+        if (!svg) return;
+        svg.querySelectorAll('.fest-hotspot').forEach((g) => {
+          const item = g.dataset.item;
+          const p = festPos[item];
+          if (!p) return;
+          const hit = g.querySelector('.hit-area');
+          const ring = g.querySelector('.circle-ring');
+          const lbl = g.querySelector('.align-label');
+          if (hit)  { hit.setAttribute('cx', p.cx);  hit.setAttribute('cy', p.cy);  hit.setAttribute('rx', p.rx + 10); hit.setAttribute('ry', p.ry + 10); }
+          if (ring) { ring.setAttribute('cx', p.cx); ring.setAttribute('cy', p.cy); ring.setAttribute('rx', p.rx);      ring.setAttribute('ry', p.ry); }
+          if (lbl)  { lbl.setAttribute('x', p.cx);   lbl.setAttribute('y', p.cy + 5); }
+        });
+      });
+    }
+
+    function toggleAlignMode() {
+      festAlignMode = !festAlignMode;
+      ['festLeftSvg', 'festRightSvg'].forEach((id) => {
+        const s = document.getElementById(id);
+        if (s) s.classList.toggle('aligning', festAlignMode);
+      });
+      const btn = document.getElementById('alignFestBtn');
+      const rst = document.getElementById('resetAlignBtn');
+      btn.textContent = festAlignMode ? 'Done Adjusting (Save)' : 'Adjust Circle Positions';
+      btn.classList.toggle('btn-green', festAlignMode);
+      rst.style.display = festAlignMode ? 'inline-flex' : 'none';
+      document.getElementById('festStatus').innerHTML = festAlignMode
+        ? '<b>Drag Mode ON:</b> Drag any orange circle onto the matching Christmas item!'
+        : 'Tap <b>1. Listen</b> above, then touch the matching item in the festival photo!';
+    }
+
+    async function resetFestPositions() {
+      festPos = JSON.parse(JSON.stringify(DEFAULT_FEST_POS));
+      applyFestPositions();
+      try { await saveDBValue(POS_KEY, festPos); } catch (_) {}
+    }
+
+    function setupFestivalInteractions() {
+      ['festLeftSvg', 'festRightSvg'].forEach((svgId) => {
+        const svg = document.getElementById(svgId);
+        if (!svg) return;
+
+        function toSvgPt(evt) {
+          const pt = svg.createSVGPoint();
+          pt.x = evt.clientX;
+          pt.y = evt.clientY;
+          return pt.matrixTransform(svg.getScreenCTM().inverse());
+        }
+
+        svg.querySelectorAll('.fest-hotspot').forEach((g) => {
+          const item = g.dataset.item;
+          g.addEventListener('pointerdown', (e) => {
+            if (!festAlignMode) {
+              checkFestClick(item);
+              return;
+            }
+            e.preventDefault();
+            activeDrag = { svg, item };
+            svg.setPointerCapture(e.pointerId);
+          });
+        });
+
+        svg.addEventListener('pointermove', (e) => {
+          if (!festAlignMode || !activeDrag || activeDrag.svg !== svg) return;
+          const p = toSvgPt(e);
+          const vb = svg.viewBox.baseVal;
+          festPos[activeDrag.item].cx = Math.round(Math.max(30, Math.min(vb.width - 30, p.x)));
+          festPos[activeDrag.item].cy = Math.round(Math.max(30, Math.min(vb.height - 30, p.y)));
+          applyFestPositions();
+        });
+
+        svg.addEventListener('pointerup', async () => {
+          if (activeDrag && activeDrag.svg === svg) {
+            activeDrag = null;
+            try { await saveDBValue(POS_KEY, festPos); } catch (_) {}
+          }
+        });
+      });
+    }
+
+    const FEST_PROMPTS = [
+      { target: 'santa',    label: 'Santa Claus',        audio: 'Number 1. Ho, ho, ho! Circle Santa Claus!',         gender: 'male'   },
+      { target: 'bell',     label: 'bell',               audio: 'Number 2. Ring, ring! Circle the bell!',            gender: 'female' },
+      { target: 'tree',     label: 'Christmas tree',     audio: 'Number 3. Look! Circle the Christmas tree!',        gender: 'female' },
+      { target: 'stocking', label: 'Christmas stocking', audio: 'Number 4. Look! Circle the Christmas stocking!',    gender: 'male'   }
+    ];
+    let activeFestIdx = 0;
+
+    function selectFestPrompt(idx) {
+      activeFestIdx = idx;
+      document.querySelectorAll('.prompt-q-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+      const p = FEST_PROMPTS[idx];
+      speakText(p.audio, p.gender, null, 'stage3');
+      document.getElementById('festStatus').innerHTML =
+        `Question <b>#${idx + 1}</b> playing! Touch the matching picture to circle it!`;
+    }
+
+    function checkFestClick(clickedItem) {
+      const expected = FEST_PROMPTS[activeFestIdx];
+      const statusEl = document.getElementById('festStatus');
+
+      if (clickedItem === expected.target) {
+        playFX('ding', 'stage3');
+        document.querySelectorAll('.circle-' + clickedItem).forEach((r) => r.classList.add('circled'));
+        document.getElementById('fq-' + activeFestIdx).classList.add('done');
+        speakText('Awesome! ' + expected.label + '!', 'female', null, 'stage3');
+        statusEl.innerHTML = `Awesome! You circled <b>${expected.label}</b>!`;
+      } else {
+        playFX('oops', 'stage3');
+        speakText('Try again! Listen carefully.', 'male', null, 'stage3');
+        statusEl.innerHTML = `Listen to Question <b>#${activeFestIdx + 1}</b> and try again!`;
+      }
+    }
+
+    function resetFestCircles() {
+      document.querySelectorAll('.circle-ring').forEach((r) => r.classList.remove('circled'));
+      document.querySelectorAll('.prompt-q-btn').forEach((b) => b.classList.remove('done'));
+      selectFestPrompt(0);
+    }
+
+    /* =====================================================
+       5. NATURAL FRIENDLY YOUNG FEMALE & YOUNG MALE VOICES
+       ===================================================== */
+    let allVoices = [];
+    let selectedFemaleVoice = null;
+    let selectedMaleVoice = null;
+
+    function scoreNaturalVoice(v, gender) {
+      const lang = (v.lang || '').toLowerCase();
+      const name = v.name || '';
+      let score = 0;
+
+      if (lang === 'en-gb' || lang === 'en_gb') score += 260;
+      else if (lang.startsWith('en')) score += 60;
+      else return -1;
+
+      if (/natural|online/i.test(name)) score += 130;
+      if (/google uk english/i.test(name)) score += 100;
+
+      const femaleNames = /maisie|libby|sonia|abbi|bella|hollie|kate|serena|martha|amy|emma|hazel|female|samantha|jenny|aria/i;
+      const maleNames   = /ryan|thomas|alfie|elliot|oliver|daniel|arthur|george|male|guy|david|mark|alex/i;
+
+      if (gender === 'female') {
+        if (femaleNames.test(name)) score += 85;
+        if (maleNames.test(name)) score -= 140;
+        if (/libby|maisie|sonia|google uk english female|kate|serena/i.test(name)) score += 40;
+      } else {
+        if (maleNames.test(name)) score += 85;
+        if (femaleNames.test(name)) score -= 140;
+        if (/ryan|thomas|alfie|google uk english male|oliver|daniel/i.test(name)) score += 40;
+      }
+      return score;
+    }
+
+    function populateVoices() {
+      if (!('speechSynthesis' in window)) return;
+      allVoices = window.speechSynthesis.getVoices();
+      const en = allVoices.filter(v => /^en/i.test(v.lang));
+      if (!en.length) return;
+
+      const fSorted = [...en].sort((a, b) => scoreNaturalVoice(b, 'female') - scoreNaturalVoice(a, 'female'));
+      const mSorted = [...en].sort((a, b) => scoreNaturalVoice(b, 'male') - scoreNaturalVoice(a, 'male'));
+
+      if (!selectedFemaleVoice) selectedFemaleVoice = fSorted[0];
+      if (!selectedMaleVoice)   selectedMaleVoice   = mSorted[0];
+
+      const fSel = document.getElementById('femaleVoiceSelect');
+      const mSel = document.getElementById('maleVoiceSelect');
+      if (fSel && mSel) {
+        fSel.innerHTML = fSorted.map(v => `<option value="${v.name}">${v.name}</option>`).join('');
+        mSel.innerHTML = mSorted.map(v => `<option value="${v.name}">${v.name}</option>`).join('');
+        if (selectedFemaleVoice) fSel.value = selectedFemaleVoice.name;
+        if (selectedMaleVoice)   mSel.value = selectedMaleVoice.name;
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    function manualSelectVoice(gender, name) {
+      const found = allVoices.find(v => v.name === name);
+      if (!found) return;
+      if (gender === 'female') selectedFemaleVoice = found;
+      else selectedMaleVoice = found;
+    }
+
+    function speakText(text, gender = 'female', onEndCb = null, sectionId = null) {
+      if (isSectionAudioMuted(sectionId)) return;
+      if (!('speechSynthesis' in window)) return;
+      if (!allVoices.length) populateVoices();
+
+      const synth = window.speechSynthesis;
+      if (synth.paused) synth.resume();
+      if (synth.speaking || synth.pending) synth.cancel();
+
+      const utter = new SpeechSynthesisUtterance(text);
+      const chosen = gender === 'female' ? selectedFemaleVoice : selectedMaleVoice;
+      utter.lang = (chosen && chosen.lang) ? chosen.lang : 'en-GB';
+      if (chosen) utter.voice = chosen;
+
+      if (gender === 'female') {
+        const isChild = chosen && /maisie/i.test(chosen.name);
+        utter.pitch = isChild ? 1.0 : 1.08;
+        utter.rate  = 0.94;
+      } else {
+        const isYoung = chosen && /alfie|ryan|thomas/i.test(chosen.name);
+        utter.pitch = isYoung ? 1.03 : 1.07;
+        utter.rate  = 0.94;
+      }
+      if (onEndCb) utter.onend = onEndCb;
+
+      setTimeout(() => {
+        if (!isSectionAudioMuted(sectionId)) synth.speak(utter);
+      }, 35);
+    }
+
+    let wordTimer = null;
+    function pointWords(card, text, gender, sectionId = 'stage2') {
+      clearInterval(wordTimer);
+      document.querySelectorAll('.word-token.word-active').forEach(w => w.classList.remove('word-active'));
+      speakText(text, gender, null, sectionId);
+      const tokens = card.querySelectorAll('.word-token');
+      let i = 0;
+      if (tokens.length) {
+        tokens[0].classList.add('word-active');
+        wordTimer = setInterval(() => {
+          tokens[i].classList.remove('word-active');
+          i++;
+          if (i < tokens.length) tokens[i].classList.add('word-active');
+          else clearInterval(wordTimer);
+        }, 420);
+      }
+    }
+
+    function hideRandomVocab() {
+      const cards = Array.from(document.querySelectorAll('.vocab-card'));
+      cards.forEach(c => c.classList.remove('is-hidden'));
+      const pick = cards[Math.floor(Math.random() * cards.length)];
+      pick.classList.add('is-hidden');
+      speakText("What's missing?", 'female', null, 'stage2');
+    }
+
+    function showAllVocab() {
+      document.querySelectorAll('.vocab-card').forEach(c => c.classList.remove('is-hidden'));
+    }
+
+    function toggleReveal(btn, speech, gender, sectionId = 'stage1') {
+      const box = btn.nextElementSibling;
+      const shown = box.classList.toggle('visible');
+      if (shown && speech) speakText(speech, gender, null, sectionId);
+    }
+
+    function playFX(type, sectionId = null) {
+      if (isSectionAudioMuted(sectionId)) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        if (type === 'ding') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587, now);
+          osc.frequency.setValueAtTime(880, now + 0.1);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(260, now);
+          osc.frequency.linearRampToValueAtTime(200, now + 0.2);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        }
+        setTimeout(() => ctx.close().catch(() => {}), 450);
+      } catch (_) {}
+    }
+
+    function playSongAndLyrics() {
+      stopSongPlayback();
+      const lines = [document.getElementById('lyric-0'), document.getElementById('lyric-1'), document.getElementById('lyric-2')];
+      if (isSectionAudioMuted('stage4')) return;
+
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          activeSongCtx = ctx;
+          const notes = [
+            [293.66, 0.00, 0.24], [392.00, 0.26, 0.24], [392.00, 0.52, 0.14],
+            [440.00, 0.68, 0.14], [392.00, 0.84, 0.14], [369.99, 1.00, 0.14],
+            [329.63, 1.16, 0.26], [329.63, 1.44, 0.26]
+          ];
+          const base = ctx.currentTime + 0.04;
+          notes.forEach(([freq, t, dur]) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, base + t);
+            g.gain.setValueAtTime(0.11, base + t);
+            g.gain.exponentialRampToValueAtTime(0.001, base + t + dur);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(base + t);
+            osc.stop(base + t + dur + 0.02);
+          });
+          activeSongTimers.push(setTimeout(() => {
+            if (activeSongCtx === ctx) {
+              ctx.close().catch(() => {});
+              activeSongCtx = null;
+            }
+          }, 2200));
+        }
+      } catch (_) {}
+
+      activeSongTimers.push(setTimeout(() => {
+        if (isSectionAudioMuted('stage4')) return;
+        lines[0].classList.add('singing');
+        speakText('We wish you a merry Christmas.', 'female', () => {
+          lines[0].classList.remove('singing');
+          if (isSectionAudioMuted('stage4')) return;
+          lines[1].classList.add('singing');
+          speakText('We wish you a merry Christmas.', 'male', () => {
+            lines[1].classList.remove('singing');
+            if (isSectionAudioMuted('stage4')) return;
+            lines[2].classList.add('singing');
+            speakText('We wish you a merry Christmas, and a happy New Year!', 'female', () => {
+              lines[2].classList.remove('singing');
+            }, 'stage4');
+          }, 'stage4');
+        }, 'stage4');
+      }, 1750));
+    }
+
+    /* Closure Gift Box Game */
+    const teamScores = { A: 0, B: 0 };
+    function addGiftScore(team, delta) {
+      teamScores[team] = Math.max(0, teamScores[team] + delta);
+      document.getElementById('score' + team).textContent = teamScores[team];
+    }
+
+    let prevGiftNum = 0;
+    function callGiftNum() {
+      let n;
+      do { n = Math.floor(Math.random() * 4) + 1; } while (n === prevGiftNum);
+      prevGiftNum = n;
+      document.getElementById('giftNumPill').textContent = 'Number: #' + n + '!';
+    }
+
+    const GIFT_QUESTIONS = [
+      {
+        title: 'Gift Box 1: Listen! Who says "Ho, ho, ho... Merry Christmas!"?',
+        audio: 'Ho, ho, ho! Merry Christmas!',
+        gender: 'male',
+        options: [
+          { text: 'Santa Claus', ok: true },
+          { text: 'bell', ok: false },
+          { text: 'Christmas stocking', ok: false }
+        ]
+      },
+      {
+        title: 'Gift Box 2: Listen! What goes "Ring, ring!" on the tree?',
+        audio: 'Ring, ring! It is a bell!',
+        gender: 'female',
+        options: [
+          { text: 'Christmas tree', ok: false },
+          { text: 'bell', ok: true },
+          { text: 'Santa Claus', ok: false }
+        ]
+      },
+      {
+        title: 'Gift Box 3: Listen! What do we decorate with a star on top?',
+        audio: 'Look! It is a Christmas tree!',
+        gender: 'female',
+        options: [
+          { text: 'Christmas stocking', ok: false },
+          { text: 'Christmas tree', ok: true },
+          { text: 'bell', ok: false }
+        ]
+      },
+      {
+        title: 'Gift Box 4: Listen! What do we wish everyone at Christmas?',
+        audio: 'We wish you a merry Christmas!',
+        gender: 'male',
+        options: [
+          { text: 'Trick or treat!', ok: false },
+          { text: 'We wish you a merry Christmas!', ok: true },
+          { text: 'So-so.', ok: false }
+        ]
+      }
+    ];
+
+    function openGiftBox(idx, cardEl) {
+      playFX('ding', 'stage4');
+      cardEl.classList.add('opened');
+      const data = GIFT_QUESTIONS[idx];
+      const panel = document.getElementById('giftQuizPanel');
+      panel.classList.add('visible');
+
+      document.getElementById('giftPromptTitle').textContent = data.title;
+      document.getElementById('giftReplayBtn').onclick = () => speakText(data.audio, data.gender, null, 'stage4');
+      document.getElementById('giftFeedback').textContent = '1. Everyone listen & think!  ->  2. Call a Number!';
+
+      const choicesBox = document.getElementById('giftChoices');
+      choicesBox.innerHTML = '';
+      data.options.forEach(opt => {
+        const b = document.createElement('button');
+        b.className = 'quiz-opt';
+        b.textContent = opt.text;
+        b.onclick = () => {
+          choicesBox.querySelectorAll('.quiz-opt').forEach(x => x.classList.remove('correct', 'wrong'));
+          const fb = document.getElementById('giftFeedback');
+          if (opt.ok) {
+            b.classList.add('correct');
+            playFX('ding', 'stage4');
+            fb.innerHTML = '<b>Correct!</b> Give +1 star to the winning team!';
+            speakText('Awesome! Merry Christmas!', 'female', null, 'stage4');
+          } else {
+            b.classList.add('wrong');
+            playFX('oops', 'stage4');
+            fb.innerHTML = '<b>Almost!</b> Listen again and try another choice!';
+          }
+        };
+        choicesBox.appendChild(b);
+      });
+      setTimeout(() => speakText(data.audio, data.gender, null, 'stage4'), 200);
+    }
+
+    function toggleCoachMode() {
+      const isStudent = document.body.classList.toggle('student-mode');
+      const btn = document.getElementById('toggleCoachBtn');
+      btn.textContent = isStudent ? 'Teacher Plan: OFF' : 'Teacher Plan: ON';
+      btn.classList.toggle('coach-active', !isStudent);
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      initWeatherFX();
+      startSkyCycle();
+      populateVoices();
+      renderTimer();
+      setupFestivalInteractions();
+      try {
+        if (window.LOCKED_BOOK_IMAGE) {
+          photoCache[PHOTO_KEY] = window.LOCKED_BOOK_IMAGE;
+          if (window.LOCKED_FEST_POS) festPos = window.LOCKED_FEST_POS;
+        } else {
+          await loadDBData();
+          tryLoadRelativeBookImage();
+        }
+        applyFestPositions();
+        renderAllCrops();
+        updateLockUI();
+      } catch (_) {}
+    });
+  </script>
+
+  <!-- Floating Home & Scroll-to-Top Controller -->
+  <script>
+    (function () {
+      const actions = document.getElementById('floatingActions');
+      const scrollTopBtn = document.getElementById('scrollTopBtn');
+      if (!actions || !scrollTopBtn) return;
+
+      const SHOW_AFTER = 120;
+      const IDLE_AFTER = 3000;
+      let idleTimer = null;
+
+      function isVisible() { return actions.classList.contains('is-visible'); }
+      function hide() { clearTimeout(idleTimer); actions.classList.remove('is-visible', 'is-idle'); }
+      function wake() {
+        if (!isVisible()) return;
+        clearTimeout(idleTimer);
+        actions.classList.remove('is-idle');
+        idleTimer = setTimeout(function () {
+          if (isVisible()) actions.classList.add('is-idle');
+        }, IDLE_AFTER);
+      }
+      function onScroll() {
+        if (window.scrollY > SHOW_AFTER) {
+          if (!isVisible()) actions.classList.add('is-visible');
+          wake();
+        } else {
+          hide();
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      ['pointerdown', 'touchstart', 'mouseenter', 'mousemove', 'focusin'].forEach(function (type) {
+        actions.addEventListener(type, wake, { passive: true });
+      });
+      actions.addEventListener('mouseleave', wake);
+      scrollTopBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        wake();
+      });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>
